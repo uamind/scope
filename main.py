@@ -19,6 +19,32 @@ import sys
 #: 必须用字面量而不是 import：下面的判定要在 import libs.logtools **之前**执行，
 #: 决定 loguru 是否使用 enqueue sink（t29：frozen CLI 打印完不退出，卡在
 #: Py_FinalizeEx → waitpid 一个没被 freeze_support() 接管的 resource_tracker）。
+def _ensure_console_encoding() -> None:
+    """Windows 控制台默认 cp1252/cp936：打印中文/制表符会 UnicodeEncodeError 直接起不来。
+
+    打包产物实测（desktop-release 的 Windows 冒烟）：`--api-serve` 打完启动横幅就
+    `'charmap' codec can't encode characters in position 7-8`，进程 exit 1、端口根本没监听。
+    这跟 CI 无关——任何非 UTF-8 代码页的 Windows 控制台都会这样。
+
+    只把不可编码字符换成 `?`（errors="replace"），**不改编码、不改语义**；
+    reconfigure 不可用（重定向/测试替身）就跳过。
+    """
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is None:
+            continue
+        for kwargs in ({"errors": "replace"}, {"encoding": "utf-8", "errors": "replace"}):
+            try:
+                reconfigure(**kwargs)
+                break
+            except (OSError, ValueError, AttributeError):
+                continue
+
+
+# 必须在 libs.logtools 配置 loguru sink 之前跑：sink 会握住 sys.stderr 对象，
+# 先 reconfigure 才能保证之后所有日志写入都不再抛 UnicodeEncodeError。
+_ensure_console_encoding()
+
 _BROWSER_CLI_FLAGS: tuple[str, ...] = (
     "--browser-status",
     "--browser-setup",

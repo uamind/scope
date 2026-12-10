@@ -92,9 +92,29 @@ def _http_json(url: str, *, method: str = "GET", token: str | None = None,
             return exc.code, {"raw": body}
 
 
-def _wait_healthz(base_url: str, deadline: float, log_path: Path) -> dict:
+def _dump_log(path: Path, label: str, limit: int = 40) -> None:
+    """把日志尾巴打到 stdout —— CI 失败时这是唯一的现场（临时目录不会保留）。"""
+    if not path.is_file():
+        print(f"[smoke] {label} 不存在：{path}", flush=True)
+        return
+    lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    print(f"[smoke] ---- {label}（{path}，共 {len(lines)} 行）----", flush=True)
+    for line in lines[-limit:]:
+        print(f"[smoke] {line}", flush=True)
+    print(f"[smoke] ---- {label} 结束 ----", flush=True)
+
+
+def _wait_healthz(
+    base_url: str, deadline: float, log_path: Path, process: subprocess.Popen[bytes]
+) -> dict:
     last = ""
     while time.monotonic() < deadline:
+        # 产物自己先退出了就别再空等：把退出码与日志尾巴直接抛出去（CI 一轮几分钟，省时间）。
+        exit_code = process.poll()
+        if exit_code is not None:
+            raise SmokeFailure(
+                f"产物在 /healthz 之前就退出了（exit={exit_code}），服务日志见 {log_path}"
+            )
         try:
             status, body = _http_json(f"{base_url}/healthz", timeout=5.0)
             if status == 200 and body.get("code") == 0:
@@ -187,7 +207,7 @@ def run_smoke(*, app: Path, port: int, timeout_seconds: float, keep_data_dir: bo
     )
     try:
         deadline = time.monotonic() + timeout_seconds
-        health = _wait_healthz(base_url, deadline, server_log)
+        health = _wait_healthz(base_url, deadline, server_log, process)
         print(f"[smoke] /healthz 200：alive={health['data'].get('alive')} "
               f"ready={health['data'].get('ready')}", flush=True)
 
@@ -258,6 +278,10 @@ def run_smoke(*, app: Path, port: int, timeout_seconds: float, keep_data_dir: bo
             "data_dir": str(data_dir),
             "server_log": str(server_log),
         }
+    except Exception:
+        # 失败现场（产物自己的 stdout/stderr 全在这里）——临时目录随 job 消失，必须当场打出来。
+        _dump_log(server_log, "服务日志")
+        raise
     finally:
         _terminate(process, log_handle)
         # 关服务之后再扫一遍：子进程 Traceback 常常出现在这里（父进程退出、_MEI 被删）。

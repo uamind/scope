@@ -266,7 +266,10 @@ jobs:
           fi
 
           # 只上传本 workflow 的文件：APK / .sha256 / mapping 归 android.yml，这里一个都不碰。
-          mapfile -t files < <(find release-assets -maxdepth 1 -type f | sort)
+          # 用 glob 而不是 mapfile：mapfile 是 bash 4+，macOS 自带 bash 3.2 跑不了（本地复现会炸）。
+          shopt -s nullglob
+          files=(release-assets/*)
+          shopt -u nullglob
           if [[ ${#files[@]} -eq 0 ]]; then
             echo "::error::release-assets 里没有任何文件"
             exit 1

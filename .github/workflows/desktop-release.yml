@@ -177,31 +177,23 @@ jobs:
             --dist dist --out release-assets
           ls -l release-assets
 
-      # 冒烟：把打包产物真的跑一次 --help。只作证据、不设门禁 —— Linux runner 没有
-      # DISPLAY，Qt 相关告警属于「CI 无桌面」而不是打包坏，让它红掉会把发版卡在环境上。
-      - name: 冒烟（非门禁）产物 --help
+      # 冒烟 = **硬门禁**（三平台都必须过，不再 continue-on-error）。断言：
+      #   1. 起打包产物的 --api-serve，60s 内 /healthz 返回 200；
+      #   2. 提交一个 dry_run 任务（不依赖外网、不依赖真浏览器），必须真的走到**任务子进程**
+      #      并到达终态（status == succeeded），不是「进程还活着」就算过；
+      #   3. 子进程自己写的 <data-dir>/runs/<task_id>/logs/runner.log 存在且非空；
+      #   4. 服务日志与子进程日志里不许出现 Traceback / ModuleNotFoundError / ImportError / [PYI-；
+      #   5. app 进程数不许爆炸：freeze_support 若没在 import 期接管，resource_tracker 会把整个
+      #      app 再跑一遍，8 秒就能滚出几十个进程（实测 37）。
+      # 这道门禁专治「能构建、能启动，但一干活就死」的发行物。
+      - name: 冒烟（硬门禁）产物能起服务并跑完一个任务
         shell: bash
-        continue-on-error: true
         run: |
-          set -uo pipefail
+          set -euo pipefail
           exe=dist/scope
           if [[ -f dist/scope.exe ]]; then exe=dist/scope.exe; fi
-          uv run python - "$exe" <<'PY'
-          import pathlib
-          import subprocess
-          import sys
-
-          exe = pathlib.Path(sys.argv[1])
-          print("exe:", exe, exe.stat().st_size, "字节")
-          try:
-              proc = subprocess.run([str(exe), "--help"], capture_output=True, timeout=300)
-          except Exception as exc:
-              print("冒烟未完成:", type(exc).__name__, exc)
-          else:
-              print("returncode:", proc.returncode)
-              print(proc.stdout.decode("utf-8", "replace")[:1500])
-              print(proc.stderr.decode("utf-8", "replace")[:1500])
-          PY
+          echo "smoke app=$exe"
+          uv run python scripts/smoke_frozen_app.py --app "$exe" --timeout 240
 
       - name: 上传 artifact
         uses: actions/upload-artifact@v7

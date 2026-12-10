@@ -14,6 +14,24 @@ import multiprocessing
 import sys
 from collections.abc import Sequence
 
+# PyInstaller onefile + multiprocessing 的硬性要求：**在任何项目 import 之前**接管子进程。
+#
+# multiprocessing 的 resource_tracker（loguru 的 enqueue 队列、supervisor 的同步原语都会建）
+# 是用 `sys.executable -B -S -I -c "from multiprocessing.resource_tracker import main;main(fd)"`
+# 起的子进程；frozen 产物里 sys.executable 就是本程序，于是子进程会把 mainbo.py 再跑一遍。
+# PyInstaller 的 pyi_rth_multiprocessing 把 multiprocessing.freeze_support 换成了
+# 「认出这类 argv 就地 exec 掉」的实现，但只有**调用它时**才生效。
+#
+# 这里原先把它放在 main() 里（见下方），中间隔着 `from main import ...` 与
+# `from libs.logtools import ...`——后者 import 期就建 loguru 的 enqueue 队列，于是子进程
+# 还没走到 freeze_support() 就先给自己建了个 tracker，再递归出一个更深的子进程：
+# 实测 8 秒滚出 37 个 scope 进程（ps 里一条 resource_tracker 链，每层都是整个 app 重跑）。
+# 这些迟到子进程还会在父进程退出后因为 onefile 的 _MEI 解压目录被删而报
+# `ModuleNotFoundError: No module named '_contextvars'`（或 _socket）与 [PYI-...]。
+#
+# 结论：必须在项目 import 之前调用。stdlib 与 frozen 两种情况下都是幂等 no-op。
+multiprocessing.freeze_support()
+
 # import 顺序是契约（t29）：**先 main 再 libs.logtools**。
 # main.py 顶部会在 import 阶段按 sys.argv 给 browser CLI 置 SCOPE_LOG_SYNC=1；
 # 若先 import libs.logtools，loguru 的 enqueue sink（multiprocessing.Queue +

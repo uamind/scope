@@ -107,9 +107,60 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
+  # tag 构建在没有签名 Secrets 时必须**跳过**而不是红灯（用户本轮不提供 keystore）。
+  # job 级 if: 读不到 secrets，所以用一步 shell 判定并把结论作为 job output。
+  # 注意口径没变：绝不用 debug 签名产物外发——只是把「不能发」表达成 skipped。
+  gate:
+    name: 是否发布 Android（tag + 签名 Secrets）
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      publish: ${{ steps.check.outputs.publish }}
+    steps:
+      - name: 判定本次是否执行 Android 发布
+        id: check
+        shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          missing=()
+          [[ -n "${KEYSTORE_B64:-}" ]] || missing+=("ANDROID_KEYSTORE_BASE64")
+          [[ -n "${KEYSTORE_PASSWORD:-}" ]] || missing+=("ANDROID_KEYSTORE_PASSWORD")
+          [[ -n "${KEY_ALIAS:-}" ]] || missing+=("ANDROID_KEY_ALIAS")
+          [[ -n "${KEY_PASSWORD:-}" ]] || missing+=("ANDROID_KEY_PASSWORD")
+          if [[ "$GITHUB_REF" == refs/tags/v* ]] && [[ ${#missing[@]} -gt 0 ]]; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::tag 构建缺少签名 Secrets（${missing[*]}）→ 本次跳过 Android 发布，绝不外发 debug 签名产物"
+            {
+              echo "## SCOPE Scanner Android"
+              echo
+              echo "| 项 | 值 |"
+              echo "|---|---|"
+              echo "| 本次发布 | **跳过**（tag ${GITHUB_REF_NAME}） |"
+              echo "| 原因 | 未配置签名 Secrets：${missing[*]} |"
+              echo "| 口径 | 计划书 §9.3：不允许 debug 签名产物外发，所以整条 release job 直接 skipped，不是失败 |"
+              echo "| 补齐方式 | 配好 ANDROID_KEYSTORE_* 四个 secrets 后重跑该 tag |"
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [[ ${#missing[@]} -gt 0 ]]; then
+            echo "::warning::未配置签名 Secrets（${missing[*]}）→ 非 tag 预检照常构建，产物为 debug 签名，不可发布"
+          fi
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+          echo "本次会构建 release APK（ref=$GITHUB_REF）"
+
   release:
     name: 签名 APK + 体积门禁
-    needs: test
+    # gate 判定「不能发」时整个 job skipped（不是红灯）；gate 放行时若签名材料仍有意外，
+    # 下游的「还原签名材料」步骤仍会 exit 1 兜底（口径不变：绝不 debug 外发）。
+    needs: [test, gate]
+    if: needs.gate.outputs.publish == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     # 最小权限：全 workflow 只给 contents: read，唯独本 job 在 tag 推送时要创建/更新

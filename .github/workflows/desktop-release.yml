@@ -232,6 +232,14 @@ jobs:
       contents: write
       actions: read
     steps:
+      # --generate-notes / --verify-tag 都要读 git 历史去定位上一个 tag，
+      # 没有 .git 时 gh 会报 "failed to run git: fatal: not a git repository"。
+      - name: 检出（生成 release notes 需要 git 历史）
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
       - name: 下载三平台产物
         uses: actions/download-artifact@v8
         with:

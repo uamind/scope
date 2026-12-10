@@ -4,7 +4,7 @@ name: spec-seed-check
 # assets 里的种子包必须与生成器此刻的输出逐字节一致，防止「改了 specs 忘了重生成」。
 on:
   push:
-    branches: [main]
+    branches: [master]
     paths:
       - "specs/**"
       - "tools/build_spec_pack.py"

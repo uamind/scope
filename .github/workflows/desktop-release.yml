@@ -124,6 +124,10 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: read
+    env:
+      # Windows runner 的控制台是 cp1252：Python 打印中文会 UnicodeEncodeError。
+      # 统一按 UTF-8 输出（脚本自己也 reconfigure 了一次，双保险）。
+      PYTHONIOENCODING: utf-8
     steps:
       - name: 检出
         uses: actions/checkout@v4
@@ -209,6 +213,7 @@ jobs:
 
       - name: 写入 Job Summary
         if: always()
+        shell: bash
         run: |
           set -euo pipefail
           {

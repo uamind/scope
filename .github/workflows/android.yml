@@ -126,13 +126,29 @@ jobs:
           distribution: temurin
           java-version: ${{ env.JAVA_VERSION }}
 
-      - name: 安装 Android SDK 35
+      # setup-android 只负责 SDK 根目录 / cmdline-tools / ANDROID_HOME 与 PATH；
+      # 具体的包必须用 sdkmanager 逐个显式装：action 的 packages 多行输入会被当成
+      # **一个**包名传给 sdkmanager（"platforms;android-35 build-tools;35.0.0 platform-tools"
+      # → Failed to find package），在 runner 的 cmdline-tools 16.0 上必红。
+      - name: 安装 Android SDK 35 / build-tools 35.0.0
         uses: android-actions/setup-android@v3
-        with:
-          packages: |
-            platforms;android-35
-            build-tools;35.0.0
-            platform-tools
+
+      - name: 安装 SDK 包（platforms 35 / build-tools 35.0.0 / platform-tools）
+        run: |
+          set -euo pipefail
+          sdk_root="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          sdkmanager_bin="$(command -v sdkmanager || true)"
+          if [[ -z "$sdkmanager_bin" ]]; then
+            sdkmanager_bin="$(find "$sdk_root/cmdline-tools" -maxdepth 3 -name sdkmanager -type f | sort -V | tail -1)"
+          fi
+          if [[ -z "$sdkmanager_bin" ]]; then
+            echo "::error::找不到 sdkmanager（ANDROID_SDK_ROOT=$sdk_root）"
+            exit 1
+          fi
+          echo "sdkmanager: $sdkmanager_bin"
+          yes | "$sdkmanager_bin" --licenses > /dev/null 2>&1 || true
+          "$sdkmanager_bin" --install "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+          ls -1 "$sdk_root/platforms" "$sdk_root/build-tools"
 
       - name: Gradle 缓存
         uses: gradle/actions/setup-gradle@v4

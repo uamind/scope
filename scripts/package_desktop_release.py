@@ -94,7 +94,23 @@ def build_archive(
     return zip_path, sha_path
 
 
+def _force_utf8_stdio() -> None:
+    """Windows runner 的 stdout 是 cp1252，打印中文会 UnicodeEncodeError 直接失败。
+
+    CI 里另有 PYTHONIOENCODING=utf-8 兜底；这里再 reconfigure 一次，
+    保证本地在 GBK/cp1252 控制台上手跑也不会炸。
+    """
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            try:
+                reconfigure(encoding="utf-8", errors="replace")
+            except (OSError, ValueError):
+                pass
+
+
 def main(argv: list[str] | None = None) -> int:
+    _force_utf8_stdio()
     parser = argparse.ArgumentParser(description="打包 SCOPE 桌面端发行 zip 并生成 sha256")
     parser.add_argument("--version", required=True, help="major.minor.patch（tag vX.Y.Z 或 pyproject 的 app_version）")
     parser.add_argument("--os", required=True, dest="platform_os", choices=ALLOWED_OS)

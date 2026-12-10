@@ -153,7 +153,7 @@ jobs:
             echo "::warning::未配置签名 Secrets（${missing[*]}）→ 非 tag 预检照常构建，产物为 debug 签名，不可发布"
           fi
           echo "publish=true" >> "$GITHUB_OUTPUT"
-          echo "本次会构建 release APK（ref=$GITHUB_REF）"
+          echo "本次会构建 release APK（ref=${GITHUB_REF}）"
 
   release:
     name: 签名 APK + 体积门禁
@@ -202,7 +202,7 @@ jobs:
             sdkmanager_bin="$(find "$sdk_root/cmdline-tools" -maxdepth 3 -name sdkmanager -type f 2>/dev/null | sort -V | tail -1)"
           fi
           if [[ -z "$sdkmanager_bin" ]]; then
-            echo "::error::缺 SDK 包（${need[*]}）且找不到 sdkmanager（sdk_root=$sdk_root）"
+            echo "::error::缺 SDK 包（${need[*]}）且找不到 sdkmanager（sdk_root=${sdk_root}）"
             exit 1
           fi
           echo "sdkmanager: $sdkmanager_bin"

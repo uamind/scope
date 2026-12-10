@@ -1,0 +1,2841 @@
+{
+  "schema_version": 1,
+  "generator": "tools/gen_ua_golden.py",
+  "seed": 20261130,
+  "count": 200,
+  "data_version": "seed-2026.11.30.1",
+  "snapshot": {
+    "manifest": "android/app/src/main/assets/spec-seed/manifest.seed.json",
+    "sha256": "fa4731af48679d3707d2768e2f638065ea38d03fcc4d8990db64acd6e6559e2c"
+  },
+  "net_types": [
+    "wifi",
+    "4g",
+    "5g",
+    "3g",
+    "2g"
+  ],
+  "shell_quotas": {
+    "browser.android": 41,
+    "qq.android": 36,
+    "soul.android": 41,
+    "webview.android": 41,
+    "wechat.android": 41
+  },
+  "coverage": {
+    "browser.android": {
+      "vectors": 41,
+      "models": 24,
+      "variants": 40,
+      "versions": 12,
+      "net_types": 5
+    },
+    "qq.android": {
+      "vectors": 36,
+      "models": 11,
+      "variants": 22,
+      "versions": 18,
+      "net_types": 5
+    },
+    "soul.android": {
+      "vectors": 41,
+      "models": 24,
+      "variants": 40,
+      "versions": 24,
+      "net_types": 5
+    },
+    "webview.android": {
+      "vectors": 41,
+      "models": 24,
+      "variants": 40,
+      "versions": 17,
+      "net_types": 5
+    },
+    "wechat.android": {
+      "vectors": 41,
+      "models": 24,
+      "variants": 40,
+      "versions": 4,
+      "net_types": 5
+    }
+  },
+  "sources": {
+    "specs/models/android.jsonl": "ac260da3410030bbeebde653deaf4f2a86e9e919dc2bb8a4e41e45c7173d4c43",
+    "specs/shells/browser.json": "0642e62b478bfdb5bf8ef4833b9dadc6a1c7dbd85957c88ef26b9950b891dc6d",
+    "specs/versions/browser.json": "bf18295b5127fb00fc45792d77c96d2d2ba77e461426c99c79b985e5cb7eca91",
+    "specs/shells/qq.json": "8184d15da7fdd22e47782347afd8ee883fc90be231fcefa913a2097d95c2fb6d",
+    "specs/versions/qq.json": "badba3297fc8c8d5045557c7e073702c321bf7921370b8876f14b9b46757107e",
+    "specs/shells/soul.json": "4feb6c85f701f649f0ec8375a6508011bdb62268182186bef668ae4f33ef643b",
+    "specs/versions/soul.json": "91adcc1515488cfc93aa5ba7433e26296361c64403cdaf835444cd96235bb7cd",
+    "specs/shells/webview.json": "7438b489caf9a6dc1567a8b6a6bc1733d7436684f4fd49dda5da9a6c7676d415",
+    "specs/versions/webview.json": "13142d48f691d974db609f0122439ff402a8d20598d3f19ba20d4e1425a4a366",
+    "specs/shells/wechat.json": "64164baf651e2d4ec7bf1370acef39b0c93546451fea633cd294f477c1e59c28",
+    "specs/versions/wechat.json": "084080ace5d854b1f38a34a7ed4ae517d5a3f429173b964b3783df5397857e47"
+  },
+  "vectors": [
+    {
+      "index": 0,
+      "model_id": "android:honor:amg-an00",
+      "variant_index": 0,
+      "shell_id": "browser.android",
+      "version_key": "135",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "huawei-16_0_5_311"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; AMG-AN00 Build/HONORAMG-AN00) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.7049.79 HuaweiBrowser/16.0.5.311 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 1,
+      "model_id": "android:honor:bkq-an90",
+      "variant_index": 0,
+      "shell_id": "browser.android",
+      "version_key": "131",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "miui-20_8_101224"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; BKQ-AN90 Build/HONORBKQ-ANXX) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.6778.200 Mobile Safari/537.36 XiaoMi/MiuiBrowser/20.8.101224",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 2,
+      "model_id": "android:honor:bvl-an00",
+      "variant_index": 0,
+      "shell_id": "browser.android",
+      "version_key": "126",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "vivo-29_1_1_0"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; BVL-AN00 Build/HONORBVL-AN00) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.6478.71 Mobile Safari/537.36 VivoBrowser/29.1.1.0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 3,
+      "model_id": "android:honor:bvl-an00",
+      "variant_index": 1,
+      "shell_id": "browser.android",
+      "version_key": "130",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "vivo-29_1_1_0"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; BVL-AN00 Build/HONORBVL-AN00) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.6723.103 Mobile Safari/537.36 VivoBrowser/29.1.1.0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 4,
+      "model_id": "android:honor:bvl-an00",
+      "variant_index": 2,
+      "shell_id": "browser.android",
+      "version_key": "131",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "miui-20_8_101224"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; BVL-AN00 Build/HONORBVL-AN00) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.6778.200 Mobile Safari/537.36 XiaoMi/MiuiBrowser/20.8.101224",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 5,
+      "model_id": "android:honor:bvl-an16",
+      "variant_index": 0,
+      "shell_id": "browser.android",
+      "version_key": "122",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "vivo-29_1_1_0"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; BVL-AN16 Build/HONORBVL-AN16) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.6261.119 Mobile Safari/537.36 VivoBrowser/29.1.1.0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 6,
+      "model_id": "android:honor:bvl-an16",
+      "variant_index": 1,
+      "shell_id": "browser.android",
+      "version_key": "135",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "miui-20_8_101224"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; BVL-AN16 Build/HONORBVL-AN16) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.7049.79 Mobile Safari/537.36 XiaoMi/MiuiBrowser/20.8.101224",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 7,
+      "model_id": "android:huawei:ada-al00",
+      "variant_index": 0,
+      "shell_id": "browser.android",
+      "version_key": "134",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "huawei-16_0_5_311"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 12; ADA-AL00 Build/HUAWEIADA-AL00) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.6998.136 HuaweiBrowser/16.0.5.311 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 8,
+      "model_id": "android:huawei:ady-al10",
+      "variant_index": 0,
+      "shell_id": "browser.android",
+      "version_key": "138",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "miui-20_8_101224"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 12; ADY-AL10 Build/HUAWEIADY-AL10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.7204.180 Mobile Safari/537.36 XiaoMi/MiuiBrowser/20.8.101224",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 9,
+      "model_id": "android:huawei:aln-al10",
+      "variant_index": 0,
+      "shell_id": "browser.android",
+      "version_key": "99",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "vivo-29_1_1_0"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 12; ALN-AL10 Build/HUAWEIALN-AL10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/99.0.4844.88 Mobile Safari/537.36 VivoBrowser/29.1.1.0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 10,
+      "model_id": "android:huawei:aln-al80",
+      "variant_index": 0,
+      "shell_id": "browser.android",
+      "version_key": "114",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "huawei-16_0_5_311"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 12; ALN-AL80 Build/HUAWEIALN-AL80) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 HuaweiBrowser/16.0.5.311 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 11,
+      "model_id": "android:oneplus:phb110",
+      "variant_index": 0,
+      "shell_id": "browser.android",
+      "version_key": "135",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "huawei-16_0_5_311"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PHB110 Build/TP1A.220905.001) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.7049.79 HuaweiBrowser/16.0.5.311 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 12,
+      "model_id": "android:oneplus:phk110",
+      "variant_index": 0,
+      "shell_id": "browser.android",
+      "version_key": "120",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "huawei-16_0_5_311"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; PHK110 Build/UKQ1.231108.001) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.6099.193 HuaweiBrowser/16.0.5.311 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 13,
+      "model_id": "android:oneplus:phk110",
+      "variant_index": 1,
+      "shell_id": "browser.android",
+      "version_key": "134",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "miui-20_8_101224"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; PHK110 Build/AP3A.240617.008) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.6998.136 Mobile Safari/537.36 XiaoMi/MiuiBrowser/20.8.101224",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 14,
+      "model_id": "android:oneplus:phk110",
+      "variant_index": 2,
+      "shell_id": "browser.android",
+      "version_key": "140",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "miui-20_8_101224"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PHK110 Build/BP2A.250605.015) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.7339.207 Mobile Safari/537.36 XiaoMi/MiuiBrowser/20.8.101224",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 15,
+      "model_id": "android:oneplus:php110",
+      "variant_index": 0,
+      "shell_id": "browser.android",
+      "version_key": "140",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "vivo-29_1_1_0"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PHP110 Build/BP2A.250605.015) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.7339.207 Mobile Safari/537.36 VivoBrowser/29.1.1.0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 16,
+      "model_id": "android:oppo:pgem10",
+      "variant_index": 0,
+      "shell_id": "browser.android",
+      "version_key": "138",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "huawei-16_0_5_311"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; PGEM10 Build/AP3A.240617.008) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.7204.180 HuaweiBrowser/16.0.5.311 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 17,
+      "model_id": "android:oppo:pgem10",
+      "variant_index": 1,
+      "shell_id": "browser.android",
+      "version_key": "140",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "huawei-16_0_5_311"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PGEM10 Build/BP2A.250605.015) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.7339.207 HuaweiBrowser/16.0.5.311 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 18,
+      "model_id": "android:oppo:pgw110",
+      "variant_index": 0,
+      "shell_id": "browser.android",
+      "version_key": "130",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "vivo-29_1_1_0"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; PGW110 Build/AP3A.240617.008) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.6723.103 Mobile Safari/537.36 VivoBrowser/29.1.1.0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 19,
+      "model_id": "android:oppo:pgw110",
+      "variant_index": 1,
+      "shell_id": "browser.android",
+      "version_key": "131",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "miui-20_8_101224"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PGW110 Build/BP2A.250605.015) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.6778.200 Mobile Safari/537.36 XiaoMi/MiuiBrowser/20.8.101224",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 20,
+      "model_id": "android:oppo:pht110",
+      "variant_index": 0,
+      "shell_id": "browser.android",
+      "version_key": "135",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "huawei-16_0_5_311"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PHT110 Build/BP2A.250605.015) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.7049.79 HuaweiBrowser/16.0.5.311 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 21,
+      "model_id": "android:oppo:phu110",
+      "variant_index": 0,
+      "shell_id": "browser.android",
+      "version_key": "135",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "miui-20_8_101224"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PHU110 Build/BP2A.250605.015) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.7049.79 Mobile Safari/537.36 XiaoMi/MiuiBrowser/20.8.101224",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 22,
+      "model_id": "android:vivo:v2183a",
+      "variant_index": 0,
+      "shell_id": "browser.android",
+      "version_key": "134",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "vivo-29_1_1_0"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; V2183A Build/AP3A.240905.015.A2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.6998.136 Mobile Safari/537.36 VivoBrowser/29.1.1.0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 23,
+      "model_id": "android:vivo:v2183a",
+      "variant_index": 1,
+      "shell_id": "browser.android",
+      "version_key": "131",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "vivo-29_1_1_0"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; V2183A Build/BP2A.250605.031.A3) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.6778.200 Mobile Safari/537.36 VivoBrowser/29.1.1.0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 24,
+      "model_id": "android:vivo:v2217a",
+      "variant_index": 1,
+      "shell_id": "browser.android",
+      "version_key": "135",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "huawei-16_0_5_311"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; V2217A Build/BP2A.250605.031.A3) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.7049.79 HuaweiBrowser/16.0.5.311 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 25,
+      "model_id": "android:vivo:v2218a",
+      "variant_index": 0,
+      "shell_id": "browser.android",
+      "version_key": "135",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "huawei-16_0_5_311"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; V2218A Build/AP3A.240905.015.A2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.7049.79 HuaweiBrowser/16.0.5.311 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 26,
+      "model_id": "android:vivo:v2218a",
+      "variant_index": 1,
+      "shell_id": "browser.android",
+      "version_key": "131",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "huawei-16_0_5_311"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; V2218A Build/BP2A.250605.031.A3) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.6778.200 HuaweiBrowser/16.0.5.311 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 27,
+      "model_id": "android:vivo:v2218a",
+      "variant_index": 1,
+      "shell_id": "browser.android",
+      "version_key": "140",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "huawei-16_0_5_311"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; V2218A Build/BP2A.250605.031.A3) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.7339.207 HuaweiBrowser/16.0.5.311 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 28,
+      "model_id": "android:xiaomi:2106118c",
+      "variant_index": 0,
+      "shell_id": "browser.android",
+      "version_key": "126",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "huawei-16_0_5_311"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; 2106118C Build/UKQ1.231207.002) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.6478.71 HuaweiBrowser/16.0.5.311 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 29,
+      "model_id": "android:xiaomi:2210132c",
+      "variant_index": 0,
+      "shell_id": "browser.android",
+      "version_key": "130",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "huawei-16_0_5_311"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; 2210132C Build/AQ3A.240912.001) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.6723.103 HuaweiBrowser/16.0.5.311 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 30,
+      "model_id": "android:xiaomi:2210132c",
+      "variant_index": 1,
+      "shell_id": "browser.android",
+      "version_key": "140",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "vivo-29_1_1_0"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; 2210132C Build/BP2A.250605.031.A3) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.7339.207 Mobile Safari/537.36 VivoBrowser/29.1.1.0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 31,
+      "model_id": "android:xiaomi:2211133c",
+      "variant_index": 0,
+      "shell_id": "browser.android",
+      "version_key": "131",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "vivo-29_1_1_0"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; 2211133C Build/UKQ1.230804.001) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.6778.200 Mobile Safari/537.36 VivoBrowser/29.1.1.0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 32,
+      "model_id": "android:xiaomi:2211133c",
+      "variant_index": 1,
+      "shell_id": "browser.android",
+      "version_key": "138",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "huawei-16_0_5_311"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; 2211133C Build/AQ3A.240912.001) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.7204.180 HuaweiBrowser/16.0.5.311 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 33,
+      "model_id": "android:xiaomi:2211133c",
+      "variant_index": 2,
+      "shell_id": "browser.android",
+      "version_key": "131",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "vivo-29_1_1_0"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; 2211133C Build/BP2A.250605.031.A3) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.6778.200 Mobile Safari/537.36 VivoBrowser/29.1.1.0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 34,
+      "model_id": "android:xiaomi:22127rk46c",
+      "variant_index": 0,
+      "shell_id": "browser.android",
+      "version_key": "126",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "miui-20_8_101224"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; 22127RK46C Build/UKQ1.230804.001) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.6478.71 Mobile Safari/537.36 XiaoMi/MiuiBrowser/20.8.101224",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 35,
+      "model_id": "android:xiaomi:22127rk46c",
+      "variant_index": 1,
+      "shell_id": "browser.android",
+      "version_key": "131",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "miui-20_8_101224"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; 22127RK46C Build/BP2A.250605.031.A3) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.6778.200 Mobile Safari/537.36 XiaoMi/MiuiBrowser/20.8.101224",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 36,
+      "model_id": "android:xiaomi:23078rkd5c",
+      "variant_index": 0,
+      "shell_id": "browser.android",
+      "version_key": "122",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "huawei-16_0_5_311"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; 23078RKD5C Build/AP3A.240617.008) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.6261.119 HuaweiBrowser/16.0.5.311 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 37,
+      "model_id": "android:xiaomi:23078rkd5c",
+      "variant_index": 1,
+      "shell_id": "browser.android",
+      "version_key": "140",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "huawei-16_0_5_311"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; 23078RKD5C Build/BP2A.250605.031.A3) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.7339.207 HuaweiBrowser/16.0.5.311 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 38,
+      "model_id": "android:xiaomi:23127pn0cc",
+      "variant_index": 0,
+      "shell_id": "browser.android",
+      "version_key": "109",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "huawei-16_0_5_311"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; 23127PN0CC Build/UKQ1.230804.001) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.5414.118 HuaweiBrowser/16.0.5.311 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 39,
+      "model_id": "android:xiaomi:23127pn0cc",
+      "variant_index": 1,
+      "shell_id": "browser.android",
+      "version_key": "122",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "miui-20_8_101224"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; 23127PN0CC Build/AQ3A.240627.003) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.6261.119 Mobile Safari/537.36 XiaoMi/MiuiBrowser/20.8.101224",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 40,
+      "model_id": "android:xiaomi:23127pn0cc",
+      "variant_index": 2,
+      "shell_id": "browser.android",
+      "version_key": "140",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "miui-20_8_101224"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; 23127PN0CC Build/BP2A.250605.031.A3) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.7339.207 Mobile Safari/537.36 XiaoMi/MiuiBrowser/20.8.101224",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 41,
+      "model_id": "android:honor:bvl-an00",
+      "variant_index": 0,
+      "shell_id": "qq.android",
+      "version_key": "9.2.90",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "tbs047921"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; BVL-AN00 Build/HONORBVL-AN00; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047921 Mobile Safari/537.36 V1_AND_SQ_9.2.90_14030_YYB_D QQ/9.2.90 NetType/2G WebP/0.3.0 AppId/537353947 Pixel/1264 StatusBarHeight/135 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/0.90285718 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 42,
+      "model_id": "android:honor:bvl-an00",
+      "variant_index": 1,
+      "shell_id": "qq.android",
+      "version_key": "9.2.55",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "tbs047925"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; BVL-AN00 Build/HONORBVL-AN00; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047925 Mobile Safari/537.36 V1_AND_SQ_9.2.55_12840_YYB_D QQ/9.2.55 NetType/3G WebP/0.3.0 AppId/537333099 Pixel/1264 StatusBarHeight/135 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/0.90285718 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 43,
+      "model_id": "android:honor:bvl-an00",
+      "variant_index": 2,
+      "shell_id": "qq.android",
+      "version_key": "9.1.0",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "tbs047919"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; BVL-AN00 Build/HONORBVL-AN00; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047919 Mobile Safari/537.36 V1_AND_SQ_9.1.0_7518_YYB_D QQ/9.1.0 NetType/3G WebP/0.3.0 AppId/537244898 Pixel/1264 StatusBarHeight/135 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/0.90285718 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 44,
+      "model_id": "android:honor:bvl-an00",
+      "variant_index": 2,
+      "shell_id": "qq.android",
+      "version_key": "9.2.15",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "tbs047907"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; BVL-AN00 Build/HONORBVL-AN00; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047907 Mobile Safari/537.36 V1_AND_SQ_9.2.15_11480_YYB_D QQ/9.2.15 NetType/2G WebP/0.3.0 AppId/537312182 Pixel/1264 StatusBarHeight/135 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/0.90285718 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 45,
+      "model_id": "android:honor:bvl-an16",
+      "variant_index": 0,
+      "shell_id": "qq.android",
+      "version_key": "9.2.27",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "tbs047501"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; BVL-AN16 Build/HONORBVL-AN16; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047501 Mobile Safari/537.36 V1_AND_SQ_9.2.27_12160_YYB_D QQ/9.2.27 NetType/5G WebP/0.3.0 AppId/537323306 Pixel/1280 StatusBarHeight/141 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/0.91428572 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 46,
+      "model_id": "android:honor:bvl-an16",
+      "variant_index": 0,
+      "shell_id": "qq.android",
+      "version_key": "9.2.80",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "tbs047921"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; BVL-AN16 Build/HONORBVL-AN16; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047921 Mobile Safari/537.36 V1_AND_SQ_9.2.80_13690_YYB_D QQ/9.2.80 NetType/2G WebP/0.3.0 AppId/537348295 Pixel/1280 StatusBarHeight/141 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/0.91428572 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 47,
+      "model_id": "android:honor:bvl-an16",
+      "variant_index": 1,
+      "shell_id": "qq.android",
+      "version_key": "9.1.0",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "tbs047919"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; BVL-AN16 Build/HONORBVL-AN16; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047919 Mobile Safari/537.36 V1_AND_SQ_9.1.0_7518_YYB_D QQ/9.1.0 NetType/5G WebP/0.3.0 AppId/537244898 Pixel/1280 StatusBarHeight/141 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/0.91428572 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 48,
+      "model_id": "android:honor:bvl-an16",
+      "variant_index": 1,
+      "shell_id": "qq.android",
+      "version_key": "9.2.90",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "tbs047921"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; BVL-AN16 Build/HONORBVL-AN16; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047921 Mobile Safari/537.36 V1_AND_SQ_9.2.90_14030_YYB_D QQ/9.2.90 NetType/5G WebP/0.3.0 AppId/537353947 Pixel/1280 StatusBarHeight/141 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/0.91428572 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 49,
+      "model_id": "android:huawei:ada-al00",
+      "variant_index": 0,
+      "shell_id": "qq.android",
+      "version_key": "9.2.27",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "tbs047501"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 12; ADA-AL00 Build/HUAWEIADA-AL00; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047501 Mobile Safari/537.36 V1_AND_SQ_9.2.27_12160_YYB_D QQ/9.2.27 NetType/4G WebP/0.3.0 AppId/537323306 Pixel/1071 StatusBarHeight/130 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/0.90666664 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 50,
+      "model_id": "android:huawei:aln-al10",
+      "variant_index": 0,
+      "shell_id": "qq.android",
+      "version_key": "9.2.10",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "tbs047907"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 12; ALN-AL10 Build/HUAWEIALN-AL10; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047907 Mobile Safari/537.36 V1_AND_SQ_9.2.10_11310_YYB_D QQ/9.2.10 NetType/4G WebP/0.3.0 AppId/537309844 Pixel/1260 StatusBarHeight/130 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/0.96923077 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 51,
+      "model_id": "android:huawei:aln-al80",
+      "variant_index": 0,
+      "shell_id": "qq.android",
+      "version_key": "9.1.97",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "tbs047921"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 12; ALN-AL80 Build/HUAWEIALN-AL80; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047921 Mobile Safari/537.36 V1_AND_SQ_9.1.97_10800_YYB_D QQ/9.1.97 NetType/4G WebP/0.3.0 AppId/537301756 Pixel/1260 StatusBarHeight/130 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/0.96923077 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 52,
+      "model_id": "android:huawei:aln-al80",
+      "variant_index": 0,
+      "shell_id": "qq.android",
+      "version_key": "9.2.10",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "tbs047907"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 12; ALN-AL80 Build/HUAWEIALN-AL80; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047907 Mobile Safari/537.36 V1_AND_SQ_9.2.10_11310_YYB_D QQ/9.2.10 NetType/WIFI WebP/0.3.0 AppId/537309844 Pixel/1260 StatusBarHeight/130 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/0.96923077 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 53,
+      "model_id": "android:oneplus:phk110",
+      "variant_index": 0,
+      "shell_id": "qq.android",
+      "version_key": "9.0.50",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "tbs047501"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; PHK110 Build/UKQ1.231108.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047501 Mobile Safari/537.36 V1_AND_SQ_9.0.50_6258_YYB_D QQ/9.0.50 NetType/WIFI WebP/0.3.0 AppId/537217922 Pixel/1240 StatusBarHeight/110 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/0.88571423 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 54,
+      "model_id": "android:oneplus:phk110",
+      "variant_index": 1,
+      "shell_id": "qq.android",
+      "version_key": "9.2.66",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "tbs047925"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; PHK110 Build/AP3A.240617.008; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047925 Mobile Safari/537.36 V1_AND_SQ_9.2.66_13188_YYB_D QQ/9.2.66 NetType/2G WebP/0.3.0 AppId/537339355 Pixel/1240 StatusBarHeight/110 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/0.88571423 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 55,
+      "model_id": "android:oneplus:phk110",
+      "variant_index": 1,
+      "shell_id": "qq.android",
+      "version_key": "9.2.70",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "tbs047925"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; PHK110 Build/AP3A.240617.008; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047925 Mobile Safari/537.36 V1_AND_SQ_9.2.70_13350_YYB_D QQ/9.2.70 NetType/4G WebP/0.3.0 AppId/537341688 Pixel/1240 StatusBarHeight/110 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/0.88571423 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 56,
+      "model_id": "android:oneplus:phk110",
+      "variant_index": 2,
+      "shell_id": "qq.android",
+      "version_key": "9.1.0",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "tbs047919"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PHK110 Build/BP2A.250605.015; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047919 Mobile Safari/537.36 V1_AND_SQ_9.1.0_7518_YYB_D QQ/9.1.0 NetType/2G WebP/0.3.0 AppId/537244898 Pixel/1240 StatusBarHeight/110 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/0.88571423 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 57,
+      "model_id": "android:oneplus:phk110",
+      "variant_index": 2,
+      "shell_id": "qq.android",
+      "version_key": "9.1.25",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "tbs047925"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PHK110 Build/BP2A.250605.015; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047925 Mobile Safari/537.36 V1_AND_SQ_9.1.25_8368_YYB_D QQ/9.1.25 NetType/2G WebP/0.3.0 AppId/537260035 Pixel/1240 StatusBarHeight/110 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/0.88571423 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 58,
+      "model_id": "android:vivo:v2218a",
+      "variant_index": 0,
+      "shell_id": "qq.android",
+      "version_key": "9.0.85",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "tbs047907"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; V2218A Build/AP3A.240905.015.A2; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047907 Mobile Safari/537.36 V1_AND_SQ_9.0.85_7068_YYB_D QQ/9.0.85 NetType/3G WebP/0.3.0 AppId/537236322 Pixel/1080 StatusBarHeight/114 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/0.9375 GlobalDensityScale/0.90000004 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 59,
+      "model_id": "android:vivo:v2218a",
+      "variant_index": 1,
+      "shell_id": "qq.android",
+      "version_key": "9.2.10",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "tbs047907"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; V2218A Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047907 Mobile Safari/537.36 V1_AND_SQ_9.2.10_11310_YYB_D QQ/9.2.10 NetType/3G WebP/0.3.0 AppId/537309844 Pixel/1080 StatusBarHeight/114 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/0.9375 GlobalDensityScale/0.90000004 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 60,
+      "model_id": "android:vivo:v2218a",
+      "variant_index": 1,
+      "shell_id": "qq.android",
+      "version_key": "9.2.15",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "tbs047907"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; V2218A Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047907 Mobile Safari/537.36 V1_AND_SQ_9.2.15_11480_YYB_D QQ/9.2.15 NetType/5G WebP/0.3.0 AppId/537312182 Pixel/1080 StatusBarHeight/114 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/0.9375 GlobalDensityScale/0.90000004 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 61,
+      "model_id": "android:xiaomi:2106118c",
+      "variant_index": 0,
+      "shell_id": "qq.android",
+      "version_key": "9.2.35",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "tbs047925"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; 2106118C Build/UKQ1.231207.002; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047925 Mobile Safari/537.36 V1_AND_SQ_9.2.35_12500_YYB_D QQ/9.2.35 NetType/WIFI WebP/0.3.0 AppId/537327451 Pixel/1080 StatusBarHeight/104 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/0.9818182 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 62,
+      "model_id": "android:xiaomi:2106118c",
+      "variant_index": 0,
+      "shell_id": "qq.android",
+      "version_key": "9.2.66",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "tbs047925"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; 2106118C Build/UKQ1.231207.002; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047925 Mobile Safari/537.36 V1_AND_SQ_9.2.66_13188_YYB_D QQ/9.2.66 NetType/WIFI WebP/0.3.0 AppId/537339355 Pixel/1080 StatusBarHeight/104 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/0.9818182 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 63,
+      "model_id": "android:xiaomi:2211133c",
+      "variant_index": 0,
+      "shell_id": "qq.android",
+      "version_key": "9.0.50",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "tbs047501"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; 2211133C Build/UKQ1.230804.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047501 Mobile Safari/537.36 V1_AND_SQ_9.0.50_6258_YYB_D QQ/9.0.50 NetType/WIFI WebP/0.3.0 AppId/537217922 Pixel/1080 StatusBarHeight/104 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/0.9818182 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 64,
+      "model_id": "android:xiaomi:2211133c",
+      "variant_index": 1,
+      "shell_id": "qq.android",
+      "version_key": "9.2.70",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "tbs047925"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; 2211133C Build/AQ3A.240912.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047925 Mobile Safari/537.36 V1_AND_SQ_9.2.70_13350_YYB_D QQ/9.2.70 NetType/3G WebP/0.3.0 AppId/537341688 Pixel/1080 StatusBarHeight/104 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/0.9818182 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 65,
+      "model_id": "android:xiaomi:2211133c",
+      "variant_index": 2,
+      "shell_id": "qq.android",
+      "version_key": "9.2.15",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "tbs047907"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; 2211133C Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047907 Mobile Safari/537.36 V1_AND_SQ_9.2.15_11480_YYB_D QQ/9.2.15 NetType/2G WebP/0.3.0 AppId/537312182 Pixel/1080 StatusBarHeight/104 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/0.9818182 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 66,
+      "model_id": "android:xiaomi:2211133c",
+      "variant_index": 2,
+      "shell_id": "qq.android",
+      "version_key": "9.2.75",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "tbs047921"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; 2211133C Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047921 Mobile Safari/537.36 V1_AND_SQ_9.2.75_13520_YYB_D QQ/9.2.75 NetType/4G WebP/0.3.0 AppId/537344685 Pixel/1080 StatusBarHeight/104 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/0.9818182 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 67,
+      "model_id": "android:xiaomi:22127rk46c",
+      "variant_index": 0,
+      "shell_id": "qq.android",
+      "version_key": "9.0.85",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "tbs047907"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; 22127RK46C Build/UKQ1.230804.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047907 Mobile Safari/537.36 V1_AND_SQ_9.0.85_7068_YYB_D QQ/9.0.85 NetType/4G WebP/0.3.0 AppId/537236322 Pixel/1080 StatusBarHeight/104 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/1.0285714 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 68,
+      "model_id": "android:xiaomi:22127rk46c",
+      "variant_index": 0,
+      "shell_id": "qq.android",
+      "version_key": "9.2.15",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "tbs047907"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; 22127RK46C Build/UKQ1.230804.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047907 Mobile Safari/537.36 V1_AND_SQ_9.2.15_11480_YYB_D QQ/9.2.15 NetType/4G WebP/0.3.0 AppId/537312182 Pixel/1080 StatusBarHeight/104 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/1.0285714 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 69,
+      "model_id": "android:xiaomi:22127rk46c",
+      "variant_index": 1,
+      "shell_id": "qq.android",
+      "version_key": "9.1.35",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "tbs047501"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; 22127RK46C Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047501 Mobile Safari/537.36 V1_AND_SQ_9.1.35_8708_YYB_D QQ/9.1.35 NetType/WIFI WebP/0.3.0 AppId/537265578 Pixel/1080 StatusBarHeight/104 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/1.0285714 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 70,
+      "model_id": "android:xiaomi:22127rk46c",
+      "variant_index": 1,
+      "shell_id": "qq.android",
+      "version_key": "9.2.80",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "tbs047921"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; 22127RK46C Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047921 Mobile Safari/537.36 V1_AND_SQ_9.2.80_13690_YYB_D QQ/9.2.80 NetType/4G WebP/0.3.0 AppId/537348295 Pixel/1080 StatusBarHeight/104 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/1.0285714 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 71,
+      "model_id": "android:xiaomi:23127pn0cc",
+      "variant_index": 0,
+      "shell_id": "qq.android",
+      "version_key": "9.1.35",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "tbs047501"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; 23127PN0CC Build/UKQ1.230804.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047501 Mobile Safari/537.36 V1_AND_SQ_9.1.35_8708_YYB_D QQ/9.1.35 NetType/5G WebP/0.3.0 AppId/537265578 Pixel/1200 StatusBarHeight/134 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/1.0 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 72,
+      "model_id": "android:xiaomi:23127pn0cc",
+      "variant_index": 0,
+      "shell_id": "qq.android",
+      "version_key": "9.2.0",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "tbs047919"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; 23127PN0CC Build/UKQ1.230804.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047919 Mobile Safari/537.36 V1_AND_SQ_9.2.0_10970_YYB_D QQ/9.2.0 NetType/2G WebP/0.3.0 AppId/537303054 Pixel/1200 StatusBarHeight/134 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/1.0 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 73,
+      "model_id": "android:xiaomi:23127pn0cc",
+      "variant_index": 1,
+      "shell_id": "qq.android",
+      "version_key": "9.2.10",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "tbs047907"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; 23127PN0CC Build/AQ3A.240627.003; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047907 Mobile Safari/537.36 V1_AND_SQ_9.2.10_11310_YYB_D QQ/9.2.10 NetType/4G WebP/0.3.0 AppId/537309844 Pixel/1200 StatusBarHeight/134 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/1.0 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 74,
+      "model_id": "android:xiaomi:23127pn0cc",
+      "variant_index": 1,
+      "shell_id": "qq.android",
+      "version_key": "9.2.70",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "tbs047925"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; 23127PN0CC Build/AQ3A.240627.003; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047925 Mobile Safari/537.36 V1_AND_SQ_9.2.70_13350_YYB_D QQ/9.2.70 NetType/5G WebP/0.3.0 AppId/537341688 Pixel/1200 StatusBarHeight/134 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/1.0 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 75,
+      "model_id": "android:xiaomi:23127pn0cc",
+      "variant_index": 2,
+      "shell_id": "qq.android",
+      "version_key": "9.2.5",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "tbs047501"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; 23127PN0CC Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047501 Mobile Safari/537.36 V1_AND_SQ_9.2.5_11142_YYB_D QQ/9.2.5 NetType/5G WebP/0.3.0 AppId/537306618 Pixel/1200 StatusBarHeight/134 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/1.0 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 76,
+      "model_id": "android:xiaomi:23127pn0cc",
+      "variant_index": 2,
+      "shell_id": "qq.android",
+      "version_key": "9.2.80",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "tbs047921"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; 23127PN0CC Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/047921 Mobile Safari/537.36 V1_AND_SQ_9.2.80_13690_YYB_D QQ/9.2.80 NetType/3G WebP/0.3.0 AppId/537348295 Pixel/1200 StatusBarHeight/134 SimpleUISwitch/0 QQTheme/1000 StudyMode/0 CurrentMode/0 CurrentFontScale/1.0 GlobalDensityScale/1.0 AllowLandscape/false InMagicWin/0",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 77,
+      "model_id": "android:honor:amg-an00",
+      "variant_index": 0,
+      "shell_id": "soul.android",
+      "version_key": "6.11.0",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "QU1HLUFOMDCuIE_3JPR89A__8229c25b3478336f7eab236c0da6721e",
+        "soul_time": "04201157"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; AMG-AN00 Build/HONORAMG-AN00; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.11.0/QU1HLUFOMDCuIE_3JPR89A__8229c25b3478336f7eab236c0da6721e/04201157/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 78,
+      "model_id": "android:honor:bkq-an90",
+      "variant_index": 0,
+      "shell_id": "soul.android",
+      "version_key": "6.36.0",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "QktRLUFOOTCbYNxfrjBM3A__648b269cdd119accf630d572ed47abde",
+        "soul_time": "09092339"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; BKQ-AN90 Build/HONORBKQ-ANXX; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.36.0/QktRLUFOOTCbYNxfrjBM3A__648b269cdd119accf630d572ed47abde/09092339/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 79,
+      "model_id": "android:honor:bvl-an00",
+      "variant_index": 0,
+      "shell_id": "soul.android",
+      "version_key": "6.38.0",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "QlZMLUFOMDDU75FQTjcgvA__3681ea649a240bed8fa887f1e7941ac7",
+        "soul_time": "12011033"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; BVL-AN00 Build/HONORBVL-AN00; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.38.0/QlZMLUFOMDDU75FQTjcgvA__3681ea649a240bed8fa887f1e7941ac7/12011033/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 80,
+      "model_id": "android:honor:bvl-an00",
+      "variant_index": 1,
+      "shell_id": "soul.android",
+      "version_key": "6.33.0",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "QlZMLUFOMDDXJLlW32SfHw__69b8b2c0fd18fcae4289d62647e6a49d",
+        "soul_time": "03262304"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; BVL-AN00 Build/HONORBVL-AN00; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.33.0/QlZMLUFOMDDXJLlW32SfHw__69b8b2c0fd18fcae4289d62647e6a49d/03262304/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 81,
+      "model_id": "android:honor:bvl-an00",
+      "variant_index": 2,
+      "shell_id": "soul.android",
+      "version_key": "6.35.0",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "QlZMLUFOMDCJfwQ2N0AvZA__58f9ca0f3f8843f9f156a74d4833c630",
+        "soul_time": "11280605"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; BVL-AN00 Build/HONORBVL-AN00; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.35.0/QlZMLUFOMDCJfwQ2N0AvZA__58f9ca0f3f8843f9f156a74d4833c630/11280605/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 82,
+      "model_id": "android:honor:bvl-an16",
+      "variant_index": 0,
+      "shell_id": "soul.android",
+      "version_key": "6.23.0",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "QlZMLUFOMTboq9O6-92_3w__d7cc132b66845a7a35c598325c54773b",
+        "soul_time": "08150759"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; BVL-AN16 Build/HONORBVL-AN16; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.23.0/QlZMLUFOMTboq9O6-92_3w__d7cc132b66845a7a35c598325c54773b/08150759/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 83,
+      "model_id": "android:honor:bvl-an16",
+      "variant_index": 1,
+      "shell_id": "soul.android",
+      "version_key": "6.22.1",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "QlZMLUFOMTZpvhS81fd1dA__38c91c449aa79a55fda201c921704811",
+        "soul_time": "07270211"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; BVL-AN16 Build/HONORBVL-AN16; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.22.1/QlZMLUFOMTZpvhS81fd1dA__38c91c449aa79a55fda201c921704811/07270211/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 84,
+      "model_id": "android:huawei:ada-al00",
+      "variant_index": 0,
+      "shell_id": "soul.android",
+      "version_key": "5.74.1",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "QURBLUFMMDAcgXOz6E-2Kw__e7186ded74ce1ac3c3d1d4c94ae82bd3",
+        "soul_time": "03231916"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 12; ADA-AL00 Build/HUAWEIADA-AL00; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/5.74.1/QURBLUFMMDAcgXOz6E-2Kw__e7186ded74ce1ac3c3d1d4c94ae82bd3/03231916/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 85,
+      "model_id": "android:huawei:ady-al10",
+      "variant_index": 0,
+      "shell_id": "soul.android",
+      "version_key": "6.38.0",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "QURZLUFMMTAbsRQT86TMVQ__59e1fbfdc46b40af93c2ed779bbbf775",
+        "soul_time": "07201809"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 12; ADY-AL10 Build/HUAWEIADY-AL10; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.38.0/QURZLUFMMTAbsRQT86TMVQ__59e1fbfdc46b40af93c2ed779bbbf775/07201809/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 86,
+      "model_id": "android:huawei:aln-al10",
+      "variant_index": 0,
+      "shell_id": "soul.android",
+      "version_key": "6.32.0",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "QUxOLUFMMTDTaiYGhdJiug__7ff7c90b34707e6023a098e1dbc259c5",
+        "soul_time": "05241115"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 12; ALN-AL10 Build/HUAWEIALN-AL10; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.32.0/QUxOLUFMMTDTaiYGhdJiug__7ff7c90b34707e6023a098e1dbc259c5/05241115/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 87,
+      "model_id": "android:huawei:aln-al80",
+      "variant_index": 0,
+      "shell_id": "soul.android",
+      "version_key": "6.39.0",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "QUxOLUFMODDfIMTOyy44Lw__7ed598bca505eebbef8ef8bc9095ea9c",
+        "soul_time": "10161418"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 12; ALN-AL80 Build/HUAWEIALN-AL80; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.39.0/QUxOLUFMODDfIMTOyy44Lw__7ed598bca505eebbef8ef8bc9095ea9c/10161418/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 88,
+      "model_id": "android:oneplus:phb110",
+      "variant_index": 0,
+      "shell_id": "soul.android",
+      "version_key": "6.35.0",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "UEhCMTEwJfD4UHgRZHDJwA__fc98923862c32b1eae959f59ce279a53",
+        "soul_time": "03152049"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PHB110 Build/TP1A.220905.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.35.0/UEhCMTEwJfD4UHgRZHDJwA__fc98923862c32b1eae959f59ce279a53/03152049/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 89,
+      "model_id": "android:oneplus:phk110",
+      "variant_index": 0,
+      "shell_id": "soul.android",
+      "version_key": "6.18.0",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "UEhLMTEwCf0Ms9IA4G9f4A__2020eb41b61563ed71e684b0f7786e8c",
+        "soul_time": "11061530"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; PHK110 Build/UKQ1.231108.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.18.0/UEhLMTEwCf0Ms9IA4G9f4A__2020eb41b61563ed71e684b0f7786e8c/11061530/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 90,
+      "model_id": "android:oneplus:phk110",
+      "variant_index": 1,
+      "shell_id": "soul.android",
+      "version_key": "6.18.0",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "UEhLMTEwQBJUQ2OlPWHzmw__972714a73775d4fe4a0174878403adfa",
+        "soul_time": "09162345"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; PHK110 Build/AP3A.240617.008; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.18.0/UEhLMTEwQBJUQ2OlPWHzmw__972714a73775d4fe4a0174878403adfa/09162345/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 91,
+      "model_id": "android:oneplus:phk110",
+      "variant_index": 2,
+      "shell_id": "soul.android",
+      "version_key": "6.36.0",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "UEhLMTEwD4yYJa1GlGSf-w__972c0c484400154fc45f83e2573a3770",
+        "soul_time": "12090734"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PHK110 Build/BP2A.250605.015; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.36.0/UEhLMTEwD4yYJa1GlGSf-w__972c0c484400154fc45f83e2573a3770/12090734/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 92,
+      "model_id": "android:oneplus:php110",
+      "variant_index": 0,
+      "shell_id": "soul.android",
+      "version_key": "6.37.0",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "UEhQMTEwWOmkpJRS5DlfHQ__1e1fb721538b068972e04d85eb576b4d",
+        "soul_time": "03081919"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PHP110 Build/BP2A.250605.015; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.37.0/UEhQMTEwWOmkpJRS5DlfHQ__1e1fb721538b068972e04d85eb576b4d/03081919/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 93,
+      "model_id": "android:oppo:pgem10",
+      "variant_index": 0,
+      "shell_id": "soul.android",
+      "version_key": "6.10.0",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "UEdFTTEwvA51XbNyw4qG8g__d81ca14e68718afac6048099fdacacc5",
+        "soul_time": "02132219"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; PGEM10 Build/AP3A.240617.008; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.10.0/UEdFTTEwvA51XbNyw4qG8g__d81ca14e68718afac6048099fdacacc5/02132219/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 94,
+      "model_id": "android:oppo:pgem10",
+      "variant_index": 1,
+      "shell_id": "soul.android",
+      "version_key": "6.14.0",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "UEdFTTEwrl7jLUuTO5pUew__cd4ef6f6ef6030ad19a5afb56a8e63d8",
+        "soul_time": "08061243"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PGEM10 Build/BP2A.250605.015; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.14.0/UEdFTTEwrl7jLUuTO5pUew__cd4ef6f6ef6030ad19a5afb56a8e63d8/08061243/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 95,
+      "model_id": "android:oppo:pgw110",
+      "variant_index": 0,
+      "shell_id": "soul.android",
+      "version_key": "6.12.0",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "UEdXMTEweLoxD-0CVimj9A__af0b56364890feef61807894da59f7a2",
+        "soul_time": "06221529"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; PGW110 Build/AP3A.240617.008; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.12.0/UEdXMTEweLoxD-0CVimj9A__af0b56364890feef61807894da59f7a2/06221529/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 96,
+      "model_id": "android:oppo:pgw110",
+      "variant_index": 1,
+      "shell_id": "soul.android",
+      "version_key": "6.39.0",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "UEdXMTEwQlsYNcjC-ZFr3g__378dabd4bf51915c02099465ef67f3b5",
+        "soul_time": "10020219"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PGW110 Build/BP2A.250605.015; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.39.0/UEdXMTEwQlsYNcjC-ZFr3g__378dabd4bf51915c02099465ef67f3b5/10020219/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 97,
+      "model_id": "android:oppo:pht110",
+      "variant_index": 0,
+      "shell_id": "soul.android",
+      "version_key": "6.29.5",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "UEhUMTEw4IhRgoU02MaTGQ__db20d5d05712d4d4c41157dbdf03e274",
+        "soul_time": "10131704"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PHT110 Build/BP2A.250605.015; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.29.5/UEhUMTEw4IhRgoU02MaTGQ__db20d5d05712d4d4c41157dbdf03e274/10131704/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 98,
+      "model_id": "android:oppo:pht110",
+      "variant_index": 0,
+      "shell_id": "soul.android",
+      "version_key": "6.39.0",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "UEhUMTEwX7G-AnEeCIBNHg__0e379c1e09ead9cb851092d53b29ded0",
+        "soul_time": "11280857"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PHT110 Build/BP2A.250605.015; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.39.0/UEhUMTEwX7G-AnEeCIBNHg__0e379c1e09ead9cb851092d53b29ded0/11280857/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 99,
+      "model_id": "android:oppo:phu110",
+      "variant_index": 0,
+      "shell_id": "soul.android",
+      "version_key": "6.38.5",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "UEhVMTEwM-aki1Uf4Ocm_w__0b50803c48683bda83b346b2ec0d0ad7",
+        "soul_time": "09070900"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PHU110 Build/BP2A.250605.015; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.38.5/UEhVMTEwM-aki1Uf4Ocm_w__0b50803c48683bda83b346b2ec0d0ad7/09070900/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 100,
+      "model_id": "android:vivo:v2183a",
+      "variant_index": 0,
+      "shell_id": "soul.android",
+      "version_key": "6.17.0",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "VjIxODNBH1nA7kuGN6ACOA__8d97f9df7759949afb20c611c8176052",
+        "soul_time": "01010051"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; V2183A Build/AP3A.240905.015.A2; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.17.0/VjIxODNBH1nA7kuGN6ACOA__8d97f9df7759949afb20c611c8176052/01010051/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 101,
+      "model_id": "android:vivo:v2183a",
+      "variant_index": 1,
+      "shell_id": "soul.android",
+      "version_key": "6.6.0",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "chrome109-tbs047611",
+        "soul_token": "VjIxODNBxIAXeQ-JHxPZEg__bf4b59f19e530688d2b81beadd503fe9",
+        "soul_time": "06092249"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; V2183A Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/109.0.5414.86 MQQBrowser/6.2 TBS/047611 Mobile Safari/537.36 SoulApp/6.6.0/VjIxODNBxIAXeQ-JHxPZEg__bf4b59f19e530688d2b81beadd503fe9/06092249/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 102,
+      "model_id": "android:vivo:v2217a",
+      "variant_index": 1,
+      "shell_id": "soul.android",
+      "version_key": "6.13.0",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "VjIyMTdB04hJPb6_yonwbg__a6d5ce292d34c620ae2684ac0a11cf34",
+        "soul_time": "01181221"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; V2217A Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.13.0/VjIyMTdB04hJPb6_yonwbg__a6d5ce292d34c620ae2684ac0a11cf34/01181221/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 103,
+      "model_id": "android:vivo:v2218a",
+      "variant_index": 0,
+      "shell_id": "soul.android",
+      "version_key": "6.23.0",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "VjIyMThB8kyMCIBC3xC_bA__82d5262aec561799ff1c59974587033e",
+        "soul_time": "01041112"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; V2218A Build/AP3A.240905.015.A2; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.23.0/VjIyMThB8kyMCIBC3xC_bA__82d5262aec561799ff1c59974587033e/01041112/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 104,
+      "model_id": "android:vivo:v2218a",
+      "variant_index": 1,
+      "shell_id": "soul.android",
+      "version_key": "6.29.5",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "VjIyMThB36w-AbBSmvLQ0w__bbdefc55149be69a4b4bad913d345cf9",
+        "soul_time": "10080349"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; V2218A Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.29.5/VjIyMThB36w-AbBSmvLQ0w__bbdefc55149be69a4b4bad913d345cf9/10080349/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 105,
+      "model_id": "android:xiaomi:2106118c",
+      "variant_index": 0,
+      "shell_id": "soul.android",
+      "version_key": "6.32.0",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "MjEwNjExOEMy26h76_dCqA__07e918f3dba3dca72e1e67d5f2b5ccff",
+        "soul_time": "04170600"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; 2106118C Build/UKQ1.231207.002; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.32.0/MjEwNjExOEMy26h76_dCqA__07e918f3dba3dca72e1e67d5f2b5ccff/04170600/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 106,
+      "model_id": "android:xiaomi:2210132c",
+      "variant_index": 0,
+      "shell_id": "soul.android",
+      "version_key": "6.33.0",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "MjIxMDEzMkNEcJ5DLV0WuA__125b2dcf5b684ea464c6e9e5a45a8fac",
+        "soul_time": "06102150"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; 2210132C Build/AQ3A.240912.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.33.0/MjIxMDEzMkNEcJ5DLV0WuA__125b2dcf5b684ea464c6e9e5a45a8fac/06102150/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 107,
+      "model_id": "android:xiaomi:2210132c",
+      "variant_index": 1,
+      "shell_id": "soul.android",
+      "version_key": "6.16.0",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "MjIxMDEzMkN5whDkIiGMBA__92c5bbcf5895c1c641796f46b117a6b8",
+        "soul_time": "02011900"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; 2210132C Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.16.0/MjIxMDEzMkN5whDkIiGMBA__92c5bbcf5895c1c641796f46b117a6b8/02011900/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 108,
+      "model_id": "android:xiaomi:2211133c",
+      "variant_index": 0,
+      "shell_id": "soul.android",
+      "version_key": "6.21.0",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "MjIxMTEzM0NWEYLje_CgGA__d358519860987a48c6ed4df8dd33c758",
+        "soul_time": "11250410"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; 2211133C Build/UKQ1.230804.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.21.0/MjIxMTEzM0NWEYLje_CgGA__d358519860987a48c6ed4df8dd33c758/11250410/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 109,
+      "model_id": "android:xiaomi:2211133c",
+      "variant_index": 1,
+      "shell_id": "soul.android",
+      "version_key": "6.21.0",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "MjIxMTEzM0O4q_siFOE-VA__2d835a2825222076bc67e38ac3986aa3",
+        "soul_time": "05200420"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; 2211133C Build/AQ3A.240912.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.21.0/MjIxMTEzM0O4q_siFOE-VA__2d835a2825222076bc67e38ac3986aa3/05200420/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 110,
+      "model_id": "android:xiaomi:2211133c",
+      "variant_index": 2,
+      "shell_id": "soul.android",
+      "version_key": "6.22.1",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "chrome109-tbs047611",
+        "soul_token": "MjIxMTEzM0NauzGu-Edyog__b1a586a0d00c196e70cc813dd4f0b10d",
+        "soul_time": "06071421"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; 2211133C Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/109.0.5414.86 MQQBrowser/6.2 TBS/047611 Mobile Safari/537.36 SoulApp/6.22.1/MjIxMTEzM0NauzGu-Edyog__b1a586a0d00c196e70cc813dd4f0b10d/06071421/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 111,
+      "model_id": "android:xiaomi:22127rk46c",
+      "variant_index": 0,
+      "shell_id": "soul.android",
+      "version_key": "6.10.0",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "MjIxMjdSSzQ2QzSCnTXCfQ__05b703a214ed7b3eeb11de5f60c6398e",
+        "soul_time": "10091725"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; 22127RK46C Build/UKQ1.230804.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.10.0/MjIxMjdSSzQ2QzSCnTXCfQ__05b703a214ed7b3eeb11de5f60c6398e/10091725/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 112,
+      "model_id": "android:xiaomi:22127rk46c",
+      "variant_index": 1,
+      "shell_id": "soul.android",
+      "version_key": "6.28.0",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "MjIxMjdSSzQ2Qx9QiZZAPg__03b93f1acc34d2f473a211e0c7b2f94f",
+        "soul_time": "07140016"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; 22127RK46C Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.28.0/MjIxMjdSSzQ2Qx9QiZZAPg__03b93f1acc34d2f473a211e0c7b2f94f/07140016/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 113,
+      "model_id": "android:xiaomi:23078rkd5c",
+      "variant_index": 0,
+      "shell_id": "soul.android",
+      "version_key": "6.33.0",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "MjMwNzhSS0Q1Q0DqsecsCQ__4f05f5a62b0025f985345e6899ad317e",
+        "soul_time": "03071751"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; 23078RKD5C Build/AP3A.240617.008; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.33.0/MjMwNzhSS0Q1Q0DqsecsCQ__4f05f5a62b0025f985345e6899ad317e/03071751/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 114,
+      "model_id": "android:xiaomi:23078rkd5c",
+      "variant_index": 1,
+      "shell_id": "soul.android",
+      "version_key": "6.23.0",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "MjMwNzhSS0Q1QyA8d1QKAQ__46a7aba4f11add64d63cb48f658c6958",
+        "soul_time": "01091737"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; 23078RKD5C Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.23.0/MjMwNzhSS0Q1QyA8d1QKAQ__46a7aba4f11add64d63cb48f658c6958/01091737/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 115,
+      "model_id": "android:xiaomi:23127pn0cc",
+      "variant_index": 0,
+      "shell_id": "soul.android",
+      "version_key": "6.28.0",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "MjMxMjdQTjBDQ-7bcTH-7Q__4eadd2ac94007b3a2355bedf9aae05b1",
+        "soul_time": "12151637"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; 23127PN0CC Build/UKQ1.230804.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.28.0/MjMxMjdQTjBDQ-7bcTH-7Q__4eadd2ac94007b3a2355bedf9aae05b1/12151637/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 116,
+      "model_id": "android:xiaomi:23127pn0cc",
+      "variant_index": 1,
+      "shell_id": "soul.android",
+      "version_key": "6.20.0",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "MjMxMjdQTjBDQ7Eq3-vC8Q__19738d6727d46bda75af69432302ebd5",
+        "soul_time": "02070055"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; 23127PN0CC Build/AQ3A.240627.003; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.20.0/MjMxMjdQTjBDQ7Eq3-vC8Q__19738d6727d46bda75af69432302ebd5/02070055/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 117,
+      "model_id": "android:xiaomi:23127pn0cc",
+      "variant_index": 2,
+      "shell_id": "soul.android",
+      "version_key": "6.6.0",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "chrome121-tbs048919",
+        "soul_token": "MjMxMjdQTjBDQ03a1kwrKw__eb3d64bb836e9dc38e82f58d315a3a9c",
+        "soul_time": "06211115"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; 23127PN0CC Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 MQQBrowser/6.2 TBS/048919 Mobile Safari/537.36 SoulApp/6.6.0/MjMxMjdQTjBDQ03a1kwrKw__eb3d64bb836e9dc38e82f58d315a3a9c/06211115/arm64-v8a/a",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 118,
+      "model_id": "android:honor:amg-an00",
+      "variant_index": 0,
+      "shell_id": "webview.android",
+      "version_key": "116",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "chrome134"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; AMG-AN00 Build/HONORAMG-AN00; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/116.0.0.0 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 119,
+      "model_id": "android:honor:bkq-an90",
+      "variant_index": 0,
+      "shell_id": "webview.android",
+      "version_key": "137",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "chrome121"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; BKQ-AN90 Build/HONORBKQ-ANXX; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/137.0.7151.115 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 120,
+      "model_id": "android:honor:bvl-an00",
+      "variant_index": 0,
+      "shell_id": "webview.android",
+      "version_key": "130",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "chrome121"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; BVL-AN00 Build/HONORBVL-AN00; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/130.0.6723.86 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 121,
+      "model_id": "android:honor:bvl-an00",
+      "variant_index": 1,
+      "shell_id": "webview.android",
+      "version_key": "134",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "chrome134"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; BVL-AN00 Build/HONORBVL-AN00; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/134.0.6998.136 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 122,
+      "model_id": "android:honor:bvl-an00",
+      "variant_index": 1,
+      "shell_id": "webview.android",
+      "version_key": "138",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "chrome134"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; BVL-AN00 Build/HONORBVL-AN00; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/138.0.7204.179 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 123,
+      "model_id": "android:honor:bvl-an00",
+      "variant_index": 2,
+      "shell_id": "webview.android",
+      "version_key": "144",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "chrome121"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; BVL-AN00 Build/HONORBVL-AN00; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/144.0.7559.59 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 124,
+      "model_id": "android:honor:bvl-an16",
+      "variant_index": 0,
+      "shell_id": "webview.android",
+      "version_key": "134",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "chrome121"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; BVL-AN16 Build/HONORBVL-AN16; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/134.0.6998.136 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 125,
+      "model_id": "android:honor:bvl-an16",
+      "variant_index": 1,
+      "shell_id": "webview.android",
+      "version_key": "135",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "chrome121"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; BVL-AN16 Build/HONORBVL-AN16; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/135.0.7049.78 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 126,
+      "model_id": "android:huawei:ada-al00",
+      "variant_index": 0,
+      "shell_id": "webview.android",
+      "version_key": "114",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "chrome146"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 12; ADA-AL00 Build/HUAWEIADA-AL00; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/114.0.5735.196 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 127,
+      "model_id": "android:huawei:ady-al10",
+      "variant_index": 0,
+      "shell_id": "webview.android",
+      "version_key": "96",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "chrome121"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 12; ADY-AL10 Build/HUAWEIADY-AL10; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/96.0.4664.104 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 128,
+      "model_id": "android:huawei:aln-al10",
+      "variant_index": 0,
+      "shell_id": "webview.android",
+      "version_key": "138",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "chrome121"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 12; ALN-AL10 Build/HUAWEIALN-AL10; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/138.0.7204.179 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 129,
+      "model_id": "android:huawei:aln-al80",
+      "variant_index": 0,
+      "shell_id": "webview.android",
+      "version_key": "99",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "chrome121"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 12; ALN-AL80 Build/HUAWEIALN-AL80; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/99.0.4844.88 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 130,
+      "model_id": "android:oneplus:phb110",
+      "variant_index": 0,
+      "shell_id": "webview.android",
+      "version_key": "134",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "chrome146"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PHB110 Build/TP1A.220905.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/134.0.6998.136 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 131,
+      "model_id": "android:oneplus:phk110",
+      "variant_index": 0,
+      "shell_id": "webview.android",
+      "version_key": "97",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "chrome121"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; PHK110 Build/UKQ1.231108.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/97.0.4692.98 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 132,
+      "model_id": "android:oneplus:phk110",
+      "variant_index": 1,
+      "shell_id": "webview.android",
+      "version_key": "135",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "chrome146"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; PHK110 Build/AP3A.240617.008; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/135.0.7049.78 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 133,
+      "model_id": "android:oneplus:phk110",
+      "variant_index": 2,
+      "shell_id": "webview.android",
+      "version_key": "140",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "chrome146"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PHK110 Build/BP2A.250605.015; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/140.0.7339.207 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 134,
+      "model_id": "android:oneplus:php110",
+      "variant_index": 0,
+      "shell_id": "webview.android",
+      "version_key": "140",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "chrome134"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PHP110 Build/BP2A.250605.015; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/140.0.7339.207 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 135,
+      "model_id": "android:oppo:pgem10",
+      "variant_index": 0,
+      "shell_id": "webview.android",
+      "version_key": "116",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "chrome121"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; PGEM10 Build/AP3A.240617.008; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/116.0.0.0 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 136,
+      "model_id": "android:oppo:pgem10",
+      "variant_index": 1,
+      "shell_id": "webview.android",
+      "version_key": "140",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "chrome121"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PGEM10 Build/BP2A.250605.015; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/140.0.7339.207 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 137,
+      "model_id": "android:oppo:pgw110",
+      "variant_index": 0,
+      "shell_id": "webview.android",
+      "version_key": "116",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "chrome134"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; PGW110 Build/AP3A.240617.008; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/116.0.0.0 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 138,
+      "model_id": "android:oppo:pgw110",
+      "variant_index": 1,
+      "shell_id": "webview.android",
+      "version_key": "143",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "chrome121"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PGW110 Build/BP2A.250605.015; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/143.0.7499.192 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 139,
+      "model_id": "android:oppo:pht110",
+      "variant_index": 0,
+      "shell_id": "webview.android",
+      "version_key": "144",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "chrome121"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PHT110 Build/BP2A.250605.015; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/144.0.7559.59 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 140,
+      "model_id": "android:oppo:phu110",
+      "variant_index": 0,
+      "shell_id": "webview.android",
+      "version_key": "143",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "chrome121"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PHU110 Build/BP2A.250605.015; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/143.0.7499.192 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 141,
+      "model_id": "android:vivo:v2183a",
+      "variant_index": 0,
+      "shell_id": "webview.android",
+      "version_key": "126",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "chrome121"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; V2183A Build/AP3A.240905.015.A2; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/126.0.6478.71 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 142,
+      "model_id": "android:vivo:v2183a",
+      "variant_index": 1,
+      "shell_id": "webview.android",
+      "version_key": "135",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "chrome134"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; V2183A Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/135.0.7049.78 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 143,
+      "model_id": "android:vivo:v2217a",
+      "variant_index": 1,
+      "shell_id": "webview.android",
+      "version_key": "97",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "chrome146"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; V2217A Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/97.0.4692.98 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 144,
+      "model_id": "android:vivo:v2218a",
+      "variant_index": 0,
+      "shell_id": "webview.android",
+      "version_key": "138",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "chrome134"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; V2218A Build/AP3A.240905.015.A2; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/138.0.7204.179 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 145,
+      "model_id": "android:vivo:v2218a",
+      "variant_index": 1,
+      "shell_id": "webview.android",
+      "version_key": "97",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "chrome146"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; V2218A Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/97.0.4692.98 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 146,
+      "model_id": "android:xiaomi:2106118c",
+      "variant_index": 0,
+      "shell_id": "webview.android",
+      "version_key": "130",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "chrome121"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; 2106118C Build/UKQ1.231207.002; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/130.0.6723.86 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 147,
+      "model_id": "android:xiaomi:2210132c",
+      "variant_index": 0,
+      "shell_id": "webview.android",
+      "version_key": "130",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "chrome121"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; 2210132C Build/AQ3A.240912.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/130.0.6723.86 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 148,
+      "model_id": "android:xiaomi:2210132c",
+      "variant_index": 1,
+      "shell_id": "webview.android",
+      "version_key": "140",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "chrome146"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; 2210132C Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/140.0.7339.207 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 149,
+      "model_id": "android:xiaomi:2211133c",
+      "variant_index": 0,
+      "shell_id": "webview.android",
+      "version_key": "130",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "chrome134"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; 2211133C Build/UKQ1.230804.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/130.0.6723.86 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 150,
+      "model_id": "android:xiaomi:2211133c",
+      "variant_index": 1,
+      "shell_id": "webview.android",
+      "version_key": "131",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "chrome146"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; 2211133C Build/AQ3A.240912.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.6778.260 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 151,
+      "model_id": "android:xiaomi:2211133c",
+      "variant_index": 2,
+      "shell_id": "webview.android",
+      "version_key": "135",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "chrome121"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; 2211133C Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/135.0.7049.78 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 152,
+      "model_id": "android:xiaomi:22127rk46c",
+      "variant_index": 0,
+      "shell_id": "webview.android",
+      "version_key": "120",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "chrome121"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; 22127RK46C Build/UKQ1.230804.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/120.0.6099.193 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 153,
+      "model_id": "android:xiaomi:22127rk46c",
+      "variant_index": 1,
+      "shell_id": "webview.android",
+      "version_key": "137",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "chrome121"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; 22127RK46C Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/137.0.7151.115 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 154,
+      "model_id": "android:xiaomi:23078rkd5c",
+      "variant_index": 0,
+      "shell_id": "webview.android",
+      "version_key": "121",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "chrome121"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; 23078RKD5C Build/AP3A.240617.008; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/121.0.6167.71 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 155,
+      "model_id": "android:xiaomi:23078rkd5c",
+      "variant_index": 1,
+      "shell_id": "webview.android",
+      "version_key": "97",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "chrome121"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; 23078RKD5C Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/97.0.4692.98 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 156,
+      "model_id": "android:xiaomi:23127pn0cc",
+      "variant_index": 0,
+      "shell_id": "webview.android",
+      "version_key": "99",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "chrome121"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; 23127PN0CC Build/UKQ1.230804.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/99.0.4844.88 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 157,
+      "model_id": "android:xiaomi:23127pn0cc",
+      "variant_index": 1,
+      "shell_id": "webview.android",
+      "version_key": "138",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "chrome121"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; 23127PN0CC Build/AQ3A.240627.003; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/138.0.7204.179 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 158,
+      "model_id": "android:xiaomi:23127pn0cc",
+      "variant_index": 2,
+      "shell_id": "webview.android",
+      "version_key": "134",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "chrome134"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; 23127PN0CC Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/134.0.6998.136 Mobile Safari/537.36",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 159,
+      "model_id": "android:honor:amg-an00",
+      "variant_index": 0,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.70.3060",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "973994b5e623718ba9305af4402d7103adcac4d8",
+        "mmwebid": "906863423203"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; AMG-AN00 Build/HONORAMG-AN00; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/906863423203 REV/973994b5e623718ba9305af4402d7103adcac4d8 MicroMessenger/8.0.70.3060(0x28004652) WeChat/arm64 Weixin NetType/2G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 160,
+      "model_id": "android:honor:bkq-an90",
+      "variant_index": 0,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.72.3100",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "b4237af89c80005c0a33b16a75445e1ba7349f5b",
+        "mmwebid": "426749596430"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; BKQ-AN90 Build/HONORBKQ-ANXX; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/426749596430 REV/b4237af89c80005c0a33b16a75445e1ba7349f5b MicroMessenger/8.0.72.3100(0x28004853) WeChat/arm64 Weixin NetType/3G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 161,
+      "model_id": "android:honor:bvl-an00",
+      "variant_index": 0,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.71.3080",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "1a7e5ff099ebd00b1f92d492441b73c7ed1b00db",
+        "mmwebid": "536425970204"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; BVL-AN00 Build/HONORBVL-AN00; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/536425970204 REV/1a7e5ff099ebd00b1f92d492441b73c7ed1b00db MicroMessenger/8.0.71.3080(0x28004750) WeChat/arm64 Weixin NetType/2G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 162,
+      "model_id": "android:honor:bvl-an00",
+      "variant_index": 1,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.70.3060",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "3e139223c23e48aabf2f989af8499eb5d633fb42",
+        "mmwebid": "970156963313"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; BVL-AN00 Build/HONORBVL-AN00; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/970156963313 REV/3e139223c23e48aabf2f989af8499eb5d633fb42 MicroMessenger/8.0.70.3060(0x28004652) WeChat/arm64 Weixin NetType/3G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 163,
+      "model_id": "android:honor:bvl-an00",
+      "variant_index": 2,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.71.3080",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "19e97bf3f66892ce5c6e457432fbca83d941beef",
+        "mmwebid": "532199710167"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; BVL-AN00 Build/HONORBVL-AN00; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/532199710167 REV/19e97bf3f66892ce5c6e457432fbca83d941beef MicroMessenger/8.0.71.3080(0x28004750) WeChat/arm64 Weixin NetType/3G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 164,
+      "model_id": "android:honor:bvl-an16",
+      "variant_index": 0,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.74.3120",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "1eceeb4daf4df5f05f42be15b8c314923a76a6b4",
+        "mmwebid": "367995363449"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; BVL-AN16 Build/HONORBVL-AN16; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/367995363449 REV/1eceeb4daf4df5f05f42be15b8c314923a76a6b4 MicroMessenger/8.0.74.3120(0x28004A36) WeChat/arm64 Weixin NetType/4G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 165,
+      "model_id": "android:honor:bvl-an16",
+      "variant_index": 1,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.74.3120",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "9947737d9e183057a9be526df85ae42bc4254f30",
+        "mmwebid": "716228316791"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; BVL-AN16 Build/HONORBVL-AN16; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/716228316791 REV/9947737d9e183057a9be526df85ae42bc4254f30 MicroMessenger/8.0.74.3120(0x28004A36) WeChat/arm64 Weixin NetType/2G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 166,
+      "model_id": "android:huawei:ada-al00",
+      "variant_index": 0,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.71.3080",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "0f10006b1f47ae062241925caa55eda2e0bc712e",
+        "mmwebid": "847750139144"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 12; ADA-AL00 Build/HUAWEIADA-AL00; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/847750139144 REV/0f10006b1f47ae062241925caa55eda2e0bc712e MicroMessenger/8.0.71.3080(0x28004750) WeChat/arm64 Weixin NetType/5G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 167,
+      "model_id": "android:huawei:ady-al10",
+      "variant_index": 0,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.74.3120",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "6d1f789cb3f9ad5e63c66e701c9f5ebfeb5f2c56",
+        "mmwebid": "551583733768"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 12; ADY-AL10 Build/HUAWEIADY-AL10; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/551583733768 REV/6d1f789cb3f9ad5e63c66e701c9f5ebfeb5f2c56 MicroMessenger/8.0.74.3120(0x28004A36) WeChat/arm64 Weixin NetType/3G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 168,
+      "model_id": "android:huawei:aln-al10",
+      "variant_index": 0,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.70.3060",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "57f3692db6ccebebc39047aab9668f7eb9d33491",
+        "mmwebid": "923877821027"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 12; ALN-AL10 Build/HUAWEIALN-AL10; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/923877821027 REV/57f3692db6ccebebc39047aab9668f7eb9d33491 MicroMessenger/8.0.70.3060(0x28004652) WeChat/arm64 Weixin NetType/5G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 169,
+      "model_id": "android:huawei:aln-al80",
+      "variant_index": 0,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.71.3080",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "82d3b0a937f06f0a8cc94386a067710700ba0473",
+        "mmwebid": "834176268528"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 12; ALN-AL80 Build/HUAWEIALN-AL80; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/834176268528 REV/82d3b0a937f06f0a8cc94386a067710700ba0473 MicroMessenger/8.0.71.3080(0x28004750) WeChat/arm64 Weixin NetType/5G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 170,
+      "model_id": "android:oneplus:phb110",
+      "variant_index": 0,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.74.3120",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "28228d2db1c0beb19e10b5c0cc27927ec46d96a7",
+        "mmwebid": "608875086260"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PHB110 Build/TP1A.220905.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/608875086260 REV/28228d2db1c0beb19e10b5c0cc27927ec46d96a7 MicroMessenger/8.0.74.3120(0x28004A36) WeChat/arm64 Weixin NetType/2G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 171,
+      "model_id": "android:oneplus:phk110",
+      "variant_index": 0,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.70.3060",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "98406abb75e24dfd42394f3254432b41f675ec70",
+        "mmwebid": "142602107692"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; PHK110 Build/UKQ1.231108.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/142602107692 REV/98406abb75e24dfd42394f3254432b41f675ec70 MicroMessenger/8.0.70.3060(0x28004652) WeChat/arm64 Weixin NetType/WIFI Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 172,
+      "model_id": "android:oneplus:phk110",
+      "variant_index": 1,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.71.3080",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "e9bb33531fa091a6afa59e4a68b013df6e65bed2",
+        "mmwebid": "758413439607"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; PHK110 Build/AP3A.240617.008; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/758413439607 REV/e9bb33531fa091a6afa59e4a68b013df6e65bed2 MicroMessenger/8.0.71.3080(0x28004750) WeChat/arm64 Weixin NetType/3G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 173,
+      "model_id": "android:oneplus:phk110",
+      "variant_index": 1,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.74.3120",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "345ce01937237f7a5d15e2770d17e54bcd304779",
+        "mmwebid": "928132955892"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; PHK110 Build/AP3A.240617.008; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/928132955892 REV/345ce01937237f7a5d15e2770d17e54bcd304779 MicroMessenger/8.0.74.3120(0x28004A36) WeChat/arm64 Weixin NetType/5G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 174,
+      "model_id": "android:oneplus:phk110",
+      "variant_index": 2,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.72.3100",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "ff0c72f320a38f406cfb64e8a0bae206dd6162e6",
+        "mmwebid": "633713669267"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PHK110 Build/BP2A.250605.015; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/633713669267 REV/ff0c72f320a38f406cfb64e8a0bae206dd6162e6 MicroMessenger/8.0.72.3100(0x28004853) WeChat/arm64 Weixin NetType/2G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 175,
+      "model_id": "android:oneplus:php110",
+      "variant_index": 0,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.70.3060",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "bb5d2bfd3cb6e5346fdd6b2efe29e7c128a6eed0",
+        "mmwebid": "651648818064"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PHP110 Build/BP2A.250605.015; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/651648818064 REV/bb5d2bfd3cb6e5346fdd6b2efe29e7c128a6eed0 MicroMessenger/8.0.70.3060(0x28004652) WeChat/arm64 Weixin NetType/2G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 176,
+      "model_id": "android:oppo:pgem10",
+      "variant_index": 0,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.72.3100",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "6b2d7cc0a8595e65ef2567b6ad92494ca63b4bea",
+        "mmwebid": "748194139388"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; PGEM10 Build/AP3A.240617.008; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/748194139388 REV/6b2d7cc0a8595e65ef2567b6ad92494ca63b4bea MicroMessenger/8.0.72.3100(0x28004853) WeChat/arm64 Weixin NetType/4G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 177,
+      "model_id": "android:oppo:pgem10",
+      "variant_index": 1,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.74.3120",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "bb33feb0bf24ba313daf251318512bacc005acdb",
+        "mmwebid": "756247267329"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PGEM10 Build/BP2A.250605.015; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/756247267329 REV/bb33feb0bf24ba313daf251318512bacc005acdb MicroMessenger/8.0.74.3120(0x28004A36) WeChat/arm64 Weixin NetType/WIFI Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 178,
+      "model_id": "android:oppo:pgw110",
+      "variant_index": 0,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.70.3060",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "f11269cda411e87f33d5622bbb18271c176bd9c4",
+        "mmwebid": "948379733090"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; PGW110 Build/AP3A.240617.008; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/948379733090 REV/f11269cda411e87f33d5622bbb18271c176bd9c4 MicroMessenger/8.0.70.3060(0x28004652) WeChat/arm64 Weixin NetType/5G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 179,
+      "model_id": "android:oppo:pgw110",
+      "variant_index": 1,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.71.3080",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "d2d5000778d2e1ac17a735bb2e9260cb82c23649",
+        "mmwebid": "362082648423"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PGW110 Build/BP2A.250605.015; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/362082648423 REV/d2d5000778d2e1ac17a735bb2e9260cb82c23649 MicroMessenger/8.0.71.3080(0x28004750) WeChat/arm64 Weixin NetType/WIFI Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 180,
+      "model_id": "android:oppo:pht110",
+      "variant_index": 0,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.71.3080",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "6440be55d4a6b52f2b91fdc006530b81a41a9782",
+        "mmwebid": "224826219074"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PHT110 Build/BP2A.250605.015; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/224826219074 REV/6440be55d4a6b52f2b91fdc006530b81a41a9782 MicroMessenger/8.0.71.3080(0x28004750) WeChat/arm64 Weixin NetType/4G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 181,
+      "model_id": "android:oppo:phu110",
+      "variant_index": 0,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.71.3080",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "a5633b17a966cd025b6e456a024e862c9d3e9aa0",
+        "mmwebid": "765150597821"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; PHU110 Build/BP2A.250605.015; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/765150597821 REV/a5633b17a966cd025b6e456a024e862c9d3e9aa0 MicroMessenger/8.0.71.3080(0x28004750) WeChat/arm64 Weixin NetType/3G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 182,
+      "model_id": "android:vivo:v2183a",
+      "variant_index": 0,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.70.3060",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "655b8b531ad474daaedff93c8c56f8d00d93e6cc",
+        "mmwebid": "854404825068"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; V2183A Build/AP3A.240905.015.A2; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/854404825068 REV/655b8b531ad474daaedff93c8c56f8d00d93e6cc MicroMessenger/8.0.70.3060(0x28004652) WeChat/arm64 Weixin NetType/WIFI Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 183,
+      "model_id": "android:vivo:v2183a",
+      "variant_index": 1,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.70.3060",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "9ae8a28c84492ddb9271b100c21aa0eb5521aa3d",
+        "mmwebid": "234771474552"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; V2183A Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/234771474552 REV/9ae8a28c84492ddb9271b100c21aa0eb5521aa3d MicroMessenger/8.0.70.3060(0x28004652) WeChat/arm64 Weixin NetType/4G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 184,
+      "model_id": "android:vivo:v2217a",
+      "variant_index": 1,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.74.3120",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "ae8f1a89f85c18b9badc5f3e0ed6bb720d21fae6",
+        "mmwebid": "473396964783"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; V2217A Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/473396964783 REV/ae8f1a89f85c18b9badc5f3e0ed6bb720d21fae6 MicroMessenger/8.0.74.3120(0x28004A36) WeChat/arm64 Weixin NetType/5G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 185,
+      "model_id": "android:vivo:v2218a",
+      "variant_index": 0,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.71.3080",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "7459038ad1c6250b09ca614d46d0ebfe3331dc52",
+        "mmwebid": "552343064516"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; V2218A Build/AP3A.240905.015.A2; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/552343064516 REV/7459038ad1c6250b09ca614d46d0ebfe3331dc52 MicroMessenger/8.0.71.3080(0x28004750) WeChat/arm64 Weixin NetType/WIFI Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 186,
+      "model_id": "android:vivo:v2218a",
+      "variant_index": 1,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.70.3060",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "91832790ebc1616234e6686759f36aa5773456c2",
+        "mmwebid": "716533420304"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; V2218A Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/716533420304 REV/91832790ebc1616234e6686759f36aa5773456c2 MicroMessenger/8.0.70.3060(0x28004652) WeChat/arm64 Weixin NetType/5G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 187,
+      "model_id": "android:xiaomi:2106118c",
+      "variant_index": 0,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.70.3060",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "69022c153db8c529b9a57f2b7dfeb18b7551d35a",
+        "mmwebid": "445751754770"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; 2106118C Build/UKQ1.231207.002; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/445751754770 REV/69022c153db8c529b9a57f2b7dfeb18b7551d35a MicroMessenger/8.0.70.3060(0x28004652) WeChat/arm64 Weixin NetType/4G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 188,
+      "model_id": "android:xiaomi:2210132c",
+      "variant_index": 0,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.74.3120",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "2215a6e1e38b5aa479eb2c841739dd51a47e2db5",
+        "mmwebid": "260809749658"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; 2210132C Build/AQ3A.240912.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/260809749658 REV/2215a6e1e38b5aa479eb2c841739dd51a47e2db5 MicroMessenger/8.0.74.3120(0x28004A36) WeChat/arm64 Weixin NetType/4G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 189,
+      "model_id": "android:xiaomi:2210132c",
+      "variant_index": 1,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.72.3100",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "d667140781c8137da21397925e46261405efb24b",
+        "mmwebid": "288231106280"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; 2210132C Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/288231106280 REV/d667140781c8137da21397925e46261405efb24b MicroMessenger/8.0.72.3100(0x28004853) WeChat/arm64 Weixin NetType/WIFI Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 190,
+      "model_id": "android:xiaomi:2211133c",
+      "variant_index": 0,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.71.3080",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "ad2c77c5c597fea091953791329696086b31d70c",
+        "mmwebid": "472865257184"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; 2211133C Build/UKQ1.230804.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/472865257184 REV/ad2c77c5c597fea091953791329696086b31d70c MicroMessenger/8.0.71.3080(0x28004750) WeChat/arm64 Weixin NetType/2G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 191,
+      "model_id": "android:xiaomi:2211133c",
+      "variant_index": 1,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.74.3120",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "a2a25de8fe0dabab308d13209bb85fdcda416035",
+        "mmwebid": "103068054557"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; 2211133C Build/AQ3A.240912.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/103068054557 REV/a2a25de8fe0dabab308d13209bb85fdcda416035 MicroMessenger/8.0.74.3120(0x28004A36) WeChat/arm64 Weixin NetType/WIFI Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 192,
+      "model_id": "android:xiaomi:2211133c",
+      "variant_index": 2,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.72.3100",
+      "net_type": "4g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "f492815a4d25be58b2c2bac2f03fe595f586cfaa",
+        "mmwebid": "976620764098"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; 2211133C Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/976620764098 REV/f492815a4d25be58b2c2bac2f03fe595f586cfaa MicroMessenger/8.0.72.3100(0x28004853) WeChat/arm64 Weixin NetType/4G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 193,
+      "model_id": "android:xiaomi:22127rk46c",
+      "variant_index": 0,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.72.3100",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "55c0cac009aa365f55125eac0d1896b1dce79405",
+        "mmwebid": "677314318013"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; 22127RK46C Build/UKQ1.230804.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/677314318013 REV/55c0cac009aa365f55125eac0d1896b1dce79405 MicroMessenger/8.0.72.3100(0x28004853) WeChat/arm64 Weixin NetType/3G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 194,
+      "model_id": "android:xiaomi:22127rk46c",
+      "variant_index": 1,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.72.3100",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "6daa15db1060a6bf710d083472360a448d8c9489",
+        "mmwebid": "412983713238"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; 22127RK46C Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/412983713238 REV/6daa15db1060a6bf710d083472360a448d8c9489 MicroMessenger/8.0.72.3100(0x28004853) WeChat/arm64 Weixin NetType/5G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 195,
+      "model_id": "android:xiaomi:23078rkd5c",
+      "variant_index": 0,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.70.3060",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "233758d7b15da83e5ee3990b7c8f3350ef6400c7",
+        "mmwebid": "491920245654"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; 23078RKD5C Build/AP3A.240617.008; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/491920245654 REV/233758d7b15da83e5ee3990b7c8f3350ef6400c7 MicroMessenger/8.0.70.3060(0x28004652) WeChat/arm64 Weixin NetType/3G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 196,
+      "model_id": "android:xiaomi:23078rkd5c",
+      "variant_index": 1,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.72.3100",
+      "net_type": "2g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "982e3966b39c62450aabe19118adf05d6599e799",
+        "mmwebid": "779462621210"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; 23078RKD5C Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/779462621210 REV/982e3966b39c62450aabe19118adf05d6599e799 MicroMessenger/8.0.72.3100(0x28004853) WeChat/arm64 Weixin NetType/2G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 197,
+      "model_id": "android:xiaomi:23127pn0cc",
+      "variant_index": 0,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.72.3100",
+      "net_type": "wifi",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "28cebb231e4969bbfd2da7ffbae3c71c83ec0b32",
+        "mmwebid": "673791757462"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 14; 23127PN0CC Build/UKQ1.230804.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/673791757462 REV/28cebb231e4969bbfd2da7ffbae3c71c83ec0b32 MicroMessenger/8.0.72.3100(0x28004853) WeChat/arm64 Weixin NetType/WIFI Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 198,
+      "model_id": "android:xiaomi:23127pn0cc",
+      "variant_index": 1,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.74.3120",
+      "net_type": "3g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "24b82e73c1bae4cc5afc2c64a0b7e62e90ad6291",
+        "mmwebid": "695927052268"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 15; 23127PN0CC Build/AQ3A.240627.003; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/695927052268 REV/24b82e73c1bae4cc5afc2c64a0b7e62e90ad6291 MicroMessenger/8.0.74.3120(0x28004A36) WeChat/arm64 Weixin NetType/3G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    },
+    {
+      "index": 199,
+      "model_id": "android:xiaomi:23127pn0cc",
+      "variant_index": 2,
+      "shell_id": "wechat.android",
+      "version_key": "8.0.72.3100",
+      "net_type": "5g",
+      "session": {
+        "variant_id": "chrome146-xweb1460149-sdk20260502",
+        "rev": "94547be22735812a0c30988e1dd8d7591cc93d75",
+        "mmwebid": "224737433757"
+      },
+      "ua": "Mozilla/5.0 (Linux; Android 16; 23127PN0CC Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/146.0.7680.178 Mobile Safari/537.36 XWEB/1460149 MMWEBSDK/20260502 MMWEBID/224737433757 REV/94547be22735812a0c30988e1dd8d7591cc93d75 MicroMessenger/8.0.72.3100(0x28004853) WeChat/arm64 Weixin NetType/5G Language/zh_CN ABI/arm64",
+      "data_version": "seed-2026.11.30.1"
+    }
+  ]
+}

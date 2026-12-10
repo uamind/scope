@@ -1,0 +1,29 @@
+{
+  "_meta": {
+    "coverage": {
+      "buckets": 11
+    },
+    "note": "键 = Android 逻辑密度 dpi，值 = devicePixelRatio；校验用容差比对桶值。",
+    "schema": "density-buckets/1",
+    "sources": [
+      {
+        "note": "计划书 §3.1 的 8 档 + 真实设备常用的 400/420/440（2.5/2.625/2.75）",
+        "ref": "https://developer.android.com/reference/android/util/DisplayMetrics",
+        "source": "android_displaymetrics"
+      }
+    ]
+  },
+  "buckets": {
+    "120": 0.75,
+    "160": 1.0,
+    "213": 1.33,
+    "240": 1.5,
+    "320": 2.0,
+    "400": 2.5,
+    "420": 2.625,
+    "440": 2.75,
+    "480": 3.0,
+    "560": 3.5,
+    "640": 4.0
+  }
+}

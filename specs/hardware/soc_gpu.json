@@ -1,0 +1,468 @@
+{
+  "_meta": {
+    "coverage": {
+      "chipsets": 29,
+      "distinct_sources": 8
+    },
+    "normalization": "同一颗 GPU 的两种书写（Adreno (TM) N / Adreno N）都登记；不登记未验证的 chipset",
+    "note": "键是同一颗 SoC 的多种写法（部件号 + 营销名），查表大小写不敏感；值是允许的 WebGL renderer 拼写。未登记的 chipset 表示公开出处不足，校验时跳过该条（不猜）。",
+    "schema": "soc-gpu/1",
+    "sources": [
+      [
+        "phonedb",
+        "https://phonedb.net/index.php?m=device&id=19458",
+        "73c37964ae1e6cb00c3e8f47401bb236e2f4988489a1e10a66928bd3c71abb1c"
+      ],
+      [
+        "phonedb",
+        "https://phonedb.net/index.php?m=device&id=19596",
+        "55ab809fd6ef1a6e68d6d2ff3fda1b133d77652e0e16b879f912b4d1ce3a1050"
+      ],
+      [
+        "phonedb",
+        "https://phonedb.net/index.php?m=device&id=19726",
+        "a5a739621968d9f0b921d55358b462410462196007d22a582c1cf89475365b34"
+      ],
+      [
+        "phonedb",
+        "https://phonedb.net/index.php?m=device&id=20180",
+        "57470e85b552e14140eec5a7aed339cf7c739723a59139702c06b7ac75df7c33"
+      ],
+      [
+        "phonedb",
+        "https://phonedb.net/index.php?m=device&id=20530",
+        "5397ae6c12b1214623a12ecf9148ac94561a4ace8912dba06a00de63372820f3"
+      ],
+      [
+        "phonedb",
+        "https://phonedb.net/index.php?m=device&id=23172",
+        "eebec42759b658f50ca9eacfea36a9fcb8b796735f111dbe1b5b5f51ca486330"
+      ],
+      [
+        "wikipedia_mediatek_list",
+        "https://en.wikipedia.org/w/index.php?oldid=1383869787",
+        "a625f5294a0384facc4ae66d5dee32c4332e4aeab164f1b9297c40e3fbb03350"
+      ],
+      [
+        "wikipedia_snapdragon_list",
+        "https://en.wikipedia.org/w/index.php?oldid=1386177649",
+        "ee049e9ae41434de667e7cd1e67ce0d1d300e3854f0aeda6ec09b0c32dcf17c4"
+      ]
+    ]
+  },
+  "chipsets": {
+    "Dimensity 810": {
+      "gpus": [
+        "Mali-G57MP2",
+        "Mali-G57 MC2"
+      ],
+      "sources": [
+        {
+          "note": "Dimensity 810 / MT6833P 实测页",
+          "ref": "https://phonedb.net/index.php?m=device&id=19726",
+          "sha256": "a5a739621968d9f0b921d55358b462410462196007d22a582c1cf89475365b34",
+          "source": "phonedb"
+        }
+      ]
+    },
+    "Dimensity 9000": {
+      "gpus": [
+        "Mali-G710 MC10"
+      ],
+      "sources": [
+        {
+          "note": "List of MediaTek systems on chips（同上）",
+          "ref": "https://en.wikipedia.org/w/index.php?oldid=1383869787",
+          "sha256": "a625f5294a0384facc4ae66d5dee32c4332e4aeab164f1b9297c40e3fbb03350",
+          "source": "wikipedia_mediatek_list"
+        }
+      ]
+    },
+    "Dimensity 9300": {
+      "gpus": [
+        "Mali-G720 MC12",
+        "Immortalis-G720 MC12"
+      ],
+      "sources": [
+        {
+          "note": "List of MediaTek systems on chips（同上）",
+          "ref": "https://en.wikipedia.org/w/index.php?oldid=1383869787",
+          "sha256": "a625f5294a0384facc4ae66d5dee32c4332e4aeab164f1b9297c40e3fbb03350",
+          "source": "wikipedia_mediatek_list"
+        }
+      ]
+    },
+    "Hi36A0": {
+      "gpus": [
+        "Maleoon 910"
+      ],
+      "sources": [
+        {
+          "note": "HiSilicon KIRIN9000S / Hi36A0 实测页",
+          "ref": "https://phonedb.net/index.php?m=device&id=23172",
+          "sha256": "eebec42759b658f50ca9eacfea36a9fcb8b796735f111dbe1b5b5f51ca486330",
+          "source": "phonedb"
+        }
+      ]
+    },
+    "KIRIN9000S": {
+      "gpus": [
+        "Maleoon 910"
+      ],
+      "sources": [
+        {
+          "note": "HiSilicon KIRIN9000S / Hi36A0 实测页",
+          "ref": "https://phonedb.net/index.php?m=device&id=23172",
+          "sha256": "eebec42759b658f50ca9eacfea36a9fcb8b796735f111dbe1b5b5f51ca486330",
+          "source": "phonedb"
+        }
+      ]
+    },
+    "Kirin 9000S": {
+      "gpus": [
+        "Maleoon 910"
+      ],
+      "sources": [
+        {
+          "note": "HiSilicon KIRIN9000S / Hi36A0 实测页",
+          "ref": "https://phonedb.net/index.php?m=device&id=23172",
+          "sha256": "eebec42759b658f50ca9eacfea36a9fcb8b796735f111dbe1b5b5f51ca486330",
+          "source": "phonedb"
+        }
+      ]
+    },
+    "MT6833P": {
+      "gpus": [
+        "Mali-G57MP2",
+        "Mali-G57 MC2"
+      ],
+      "sources": [
+        {
+          "note": "Dimensity 810 / MT6833P 实测页",
+          "ref": "https://phonedb.net/index.php?m=device&id=19726",
+          "sha256": "a5a739621968d9f0b921d55358b462410462196007d22a582c1cf89475365b34",
+          "source": "phonedb"
+        }
+      ]
+    },
+    "MT6983": {
+      "gpus": [
+        "Mali-G710 MC10"
+      ],
+      "sources": [
+        {
+          "note": "List of MediaTek systems on chips（同上）",
+          "ref": "https://en.wikipedia.org/w/index.php?oldid=1383869787",
+          "sha256": "a625f5294a0384facc4ae66d5dee32c4332e4aeab164f1b9297c40e3fbb03350",
+          "source": "wikipedia_mediatek_list"
+        }
+      ]
+    },
+    "MT6989": {
+      "gpus": [
+        "Mali-G720 MC12",
+        "Immortalis-G720 MC12"
+      ],
+      "sources": [
+        {
+          "note": "List of MediaTek systems on chips（同上）",
+          "ref": "https://en.wikipedia.org/w/index.php?oldid=1383869787",
+          "sha256": "a625f5294a0384facc4ae66d5dee32c4332e4aeab164f1b9297c40e3fbb03350",
+          "source": "wikipedia_mediatek_list"
+        }
+      ]
+    },
+    "SM7325": {
+      "gpus": [
+        "Adreno (TM) 642L",
+        "Adreno 642L"
+      ],
+      "sources": [
+        {
+          "note": "Snapdragon 778G / SM7325 实测页",
+          "ref": "https://phonedb.net/index.php?m=device&id=19596",
+          "sha256": "55ab809fd6ef1a6e68d6d2ff3fda1b133d77652e0e16b879f912b4d1ce3a1050",
+          "source": "phonedb"
+        }
+      ]
+    },
+    "SM7675": {
+      "gpus": [
+        "Adreno (TM) 732",
+        "Adreno 732"
+      ],
+      "sources": [
+        {
+          "note": "List of Qualcomm Snapdragon systems on chips（表格里的 SoC 型号 ↔ GPU 列）",
+          "ref": "https://en.wikipedia.org/w/index.php?oldid=1386177649",
+          "sha256": "ee049e9ae41434de667e7cd1e67ce0d1d300e3854f0aeda6ec09b0c32dcf17c4",
+          "source": "wikipedia_snapdragon_list"
+        }
+      ]
+    },
+    "SM8250": {
+      "gpus": [
+        "Adreno (TM) 650",
+        "Adreno 650"
+      ],
+      "sources": [
+        {
+          "note": "List of Qualcomm Snapdragon systems on chips（表格里的 SoC 型号 ↔ GPU 列）",
+          "ref": "https://en.wikipedia.org/w/index.php?oldid=1386177649",
+          "sha256": "ee049e9ae41434de667e7cd1e67ce0d1d300e3854f0aeda6ec09b0c32dcf17c4",
+          "source": "wikipedia_snapdragon_list"
+        }
+      ]
+    },
+    "SM8250-AC": {
+      "gpus": [
+        "Adreno (TM) 650",
+        "Adreno 650"
+      ],
+      "sources": [
+        {
+          "note": "Snapdragon 870 / SM8250-AC 实测页",
+          "ref": "https://phonedb.net/index.php?m=device&id=20180",
+          "sha256": "57470e85b552e14140eec5a7aed339cf7c739723a59139702c06b7ac75df7c33",
+          "source": "phonedb"
+        }
+      ]
+    },
+    "SM8350": {
+      "gpus": [
+        "Adreno (TM) 660",
+        "Adreno 660"
+      ],
+      "sources": [
+        {
+          "note": "List of Qualcomm Snapdragon systems on chips（表格里的 SoC 型号 ↔ GPU 列）",
+          "ref": "https://en.wikipedia.org/w/index.php?oldid=1386177649",
+          "sha256": "ee049e9ae41434de667e7cd1e67ce0d1d300e3854f0aeda6ec09b0c32dcf17c4",
+          "source": "wikipedia_snapdragon_list"
+        }
+      ]
+    },
+    "SM8350-AC": {
+      "gpus": [
+        "Adreno (TM) 660",
+        "Adreno 660"
+      ],
+      "sources": [
+        {
+          "note": "Snapdragon 888+ / SM8350-AC 实测页",
+          "ref": "https://phonedb.net/index.php?m=device&id=19458",
+          "sha256": "73c37964ae1e6cb00c3e8f47401bb236e2f4988489a1e10a66928bd3c71abb1c",
+          "source": "phonedb"
+        }
+      ]
+    },
+    "SM8450": {
+      "gpus": [
+        "Adreno (TM) 730",
+        "Adreno 730"
+      ],
+      "sources": [
+        {
+          "note": "List of Qualcomm Snapdragon systems on chips（表格里的 SoC 型号 ↔ GPU 列）",
+          "ref": "https://en.wikipedia.org/w/index.php?oldid=1386177649",
+          "sha256": "ee049e9ae41434de667e7cd1e67ce0d1d300e3854f0aeda6ec09b0c32dcf17c4",
+          "source": "wikipedia_snapdragon_list"
+        },
+        {
+          "note": "Snapdragon 8 Gen 1 / SM8450 实测页",
+          "ref": "https://phonedb.net/index.php?m=device&id=20530",
+          "sha256": "5397ae6c12b1214623a12ecf9148ac94561a4ace8912dba06a00de63372820f3",
+          "source": "phonedb"
+        }
+      ]
+    },
+    "SM8550": {
+      "gpus": [
+        "Adreno (TM) 740",
+        "Adreno 740"
+      ],
+      "sources": [
+        {
+          "note": "List of Qualcomm Snapdragon systems on chips（表格里的 SoC 型号 ↔ GPU 列）",
+          "ref": "https://en.wikipedia.org/w/index.php?oldid=1386177649",
+          "sha256": "ee049e9ae41434de667e7cd1e67ce0d1d300e3854f0aeda6ec09b0c32dcf17c4",
+          "source": "wikipedia_snapdragon_list"
+        }
+      ]
+    },
+    "SM8650": {
+      "gpus": [
+        "Adreno (TM) 750",
+        "Adreno 750"
+      ],
+      "sources": [
+        {
+          "note": "List of Qualcomm Snapdragon systems on chips（表格里的 SoC 型号 ↔ GPU 列）",
+          "ref": "https://en.wikipedia.org/w/index.php?oldid=1386177649",
+          "sha256": "ee049e9ae41434de667e7cd1e67ce0d1d300e3854f0aeda6ec09b0c32dcf17c4",
+          "source": "wikipedia_snapdragon_list"
+        }
+      ]
+    },
+    "SM8750": {
+      "gpus": [
+        "Adreno (TM) 830",
+        "Adreno 830"
+      ],
+      "sources": [
+        {
+          "note": "List of Qualcomm Snapdragon systems on chips（表格里的 SoC 型号 ↔ GPU 列）",
+          "ref": "https://en.wikipedia.org/w/index.php?oldid=1386177649",
+          "sha256": "ee049e9ae41434de667e7cd1e67ce0d1d300e3854f0aeda6ec09b0c32dcf17c4",
+          "source": "wikipedia_snapdragon_list"
+        }
+      ]
+    },
+    "Snapdragon 7+ Gen 3": {
+      "gpus": [
+        "Adreno (TM) 732",
+        "Adreno 732"
+      ],
+      "sources": [
+        {
+          "note": "List of Qualcomm Snapdragon systems on chips（表格里的 SoC 型号 ↔ GPU 列）",
+          "ref": "https://en.wikipedia.org/w/index.php?oldid=1386177649",
+          "sha256": "ee049e9ae41434de667e7cd1e67ce0d1d300e3854f0aeda6ec09b0c32dcf17c4",
+          "source": "wikipedia_snapdragon_list"
+        }
+      ]
+    },
+    "Snapdragon 778G": {
+      "gpus": [
+        "Adreno (TM) 642L",
+        "Adreno 642L"
+      ],
+      "sources": [
+        {
+          "note": "Snapdragon 778G / SM7325 实测页",
+          "ref": "https://phonedb.net/index.php?m=device&id=19596",
+          "sha256": "55ab809fd6ef1a6e68d6d2ff3fda1b133d77652e0e16b879f912b4d1ce3a1050",
+          "source": "phonedb"
+        }
+      ]
+    },
+    "Snapdragon 8 Elite": {
+      "gpus": [
+        "Adreno (TM) 830",
+        "Adreno 830"
+      ],
+      "sources": [
+        {
+          "note": "List of Qualcomm Snapdragon systems on chips（表格里的 SoC 型号 ↔ GPU 列）",
+          "ref": "https://en.wikipedia.org/w/index.php?oldid=1386177649",
+          "sha256": "ee049e9ae41434de667e7cd1e67ce0d1d300e3854f0aeda6ec09b0c32dcf17c4",
+          "source": "wikipedia_snapdragon_list"
+        }
+      ]
+    },
+    "Snapdragon 8 Gen 1": {
+      "gpus": [
+        "Adreno (TM) 730",
+        "Adreno 730"
+      ],
+      "sources": [
+        {
+          "note": "List of Qualcomm Snapdragon systems on chips（表格里的 SoC 型号 ↔ GPU 列）",
+          "ref": "https://en.wikipedia.org/w/index.php?oldid=1386177649",
+          "sha256": "ee049e9ae41434de667e7cd1e67ce0d1d300e3854f0aeda6ec09b0c32dcf17c4",
+          "source": "wikipedia_snapdragon_list"
+        },
+        {
+          "note": "Snapdragon 8 Gen 1 / SM8450 实测页",
+          "ref": "https://phonedb.net/index.php?m=device&id=20530",
+          "sha256": "5397ae6c12b1214623a12ecf9148ac94561a4ace8912dba06a00de63372820f3",
+          "source": "phonedb"
+        }
+      ]
+    },
+    "Snapdragon 8 Gen 2": {
+      "gpus": [
+        "Adreno (TM) 740",
+        "Adreno 740"
+      ],
+      "sources": [
+        {
+          "note": "List of Qualcomm Snapdragon systems on chips（表格里的 SoC 型号 ↔ GPU 列）",
+          "ref": "https://en.wikipedia.org/w/index.php?oldid=1386177649",
+          "sha256": "ee049e9ae41434de667e7cd1e67ce0d1d300e3854f0aeda6ec09b0c32dcf17c4",
+          "source": "wikipedia_snapdragon_list"
+        }
+      ]
+    },
+    "Snapdragon 8 Gen 3": {
+      "gpus": [
+        "Adreno (TM) 750",
+        "Adreno 750"
+      ],
+      "sources": [
+        {
+          "note": "List of Qualcomm Snapdragon systems on chips（表格里的 SoC 型号 ↔ GPU 列）",
+          "ref": "https://en.wikipedia.org/w/index.php?oldid=1386177649",
+          "sha256": "ee049e9ae41434de667e7cd1e67ce0d1d300e3854f0aeda6ec09b0c32dcf17c4",
+          "source": "wikipedia_snapdragon_list"
+        }
+      ]
+    },
+    "Snapdragon 865": {
+      "gpus": [
+        "Adreno (TM) 650",
+        "Adreno 650"
+      ],
+      "sources": [
+        {
+          "note": "List of Qualcomm Snapdragon systems on chips（表格里的 SoC 型号 ↔ GPU 列）",
+          "ref": "https://en.wikipedia.org/w/index.php?oldid=1386177649",
+          "sha256": "ee049e9ae41434de667e7cd1e67ce0d1d300e3854f0aeda6ec09b0c32dcf17c4",
+          "source": "wikipedia_snapdragon_list"
+        }
+      ]
+    },
+    "Snapdragon 870": {
+      "gpus": [
+        "Adreno (TM) 650",
+        "Adreno 650"
+      ],
+      "sources": [
+        {
+          "note": "Snapdragon 870 / SM8250-AC 实测页",
+          "ref": "https://phonedb.net/index.php?m=device&id=20180",
+          "sha256": "57470e85b552e14140eec5a7aed339cf7c739723a59139702c06b7ac75df7c33",
+          "source": "phonedb"
+        }
+      ]
+    },
+    "Snapdragon 888": {
+      "gpus": [
+        "Adreno (TM) 660",
+        "Adreno 660"
+      ],
+      "sources": [
+        {
+          "note": "List of Qualcomm Snapdragon systems on chips（表格里的 SoC 型号 ↔ GPU 列）",
+          "ref": "https://en.wikipedia.org/w/index.php?oldid=1386177649",
+          "sha256": "ee049e9ae41434de667e7cd1e67ce0d1d300e3854f0aeda6ec09b0c32dcf17c4",
+          "source": "wikipedia_snapdragon_list"
+        }
+      ]
+    },
+    "Snapdragon 888+": {
+      "gpus": [
+        "Adreno (TM) 660",
+        "Adreno 660"
+      ],
+      "sources": [
+        {
+          "note": "Snapdragon 888+ / SM8350-AC 实测页",
+          "ref": "https://phonedb.net/index.php?m=device&id=19458",
+          "sha256": "73c37964ae1e6cb00c3e8f47401bb236e2f4988489a1e10a66928bd3c71abb1c",
+          "source": "phonedb"
+        }
+      ]
+    }
+  }
+}

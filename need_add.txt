@@ -1,0 +1,7 @@
+1.需要增加 QQ协议扫描
+    Mozilla/5.0 (Linux; Android 16; SM-S908U1 Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/147.0.7727.55 Mobile Safari/537.36 V1_AND_SQ_9.2.85_13860_YYB_D QQ/9.2.85.35550 NetType/WIFI WebP/0.4.1 AppId/537351309 Pixel/1440 StatusBarHeight/100 SimpleUISwitch/1 QQTheme/2920 QQExt/1 StudyMode/0 CurrentMode/1 CurrentFontScale/1.0 GlobalDensityScale/0.96 AllowLandscape/false InMagicWin/0
+2.设备信息更新
+3.点击确认，和 问答回复
+    使用 AI 接口调用进行处理
+    并自动回复
+

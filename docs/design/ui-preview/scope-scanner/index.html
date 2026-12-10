@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark light" />
+<meta name="theme-color" content="#0b0e14" />
+<title>SCOPE 巡界 · Android 扫码器 UI 预览</title>
+<style>
+  /* ============================================================
+     令牌：design/tokens.json（dark / light 两套，禁止手改色值）
+     ============================================================ */
+  :root[data-theme="dark"] {
+    --bg: #0b0e14; --surface: #0f131b; --elevated: #141a24; --input: #0b1220;
+    --border: #1c2230; --border-strong: #2a3547;
+    --text: #d7dce6; --muted: #7f8a9d; --faint: #4d5768;
+    --accent: #2f6fe0; --accent-hover: #3b7cf0; --accent-soft: #16263f; --on-accent: #ffffff;
+    --ok: #38d39f; --warn: #f5b23e; --danger: #ff6b6b; --info: #5aa2ff;
+    --ok-soft: #0f2019; --warn-soft: #22190b; --danger-soft: #2a1416;
+    --phone-frame: #171d28; --phone-bg: #05070b;
+    --shadow: 0 30px 60px rgba(0,0,0,.55), 0 2px 0 rgba(255,255,255,.04) inset;
+    --page-glow: radial-gradient(1100px 520px at 18% -10%, rgba(47,111,224,.20), transparent 60%),
+                 radial-gradient(900px 460px at 92% 0%, rgba(56,211,159,.10), transparent 62%);
+    --grid-line: rgba(255,255,255,.045);
+    --sheet-shadow: 0 -18px 40px rgba(0,0,0,.45);
+  }
+  :root[data-theme="light"] {
+    --bg: #f7f8fb; --surface: #ffffff; --elevated: #fbfcff; --input: #ffffff;
+    --border: #e9ecf3; --border-strong: #d8dfeb;
+    --text: #1e2433; --muted: #666d7a; --faint: #aab2c0;
+    --accent: #4f46e5; --accent-hover: #6366f1; --accent-soft: #eef0ff; --on-accent: #ffffff;
+    --ok: #1f8f5f; --warn: #b7791f; --danger: #cf3b3b; --info: #2563eb;
+    --ok-soft: #e8f7ef; --warn-soft: #fdf4e3; --danger-soft: #fdecec;
+    --phone-frame: #e6e9f2; --phone-bg: #10131a;
+    --shadow: 0 26px 50px rgba(30,40,70,.14), 0 1px 0 rgba(255,255,255,.9) inset;
+    --page-glow: radial-gradient(1100px 520px at 18% -10%, rgba(79,70,229,.14), transparent 60%),
+                 radial-gradient(900px 460px at 92% 0%, rgba(31,143,95,.08), transparent 62%);
+    --grid-line: rgba(20,28,54,.05);
+    --sheet-shadow: 0 -16px 36px rgba(30,40,70,.12);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: auto; }
+  body {
+    margin: 0; padding: 0 0 56px;
+    background: var(--bg); background-image: var(--page-glow);
+    background-repeat: no-repeat;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 14px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color .28s ease, color .28s ease;
+  }
+  .mono { font-family: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
+  .ic { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .ic--fill { fill: currentColor; stroke: none; }
+
+  /* ---------------- 页面头 ---------------- */
+  .topbar {
+    position: relative; z-index: 20;
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    padding: 14px 28px;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px) saturate(1.2);
+    border-bottom: 1px solid var(--border);
+  }
+  .mark { width: 34px; height: 34px; border-radius: 10px; box-shadow: 0 6px 16px rgba(47,111,224,.30); }
+  .wordmark { display: flex; flex-direction: column; line-height: 1.15; }
+  .wordmark b { font-size: 15px; letter-spacing: .16em; font-weight: 700; }
+  .wordmark span { font-size: 11px; color: var(--muted); letter-spacing: .02em; }
+  .topmeta { display: flex; gap: 7px; flex-wrap: wrap; margin-left: 6px; }
+  .chip {
+    font-size: 11px; padding: 3px 9px; border-radius: 999px;
+    border: 1px solid var(--border-strong); color: var(--muted); background: var(--surface);
+    white-space: nowrap;
+  }
+  .chip--ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 35%, transparent); background: var(--ok-soft); }
+
+  .theme-switch {
+    margin-left: auto; display: inline-flex; padding: 3px; gap: 2px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+  }
+  .theme-switch button {
+    display: inline-flex; align-items: center; gap: 6px;
+    font: inherit; font-size: 12px; color: var(--muted);
+    background: transparent; border: 0; border-radius: 999px;
+    padding: 6px 12px; cursor: pointer; transition: background .18s, color .18s;
+  }
+  .theme-switch button:hover { color: var(--text); }
+  .theme-switch button[aria-pressed="true"] {
+    background: var(--accent); color: var(--on-accent); font-weight: 600;
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  .theme-switch .ic { font-size: 14px; }
+
+  /* ---------------- 导语 ---------------- */
+  .hero {
+    max-width: 1180px; margin: 0 auto; padding: 40px 28px 8px;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: end;
+  }
+  .hero h1 { margin: 0 0 10px; font-size: 28px; line-height: 1.25; letter-spacing: -.01em; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p { margin: 0; max-width: 660px; color: var(--muted); font-size: 13.5px; }
+  .hero-points { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .hero-points span {
+    font-size: 12px; color: var(--text); background: var(--surface);
+    border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px;
+  }
+  .hero-points span::before { content: "✓"; color: var(--ok); margin-right: 6px; font-weight: 700; }
+  .stamp { text-align: right; color: var(--faint); font-size: 11.5px; line-height: 1.9; }
+  .stamp b { color: var(--muted); font-weight: 500; }
+
+  /* ---------------- 手机板 ---------------- */
+  .board {
+    max-width: 1240px; margin: 22px auto 0; padding: 0 28px;
+    display: grid; grid-template-columns: repeat(auto-fit, 340px);
+    gap: 34px 30px; justify-content: center;
+  }
+  .phone { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  .device {
+    position: relative; width: 340px; height: 716px; padding: 9px;
+    border-radius: 46px; background: var(--phone-frame);
+    box-shadow: var(--shadow);
+    border: 1px solid color-mix(in srgb, var(--border-strong) 85%, transparent);
+  }
+  .device::after {
+    content: ""; position: absolute; inset: -1px; border-radius: 46px; pointer-events: none;
+    background: linear-gradient(150deg, rgba(255,255,255,.16), transparent 32%);
+    opacity: .5;
+  }
+  .screen {
+    position: relative; height: 100%; border-radius: 38px; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    display: flex; flex-direction: column;
+  }
+  .punch {
+    position: absolute; top: 13px; left: 50%; transform: translateX(-50%);
+    width: 11px; height: 11px; border-radius: 50%; background: #000;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.10); z-index: 8;
+  }
+  .sbar {
+    height: 40px; flex: none; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 22px; font-size: 11.5px; font-weight: 600; letter-spacing: .02em; z-index: 7;
+  }
+  .sbar .sbi { display: flex; align-items: center; gap: 5px; font-size: 12px; }
+  .sbar .sbi .ic { font-size: 12px; }
+  .gesture {
+    height: 18px; flex: none; display: grid; place-items: center; z-index: 7;
+  }
+  .gesture::after {
+    content: ""; width: 108px; height: 4px; border-radius: 999px;
+    background: color-mix(in srgb, var(--text) 34%, transparent);
+  }
+  .content { flex: 1; min-height: 0; padding: 2px 18px 10px; display: flex; flex-direction: column; }
+  .caption { display: flex; flex-direction: column; gap: 3px; padding: 0 6px; }
+  .caption .no { font-size: 11px; color: var(--accent); letter-spacing: .12em; font-weight: 700; }
+  .caption b { font-size: 13.5px; font-weight: 600; }
+  .caption span { font-size: 11.5px; color: var(--muted); }
+  .caption code { font-size: 10.5px; color: var(--faint); font-family: "SF Mono", ui-monospace, monospace; }
+
+  /* 通用小组件 */
+  .pad { display: flex; flex-direction: column; gap: 12px; }
+  .appbar { display: flex; align-items: center; gap: 8px; height: 34px; }
+  .appbar .wm { font-size: 12.5px; font-weight: 700; letter-spacing: .18em; }
+  .appbar .wm i { font-style: normal; color: var(--accent); }
+  .appbar .spacer { flex: 1; }
+  .iconbtn {
+    width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+  }
+  .iconbtn .ic { font-size: 15px; }
+  h2.title { margin: 2px 0 0; font-size: 21px; letter-spacing: -.01em; line-height: 1.3; }
+  p.sub { margin: -4px 0 2px; font-size: 11.5px; color: var(--muted); }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 12px;
+  }
+  .rowline { display: flex; align-items: center; gap: 8px; }
+  .muted { color: var(--muted); }
+  .tiny { font-size: 10.5px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 600;
+    padding: 2px 7px; border-radius: 999px; border: 1px solid var(--border-strong); color: var(--muted);
+    white-space: nowrap;
+  }
+  .pill--ok { color: var(--ok); background: var(--ok-soft); border-color: color-mix(in srgb, var(--ok) 30%, transparent); }
+  .pill--warn { color: var(--warn); background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 30%, transparent); }
+  .pill .dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+  /* 01 首页 */
+  .profile { display: flex; gap: 10px; align-items: flex-start; }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 12px; flex: none;
+    display: grid; place-items: center; font-weight: 700; font-size: 14px;
+    background: linear-gradient(150deg, #f27121, #e94057 60%, #8a2387);
+    color: #fff; letter-spacing: -.02em;
+  }
+  .avatar.mi { background: linear-gradient(150deg, #ff7a00, #ff3d00); }
+  .profile .meta { font-size: 11px; color: var(--muted); }
+  .profile .name { font-size: 14px; font-weight: 600; margin-bottom: 1px; }
+  .ua-line {
+    margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--border);
+    font-size: 9.5px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .seg {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px;
+    background: var(--elevated); border: 1px solid var(--border); border-radius: 12px; padding: 3px;
+  }
+  .seg span {
+    text-align: center; font-size: 11px; padding: 6px 0; border-radius: 9px; color: var(--muted);
+  }
+  .seg span.on { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .cta {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    height: 74px; border-radius: 18px; border: 0; color: var(--on-accent);
+    background: linear-gradient(145deg, var(--accent-hover), var(--accent) 55%, color-mix(in srgb, var(--accent) 70%, #000));
+    box-shadow: 0 12px 26px color-mix(in srgb, var(--accent) 36%, transparent);
+    font-size: 15px; font-weight: 700; letter-spacing: .01em;
+  }
+  .cta .ic { font-size: 19px; }
+  .cta small { font-size: 10px; font-weight: 500; opacity: .82; }
+  .ghost {
+    height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 7px;
+    background: var(--surface); border: 1px solid var(--border-strong); color: var(--text);
+    font-size: 12.5px; font-weight: 500;
+  }
+  .ghost .ic { font-size: 15px; color: var(--muted); }
+  .listhead { display: flex; align-items: baseline; margin-top: 2px; }
+  .listhead b { font-size: 12px; }
+  .listhead span { margin-left: auto; font-size: 10.5px; color: var(--muted); }
+  .rec { display: flex; align-items: center; gap: 9px; padding: 7px 0; }
+  .rec + .rec { border-top: 1px solid var(--border); }
+  .rec .ric {
+    width: 26px; height: 26px; border-radius: 8px; background: var(--elevated);
+    border: 1px solid var(--border); display: grid; place-items: center; color: var(--muted); flex: none;
+  }
+  .rec .ric .ic { font-size: 13px; }
+  .rec .rmain { min-width: 0; flex: 1; }
+  .rec .rurl { font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rec .rtime { font-size: 9.5px; color: var(--faint); }
+  .tabbar {
+    flex: none; display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--border); background: var(--surface);
+    padding: 7px 0 2px;
+  }
+  .tabbar div { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 9.5px; color: var(--faint); }
+  .tabbar div .ic { font-size: 17px; }
+  .tabbar div.on { color: var(--accent); }
+
+  /* 02 扫一扫 */
+  .screen--camera { background: #060a12; color: #e9eef7; }
+  .cam-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(120% 80% at 50% 10%, rgba(90,162,255,.20), transparent 62%),
+      radial-gradient(80% 60% at 20% 90%, rgba(56,211,159,.14), transparent 60%),
+      linear-gradient(180deg, #0a101c 0%, #070b12 55%, #05080e 100%);
+  }
+  .cam-bg::before, .cam-bg::after {
+    content: ""; position: absolute; border-radius: 50%; filter: blur(26px); opacity: .55;
+  }
+  .cam-bg::before { width: 150px; height: 150px; left: -40px; top: 170px; background: rgba(47,111,224,.26); }
+  .cam-bg::after { width: 120px; height: 120px; right: -30px; bottom: 210px; background: rgba(56,211,159,.18); }
+  .cam-layer { position: relative; z-index: 3; display: flex; flex-direction: column; height: 100%; }
+  .cam-top { display: flex; align-items: center; gap: 8px; padding: 0 16px; height: 40px; }
+  .cam-top .t { font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+  .cam-top .spacer { flex: 1; }
+  .glass {
+    width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(10,16,26,.55); border: 1px solid rgba(255,255,255,.14); color: #dfe7f3;
+    backdrop-filter: blur(8px);
+  }
+  .cam-top .glass + .glass { margin-left: 2px; }
+  .viewfinder { flex: 1; display: grid; place-items: center; padding-bottom: 12px; }
+  .vf { position: relative; width: 216px; height: 216px; border-radius: 26px; }
+  .vf .corner { position: absolute; width: 30px; height: 30px; border: 2.5px solid #6fb0ff; border-radius: 12px; }
+  .vf .c1 { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+  .vf .c2 { top: 0; right: 0; border-left: 0; border-bottom: 0; }
+  .vf .c3 { bottom: 0; left: 0; border-right: 0; border-top: 0; }
+  .vf .c4 { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+  .vf .grid { position: absolute; inset: 16px; opacity: .22;
+    background-image: linear-gradient(rgba(255,255,255,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.35) 1px, transparent 1px);
+    background-size: 26px 26px; border-radius: 10px; }
+  .scanline {
+    position: absolute; left: 14px; right: 14px; height: 2px; border-radius: 2px;
+    background: linear-gradient(90deg, transparent, #7cc0ff 18%, #d7ecff 50%, #7cc0ff 82%, transparent);
+    box-shadow: 0 0 14px 2px rgba(124,192,255,.55);
+    animation: scan 2.6s cubic-bezier(.45,0,.55,1) infinite;
+  }
+  @keyframes scan { 0%,8% { top: 16px; opacity: 0; } 16% { opacity: 1; } 78% { opacity: 1; } 92%,100% { top: 196px; opacity: 0; } }
+  .cam-hint { text-align: center; font-size: 11.5px; color: #a9b6c9; padding: 0 40px 12px; line-height: 1.6; }
+  .cam-hint b { color: #e9eef7; font-weight: 600; }
+  .cam-bottom {
+    padding: 0 18px 6px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .modechip {
+    align-self: center; display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 12px; border-radius: 999px; font-size: 10.5px; color: #cfdaea;
+    background: rgba(12,19,31,.62); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(8px);
+  }
+  .modechip i { width: 6px; height: 6px; border-radius: 50%; background: #38d39f; font-style: normal; }
+  .cam-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cam-actions div {
+    height: 42px; border-radius: 13px; display: flex; align-items: center; justify-content: center; gap: 7px;
+    font-size: 12px; color: #e9eef7; background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.13); backdrop-filter: blur(8px);
+  }
+  .cam-actions div .ic { font-size: 15px; color: #9fc6ff; }
+
+  /* 03 相册 */
+  .gallery-head { display: flex; align-items: center; height: 36px; }
+  .gallery-head b { font-size: 14px; }
+  .gallery-head .x { margin-left: auto; font-size: 12px; color: var(--muted); }
+  .gal-sub { font-size: 10.5px; color: var(--muted); margin: -6px 0 0; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 8px; }
+  .tile { position: relative; aspect-ratio: 1; border-radius: 9px; overflow: hidden; background: var(--elevated); }
+  .tile.t1 { background: linear-gradient(140deg, #2b5876, #4e4376); }
+  .tile.t2 { background: linear-gradient(140deg, #f2994a, #f2c94c); }
+  .tile.t3 { background: linear-gradient(140deg, #134e5e, #71b280); }
+  .tile.t4 { background: linear-gradient(140deg, #42275a, #734b6d); }
+  .tile.t6 { background: linear-gradient(140deg, #1f4037, #99f2c8); }
+  .tile.t7 { background: linear-gradient(140deg, #232526, #414345); }
+  .tile.t8 { background: linear-gradient(140deg, #ff512f, #dd2476); }
+  .tile.t9 { background: linear-gradient(140deg, #0f2027, #2c5364); }
+  .tile.t1::after, .tile.t2::after, .tile.t4::after, .tile.t8::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(60% 50% at 30% 30%, rgba(255,255,255,.28), transparent 70%);
+  }
+  .tile.qr { background: #f4f6fb; display: grid; place-items: center; }
+  .tile.qr .qrpic { width: 78%; height: 78%; }
+  .tile.sel { outline: 2.5px solid var(--accent); outline-offset: -2.5px; }
+  .tile .badge {
+    position: absolute; top: 4px; right: 4px; width: 17px; height: 17px; border-radius: 50%;
+    background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.35);
+  }
+  .tile .tick { position: absolute; inset: 0; background: rgba(47,111,224,.16); }
+  .gallery-sheet {
+    margin-top: auto; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px 16px 0 0; margin-left: -18px; margin-right: -18px; margin-bottom: -10px;
+    padding: 14px 18px 16px; box-shadow: var(--sheet-shadow);
+  }
+  .gallery-sheet .st { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; }
+  .gallery-sheet .st .pill { margin-left: auto; }
+  .prog { height: 4px; border-radius: 999px; background: var(--border); margin: 10px 0 12px; overflow: hidden; }
+  .prog i { display: block; height: 100%; width: 68%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--info)); }
+  .btn-primary {
+    height: 44px; border-radius: 13px; border: 0; background: var(--accent); color: var(--on-accent);
+    font: inherit; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 7px;
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  .btn-primary .ic { font-size: 16px; }
+  .btn-quiet {
+    height: 42px; border-radius: 13px; border: 1px solid var(--border-strong); background: transparent;
+    color: var(--text); font: inherit; font-size: 12.5px; display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .foot-note { text-align: center; font-size: 10px; color: var(--faint); margin-top: 9px; }
+
+  /* 04 结果 */
+  .browser-bar { display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 2px; }
+  .urlpill {
+    flex: 1; display: flex; align-items: center; gap: 5px; min-width: 0;
+    background: var(--elevated); border: 1px solid var(--border); border-radius: 999px;
+    padding: 5px 10px; font-size: 10px; color: var(--muted);
+  }
+  .urlpill .ic { font-size: 11px; color: var(--ok); }
+  .urlpill span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .page { flex: 1; min-height: 0; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); overflow: hidden; display: flex; flex-direction: column; }
+  .page-hero {
+    height: 118px; background:
+      radial-gradient(90% 120% at 85% -10%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 60%),
+      linear-gradient(140deg, color-mix(in srgb, var(--accent) 88%, #000), var(--accent));
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 12px 14px; color: #fff;
+  }
+  .page-hero .ph-t { font-size: 14px; font-weight: 700; letter-spacing: .01em; }
+  .page-hero .ph-s { font-size: 10px; opacity: .8; }
+  .page-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .sk { height: 7px; border-radius: 4px; background: var(--border); }
+  .sk.w70 { width: 70%; } .sk.w45 { width: 45%; } .sk.w88 { width: 88%; }
+  .fp-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+  .fp-chips span { font-size: 9.5px; padding: 3px 7px; border-radius: 6px; background: var(--elevated); border: 1px solid var(--border); color: var(--muted); }
+  .sheet {
+    margin: 10px -18px -10px; background: var(--surface); border-top: 1px solid var(--border);
+    border-radius: 20px 20px 0 0; padding: 8px 18px 14px; box-shadow: var(--sheet-shadow);
+  }
+  .sheet .grab { width: 34px; height: 4px; border-radius: 999px; background: var(--border-strong); margin: 0 auto 10px; }
+  .sheet .st { display: flex; align-items: center; gap: 9px; }
+  .okmark {
+    width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none;
+    background: var(--ok-soft); color: var(--ok); border: 1px solid color-mix(in srgb, var(--ok) 30%, transparent);
+  }
+  .okmark .ic { font-size: 17px; }
+  .sheet .st b { font-size: 13.5px; display: block; line-height: 1.3; }
+  .sheet .st small { font-size: 10px; color: var(--muted); }
+  .sheet .st .t { margin-left: auto; }
+  .resulturl {
+    margin-top: 10px; padding: 9px 10px; border-radius: 10px; background: var(--input);
+    border: 1px solid var(--border); font-size: 10.5px; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .metagrid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 10px; margin-top: 10px; }
+  .metagrid div { display: flex; flex-direction: column; gap: 1px; }
+  .metagrid dt { font-size: 9.5px; color: var(--faint); margin: 0; }
+  .metagrid dd { margin: 0; font-size: 10.5px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .result-actions { display: grid; grid-template-columns: 1fr auto auto; gap: 7px; margin-top: 11px; }
+  .result-actions .btn-primary { height: 40px; font-size: 12.5px; }
+  .result-actions .sq {
+    width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+    border: 1px solid var(--border-strong); background: transparent; color: var(--muted);
+  }
+  .result-actions .sq .ic { font-size: 15px; }
+
+  /* 05 机型与模式 */
+  .searchbox {
+    display: flex; align-items: center; gap: 7px; height: 36px; padding: 0 11px;
+    border-radius: 11px; background: var(--elevated); border: 1px solid var(--border);
+    color: var(--muted); font-size: 11.5px;
+  }
+  .searchbox .ic { font-size: 14px; }
+  .searchbox .kBd { margin-left: auto; font-size: 9px; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--border-strong); color: var(--faint); }
+  .devlist { display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
+  .dev {
+    display: flex; align-items: center; gap: 10px; padding: 9px 10px;
+    border-radius: 12px; border: 1px solid var(--border); background: var(--surface);
+  }
+  .dev.on { border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: var(--accent-soft); }
+  .dev .da {
+    width: 30px; height: 30px; border-radius: 9px; flex: none; display: grid; place-items: center;
+    font-size: 11px; font-weight: 700; color: #fff;
+    background: linear-gradient(150deg, #3b4a63, #202b3d);
+  }
+  .dev.on .da { background: linear-gradient(150deg, var(--accent-hover), var(--accent)); }
+  .dev .dm { min-width: 0; flex: 1; }
+  .dev .dn { font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dev .ds { font-size: 9.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .radio { width: 17px; height: 17px; border-radius: 50%; border: 1.5px solid var(--border-strong); flex: none; display: grid; place-items: center; }
+  .dev.on .radio { border-color: var(--accent); background: var(--accent); color: #fff; }
+  .dev.on .radio .ic { font-size: 10px; stroke-width: 3; }
+  .preset-foot { margin-top: auto; display: flex; gap: 8px; align-items: center; padding-top: 8px; }
+  .preset-foot .hint { font-size: 9.5px; color: var(--faint); line-height: 1.4; }
+  .preset-foot .btn-primary { margin-left: auto; min-width: 96px; height: 40px; font-size: 12.5px; padding: 0 16px; }
+
+  /* 06 设置 */
+  .settings-title { font-size: 18px; font-weight: 700; margin: 2px 0 4px; }
+  .group-label { font-size: 9.5px; letter-spacing: .1em; color: var(--faint); text-transform: uppercase; margin: 2px 0 -4px 2px; }
+  .setcard { padding: 4px 12px; }
+  .setrow { display: flex; align-items: center; gap: 10px; padding: 9px 0; }
+  .setrow + .setrow { border-top: 1px solid var(--border); }
+  .setrow .si { width: 24px; color: var(--muted); display: grid; place-items: center; }
+  .setrow .si .ic { font-size: 14px; }
+  .setrow .sl { font-size: 11.5px; }
+  .setrow .sv { margin-left: auto; font-size: 10.5px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+  .setrow .sv .ic { font-size: 12px; }
+  .switch { width: 32px; height: 19px; border-radius: 999px; background: var(--border-strong); position: relative; flex: none; }
+  .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 15px; height: 15px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+  .switch.on { background: var(--accent); }
+  .switch.on::after { left: auto; right: 2px; }
+  .theme-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 2px 0 8px; }
+  .theme-opts div {
+    border: 1px solid var(--border); border-radius: 11px; padding: 8px 4px 6px; text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 9.5px; color: var(--muted);
+    background: var(--elevated);
+  }
+  .theme-opts div .ic { font-size: 15px; }
+  .theme-opts div.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+  .about { font-size: 9.5px; color: var(--faint); text-align: center; line-height: 1.7; padding: 4px 0 2px; }
+  .about b { color: var(--muted); font-weight: 500; }
+
+  /* ---------------- 页脚 ---------------- */
+  .tokenbar {
+    max-width: 1180px; margin: 44px auto 0; padding: 18px 28px 0;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    color: var(--faint); font-size: 11.5px;
+  }
+  .swatches { display: flex; gap: 6px; margin-left: auto; }
+  .swatches i { width: 18px; height: 18px; border-radius: 5px; display: block; border: 1px solid rgba(128,128,128,.25); }
+  .notes { max-width: 1180px; margin: 12px auto 0; padding: 0 28px; color: var(--faint); font-size: 11px; line-height: 1.8; }
+
+  @media (max-width: 760px) {
+    .topbar { padding: 12px 16px; }
+    .hero { grid-template-columns: 1fr; padding: 26px 16px 4px; gap: 12px; }
+    .hero h1 { font-size: 22px; }
+    .stamp { text-align: left; }
+    .board { padding: 0 14px; grid-template-columns: minmax(0, 340px); }
+    .device { width: 100%; max-width: 340px; margin: 0 auto; }
+    .tokenbar, .notes { padding-left: 16px; padding-right: 16px; }
+    .theme-switch button span { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scanline { animation: none; top: 50%; opacity: .9; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M3 12h18"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l4.5-4.5 3.5 3.5L16 12l4 4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3.05V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.06.2.15.38.27.54"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-torch" viewBox="0 0 24 24"><path d="M7 3h10l-1.2 6.2L19 13v2H5v-2l3.2-3.8L7 3z"/><path d="M9 15v5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.2"/><path d="M20 4v7h-7"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 8.5a14 14 0 0 1 19 0M5.8 12a9.2 9.2 0 0 1 12.4 0M9 15.4a4.5 4.5 0 0 1 6 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><path d="M4 20v-4M9 20v-8M14 20V8M19 20V4"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2" y="8" width="17" height="8" rx="2.2"/><path d="M21.5 11v2"/><rect x="4" y="10" width="11" height="4" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3.2"/><path d="M10.5 18.5h3"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="3"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M8 14h8"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.4 3.8 5.3 3.8 8.5S14.5 18.1 12 20.5c-2.5-2.4-3.8-5.3-3.8-8.5S9.5 5.9 12 3.5z"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20 13l-7 7-9-9V4h7l9 9z"/><circle cx="7.5" cy="7.5" r="1.2"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <svg class="mark" viewBox="0 0 256 256" aria-hidden="true">
+    <defs>
+      <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b96ff"/><stop offset=".45" stop-color="#2f6fe0"/><stop offset="1" stop-color="#1637a8"/></linearGradient>
+      <linearGradient id="gl" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dbe7ff"/></linearGradient>
+    </defs>
+    <rect x="14" y="14" width="228" height="228" rx="54" fill="url(#pg)"/>
+    <g fill="none" stroke="url(#gl)" stroke-width="25" stroke-linecap="round">
+      <path d="M99 48H76a26 26 0 0 0-26 26v25"/><path d="M157 48h23a26 26 0 0 1 26 26v25"/>
+      <path d="M99 208H76a26 26 0 0 1-26-26v-25"/><path d="M157 208h23a26 26 0 0 0 26-26v-25"/>
+    </g>
+    <rect x="95" y="95" width="66" height="66" rx="20" fill="#dbe7ff"/>
+    <circle cx="128" cy="128" r="13" fill="#ffdb58"/>
+  </svg>
+  <div class="wordmark"><b>SCOPE</b><span>巡界 · Android 扫码器</span></div>
+  <div class="topmeta">
+    <span class="chip">arm64-v8a</span>
+    <span class="chip">CameraX · ML Kit</span>
+    <span class="chip">6 屏</span>
+    <span class="chip chip--ok">Dark / Light 同源令牌</span>
+  </div>
+  <div class="theme-switch" role="group" aria-label="主题切换">
+    <button type="button" data-theme-set="auto" aria-pressed="false"><svg class="ic"><use href="#i-auto"/></svg><span>跟随系统</span></button>
+    <button type="button" data-theme-set="light" aria-pressed="false"><svg class="ic"><use href="#i-sun"/></svg><span>浅色</span></button>
+    <button type="button" data-theme-set="dark" aria-pressed="true"><svg class="ic"><use href="#i-moon"/></svg><span>深色</span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>一台手机，<em>预设即扫</em>。</h1>
+    <p>六屏静态稿：先定机型和浏览器模式，进页面直接扫码；相机与相册双入口，命中的链接按预设 UA 在内置 WebView 打开。同一套设计令牌驱动深色与浅色，切换不闪屏。</p>
+    <div class="hero-points">
+      <span>一次设定，冷启动直达扫码</span>
+      <span>相机 / 相册 / 手动输入三入口</span>
+      <span>UA 与指纹同源 profile</span>
+    </div>
+  </div>
+  <div class="stamp">
+    <b>UI 预览 v1.0</b><br />
+    2026-11-30 · 6 屏<br />
+    令牌：design/tokens.json
+  </div>
+</section>
+
+<main class="board">
+
+  <!-- 01 首页 -->
+  <figure class="phone">
+    <div class="device">
+      <div class="punch"></div>
+      <div class="screen">
+        <div class="sbar"><span>9:41</span><span class="sbi"><svg class="ic"><use href="#i-signal"/></svg><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-battery"/></svg></span></div>
+        <div class="content pad">
+          <div class="appbar">
+            <div class="wm">SCO<i>PE</i></div>
+            <div class="spacer"></div>
+            <div class="iconbtn"><svg class="ic"><use href="#i-settings"/></svg></div>
+          </div>
+          <h2 class="title">扫码访问</h2>
+          <p class="sub">预设机型与浏览器模式，打开即扫</p>
+
+          <div class="card">
+            <div class="profile">
+              <div class="avatar mi">Mi</div>
+              <div>
+                <div class="name">Xiaomi 14</div>
+                <div class="meta">Android 15 · 460 dpi · SM8650</div>
+              </div>
+              <span class="pill pill--ok" style="margin-left:auto"><i class="dot"></i>就绪</span>
+            </div>
+            <div class="ua-line mono">Mozilla/5.0 (Linux; Android 15; 23127PN0CC Build/…</div>
+          </div>
+
+          <div class="seg">
+            <span class="on">微信</span><span>QQ</span><span>浏览器</span><span>灵魂</span>
+          </div>
+
+          <button class="cta" type="button">
+            <svg class="ic"><use href="#i-scan"/></svg>
+            开始扫码
+            <small>微信 · Xiaomi 14 · WIFI</small>
+          </button>
+          <div class="ghost"><svg class="ic"><use href="#i-image"/></svg>从相册选择二维码</div>
+
+          <div class="listhead"><b>最近</b><span>查看全部</span></div>
+          <div class="rec">
+            <div class="ric"><svg class="ic"><use href="#i-globe"/></svg></div>
+            <div class="rmain"><div class="rurl mono">example.com/landing</div><div class="rtime">2 分钟前 · 相机</div></div>
+            <span class="pill pill--ok">已打开</span>
+          </div>
+          <div class="rec">
+            <div class="ric"><svg class="ic"><use href="#i-globe"/></svg></div>
+            <div class="rmain"><div class="rurl mono">mp.weixin.qq.com/s/8f2c…</div><div class="rtime">今天 09:12 · 相册</div></div>
+            <span class="pill">已识别</span>
+          </div>
+          <div class="rec">
+            <div class="ric"><svg class="ic"><use href="#i-globe"/></svg></div>
+            <div class="rmain"><div class="rurl mono">t.cn/A6xK9dQ2</div><div class="rtime">昨天 21:40 · 手动</div></div>
+            <span class="pill pill--warn">未打开</span>
+          </div>
+        </div>
+        <nav class="tabbar">
+          <div class="on"><svg class="ic"><use href="#i-scan"/></svg>扫码</div>
+          <div><svg class="ic"><use href="#i-clock"/></svg>记录</div>
+          <div><svg class="ic"><use href="#i-settings"/></svg>设置</div>
+        </nav>
+        <div class="gesture"></div>
+      </div>
+    </div>
+    <figcaption class="caption"><span class="no">01</span><b>首页 · 就绪</b><span>预设卡 + 四段模式 + 单一主 CTA</span><code>HomeScreen.kt</code></figcaption>
+  </figure>
+
+  <!-- 02 扫一扫 -->
+  <figure class="phone">
+    <div class="device">
+      <div class="punch"></div>
+      <div class="screen screen--camera">
+        <div class="cam-bg"></div>
+        <div class="cam-layer">
+          <div class="sbar" style="color:#dfe7f3"><span>9:41</span><span class="sbi"><svg class="ic"><use href="#i-signal"/></svg><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-battery"/></svg></span></div>
+          <div class="cam-top">
+            <div class="glass"><svg class="ic" style="font-size:15px"><use href="#i-back"/></svg></div>
+            <span class="t">扫一扫</span>
+            <div class="spacer"></div>
+            <div class="glass"><svg class="ic" style="font-size:15px"><use href="#i-torch"/></svg></div>
+          </div>
+          <div class="viewfinder">
+            <div class="vf">
+              <div class="grid"></div>
+              <div class="corner c1"></div><div class="corner c2"></div>
+              <div class="corner c3"></div><div class="corner c4"></div>
+              <div class="scanline"></div>
+            </div>
+          </div>
+          <div class="cam-hint">将二维码放入框内，<b>自动识别</b><br />识别成功后在预设浏览器中打开</div>
+          <div class="cam-bottom">
+            <div class="modechip"><i></i>微信 · Xiaomi 14 · WIFI</div>
+            <div class="cam-actions">
+              <div><svg class="ic"><use href="#i-image"/></svg>相册</div>
+              <div><svg class="ic"><use href="#i-keyboard"/></svg>手动输入</div>
+            </div>
+          </div>
+          <div class="gesture"></div>
+        </div>
+      </div>
+    </div>
+    <figcaption class="caption"><span class="no">02</span><b>扫一扫 · 相机</b><span>取景框 + 扫描线，底部预设胶囊常驻</span><code>ScanScreen.kt</code></figcaption>
+  </figure>
+
+  <!-- 03 相册 -->
+  <figure class="phone">
+    <div class="device">
+      <div class="punch"></div>
+      <div class="screen">
+        <div class="sbar"><span>9:41</span><span class="sbi"><svg class="ic"><use href="#i-signal"/></svg><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-battery"/></svg></span></div>
+        <div class="content pad">
+          <div class="gallery-head"><b>选择二维码图片</b><span class="x">取消</span></div>
+          <p class="gal-sub">已选 1 张 · 支持 JPG / PNG / HEIC</p>
+          <div class="grid3">
+            <div class="tile t1"></div>
+            <div class="tile t2"></div>
+            <div class="tile t3"></div>
+            <div class="tile t4"></div>
+            <div class="tile qr sel">
+              <svg class="qrpic" viewBox="0 0 84 84" aria-hidden="true">
+                <rect width="84" height="84" fill="#f4f6fb"/>
+                <g fill="#10131a">
+                  <path d="M6 6h20v20H6Zm4 4v12h12V10Z" fill-rule="evenodd"/>
+                  <path d="M58 6h20v20H58Zm4 4v12h12V10Z" fill-rule="evenodd"/>
+                  <path d="M6 58h20v20H6Zm4 4v12h12V62Z" fill-rule="evenodd"/>
+                  <rect x="12" y="12" width="8" height="8"/><rect x="64" y="12" width="8" height="8"/><rect x="12" y="64" width="8" height="8"/>
+                  <rect x="34" y="8" width="4" height="4"/><rect x="42" y="8" width="4" height="4"/><rect x="34" y="16" width="4" height="4"/><rect x="46" y="16" width="4" height="4"/>
+                  <rect x="32" y="32" width="6" height="6"/><rect x="42" y="30" width="4" height="4"/><rect x="50" y="36" width="6" height="6"/><rect x="60" y="32" width="4" height="4"/>
+                  <rect x="34" y="44" width="4" height="4"/><rect x="42" y="48" width="6" height="6"/><rect x="52" y="46" width="4" height="4"/><rect x="62" y="44" width="6" height="6"/>
+                  <rect x="32" y="58" width="6" height="4"/><rect x="44" y="60" width="4" height="6"/><rect x="54" y="58" width="6" height="6"/><rect x="66" y="56" width="4" height="4"/>
+                  <rect x="36" y="70" width="4" height="4"/><rect x="46" y="72" width="6" height="4"/><rect x="58" y="70" width="4" height="6"/><rect x="68" y="66" width="4" height="4"/>
+                </g>
+              </svg>
+              <span class="badge"><svg class="ic" style="font-size:9px;stroke-width:3"><use href="#i-check"/></svg></span>
+              <span class="tick"></span>
+            </div>
+            <div class="tile t6"></div>
+            <div class="tile t7"></div>
+            <div class="tile t8"></div>
+            <div class="tile t9"></div>
+          </div>
+          <div class="gallery-sheet">
+            <div class="st">正在识别<svg class="ic" style="font-size:13px;color:var(--muted)"><use href="#i-clock"/></svg><span class="pill pill--ok">第 1 / 1 张</span></div>
+            <div class="prog"><i></i></div>
+            <div class="btn-primary"><svg class="ic"><use href="#i-scan"/></svg>识别二维码</div>
+            <div class="foot-note">图像只在本机解码，不上传</div>
+          </div>
+        </div>
+        <div class="gesture"></div>
+      </div>
+    </div>
+    <figcaption class="caption"><span class="no">03</span><b>相册导入</b><span>Photo Picker 免权限，多选逐张识别</span><code>GalleryScreen.kt</code></figcaption>
+  </figure>
+
+  <!-- 04 结果 -->
+  <figure class="phone">
+    <div class="device">
+      <div class="punch"></div>
+      <div class="screen">
+        <div class="sbar"><span>9:41</span><span class="sbi"><svg class="ic"><use href="#i-signal"/></svg><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-battery"/></svg></span></div>
+        <div class="content pad" style="gap:8px">
+          <div class="browser-bar">
+            <div class="iconbtn" style="width:26px;height:26px"><svg class="ic" style="font-size:13px"><use href="#i-back"/></svg></div>
+            <div class="urlpill"><svg class="ic"><use href="#i-lock"/></svg><span class="mono">example.com/landing</span></div>
+            <div class="iconbtn" style="width:26px;height:26px"><svg class="ic" style="font-size:13px"><use href="#i-more"/></svg></div>
+          </div>
+          <div class="page">
+            <div class="page-hero">
+              <div class="ph-t">SCOPE · 活动落地页</div>
+              <div class="ph-s">已按 Xiaomi 14 · 微信 UA 载入</div>
+            </div>
+            <div class="page-body">
+              <div class="sk w88"></div>
+              <div class="sk w70"></div>
+              <div class="sk w45"></div>
+              <div class="fp-chips">
+                <span>UA 已覆写</span><span>screen 1080×2400</span><span>WebGL Adreno</span><span>zh-CN</span>
+              </div>
+            </div>
+          </div>
+          <div class="sheet">
+            <div class="grab"></div>
+            <div class="st">
+              <div class="okmark"><svg class="ic"><use href="#i-check"/></svg></div>
+              <div><b>识别成功</b><small>相机 · 耗时 0.42s</small></div>
+              <span class="pill pill--ok t">已带预设打开</span>
+            </div>
+            <div class="resulturl mono">https://example.com/landing?from=qr&amp;v=2</div>
+            <div class="metagrid">
+              <div><dt>机型</dt><dd>Xiaomi 14 · Android 15</dd></div>
+              <div><dt>浏览器模式</dt><dd>微信内置浏览器</dd></div>
+              <div><dt>网络类型</dt><dd>WIFI（UA 已同步）</dd></div>
+              <div><dt>指纹注入</dt><dd>11 项 · 全部命中</dd></div>
+            </div>
+            <div class="result-actions">
+              <div class="btn-primary"><svg class="ic"><use href="#i-globe"/></svg>打开链接</div>
+              <div class="sq"><svg class="ic"><use href="#i-copy"/></svg></div>
+              <div class="sq"><svg class="ic"><use href="#i-refresh"/></svg></div>
+            </div>
+          </div>
+        </div>
+        <div class="gesture"></div>
+      </div>
+    </div>
+    <figcaption class="caption"><span class="no">04</span><b>结果 · 已打开</b><span>抽屉给 URL、机型、模式与注入命中数</span><code>ResultScreen.kt</code></figcaption>
+  </figure>
+
+  <!-- 05 机型与模式 -->
+  <figure class="phone">
+    <div class="device">
+      <div class="punch"></div>
+      <div class="screen">
+        <div class="sbar"><span>9:41</span><span class="sbi"><svg class="ic"><use href="#i-signal"/></svg><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-battery"/></svg></span></div>
+        <div class="content pad" style="gap:9px">
+          <div class="gallery-head">
+            <div class="iconbtn" style="width:26px;height:26px"><svg class="ic" style="font-size:13px"><use href="#i-back"/></svg></div>
+            <b style="margin-left:2px">机型与模式</b>
+          </div>
+          <div class="searchbox"><svg class="ic"><use href="#i-search"/></svg>搜索机型 / 厂商<span class="kBd">671</span></div>
+          <div class="seg"><span class="on">微信</span><span>QQ</span><span>浏览器</span><span>灵魂</span></div>
+          <div class="devlist">
+            <div class="dev on">
+              <div class="da">Mi</div>
+              <div class="dm"><div class="dn">Xiaomi 14</div><div class="ds">23127PN0CC · Android 15 · 460 dpi</div></div>
+              <div class="radio"><svg class="ic"><use href="#i-check"/></svg></div>
+            </div>
+            <div class="dev">
+              <div class="da">Mi</div>
+              <div class="dm"><div class="dn">Xiaomi MIX 4</div><div class="ds">2106118C · Android 14 · 400 dpi</div></div>
+              <div class="radio"></div>
+            </div>
+            <div class="dev">
+              <div class="da">HW</div>
+              <div class="dm"><div class="dn">HUAWEI Mate 60 Pro</div><div class="ds">ALN-AL00 · HarmonyOS 4 · 460 dpi</div></div>
+              <div class="radio"></div>
+            </div>
+            <div class="dev">
+              <div class="da">OP</div>
+              <div class="dm"><div class="dn">OPPO Find X7</div><div class="ds">PHZ110 · Android 14 · 510 dpi</div></div>
+              <div class="radio"></div>
+            </div>
+            <div class="dev">
+              <div class="da">vi</div>
+              <div class="dm"><div class="dn">vivo X100</div><div class="ds">V2309A · Android 14 · 453 dpi</div></div>
+              <div class="radio"></div>
+            </div>
+            <div class="dev">
+              <div class="da">SS</div>
+              <div class="dm"><div class="dn">Samsung Galaxy S24</div><div class="ds">SM-S9210 · Android 14 · 416 dpi</div></div>
+              <div class="radio"></div>
+            </div>
+          </div>
+          <div class="preset-foot">
+            <div class="hint">切换机型后<br />下次打开生效</div>
+            <div class="btn-primary">保存</div>
+          </div>
+        </div>
+        <div class="gesture"></div>
+      </div>
+    </div>
+    <figcaption class="caption"><span class="no">05</span><b>机型与模式</b><span>内置 671 机型，搜索 + 单选 + 模式切换</span><code>PresetScreen.kt</code></figcaption>
+  </figure>
+
+  <!-- 06 设置 -->
+  <figure class="phone">
+    <div class="device">
+      <div class="punch"></div>
+      <div class="screen">
+        <div class="sbar"><span>9:41</span><span class="sbi"><svg class="ic"><use href="#i-signal"/></svg><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-battery"/></svg></span></div>
+        <div class="content pad" style="gap:8px">
+          <div class="settings-title">设置</div>
+          <div class="group-label">外观</div>
+          <div class="card" style="padding:8px 12px">
+            <div class="theme-opts">
+              <div class="on" data-mock-theme="auto"><svg class="ic"><use href="#i-auto"/></svg>跟随系统</div>
+              <div data-mock-theme="light"><svg class="ic"><use href="#i-sun"/></svg>浅色</div>
+              <div data-mock-theme="dark"><svg class="ic"><use href="#i-moon"/></svg>深色</div>
+            </div>
+          </div>
+          <div class="group-label">扫码</div>
+          <div class="card setcard">
+            <div class="setrow"><div class="si"><svg class="ic"><use href="#i-scan"/></svg></div><div class="sl">打开即扫</div><div class="switch on"></div></div>
+            <div class="setrow"><div class="si"><svg class="ic"><use href="#i-signal"/></svg></div><div class="sl">命中震动</div><div class="switch on"></div></div>
+            <div class="setrow"><div class="si"><svg class="ic"><use href="#i-globe"/></svg></div><div class="sl">提示音</div><div class="switch"></div></div>
+          </div>
+          <div class="group-label">浏览器</div>
+          <div class="card setcard">
+            <div class="setrow"><div class="si"><svg class="ic"><use href="#i-lock"/></svg></div><div class="sl">无痕会话</div><div class="switch on"></div></div>
+            <div class="setrow"><div class="si"><svg class="ic"><use href="#i-refresh"/></svg></div><div class="sl">清除 Cookie 与缓存</div><div class="sv">立即清除<svg class="ic"><use href="#i-chev"/></svg></div></div>
+            <div class="setrow"><div class="si"><svg class="ic"><use href="#i-tag"/></svg></div><div class="sl">保留原文</div><div class="switch"></div></div>
+          </div>
+          <div class="group-label">关于</div>
+          <div class="card setcard">
+            <div class="setrow"><div class="si"><svg class="ic"><use href="#i-phone"/></svg></div><div class="sl">版本</div><div class="sv mono">1.0.0 (10000)</div></div>
+            <div class="setrow"><div class="si"><svg class="ic"><use href="#i-grid"/></svg></div><div class="sl">ABI</div><div class="sv mono">arm64-v8a</div></div>
+            <div class="setrow"><div class="si"><svg class="ic"><use href="#i-globe"/></svg></div><div class="sl">机型库</div><div class="sv mono">671 · 2026.11.30</div></div>
+          </div>
+          <div class="about">SCOPE 巡界 · Android 扫码器<br /><b>种子 24 · 远端 671 · 图像不出本机</b></div>
+        </div>
+        <div class="gesture"></div>
+      </div>
+    </div>
+    <figcaption class="caption"><span class="no">06</span><b>设置</b><span>外观三态、扫码开关、无痕与版本信息</span><code>SettingsScreen.kt</code></figcaption>
+  </figure>
+
+</main>
+
+<div class="tokenbar">
+  <span>色板取自 <span class="mono">design/tokens.json</span> · Compose 侧由 <span class="mono">build_theme.py</span> 生成 Color.kt</span>
+  <span class="swatches" aria-hidden="true">
+    <i style="background:#0b0e14"></i><i style="background:#0f131b"></i><i style="background:#2f6fe0"></i>
+    <i style="background:#38d39f"></i><i style="background:#f5b23e"></i><i style="background:#ff6b6b"></i>
+    <i style="background:#f7f8fb"></i><i style="background:#ffffff"></i><i style="background:#4f46e5"></i>
+  </span>
+</div>
+<div class="notes">
+  说明：本页是静态可点视觉稿，不是运行中的应用。扫码相机区域用渐变占位，「打开链接」展示的是结果页状态而非真实网页；机型与版本号仅作示例——客户端只内置 24 条种子，其余由 <span class="mono">scope-device-specs</span> 仓库的 manifest 更新。
+</div>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-theme-set]'));
+    var media = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function apply(mode) {
+      var resolved = mode === 'auto' ? (media.matches ? 'dark' : 'light') : mode;
+      root.setAttribute('data-theme', resolved);
+      root.style.colorScheme = resolved;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', resolved === 'dark' ? '#0b0e14' : '#f7f8fb');
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-set') === mode));
+      });
+      document.querySelectorAll('[data-mock-theme]').forEach(function (el) {
+        el.classList.toggle('on', el.getAttribute('data-mock-theme') === mode);
+      });
+    }
+
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var mode = b.getAttribute('data-theme-set');
+        try { localStorage.setItem('scope.preview.theme', mode); } catch (e) {}
+        apply(mode);
+      });
+    });
+
+    media.addEventListener('change', function () {
+      var active = buttons.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0];
+      if (active && active.getAttribute('data-theme-set') === 'auto') apply('auto');
+    });
+
+    var saved = null;
+    try { saved = localStorage.getItem('scope.preview.theme'); } catch (e) {}
+    apply(saved || 'dark');
+  })();
+</script>
+</body>
+</html>

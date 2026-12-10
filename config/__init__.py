@@ -1,0 +1,1 @@
+"""SCOPE centralized configuration package."""

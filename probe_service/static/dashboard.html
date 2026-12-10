@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KunKun 指纹探测数据管理看板</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">
+                <h1>KunKun 指纹样本控制台</h1>
+                <span class="badge">Fingerprint Manager</span>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-btn">📱 前往采集页面</a>
+                <button class="nav-btn primary" onclick="loadDashboardData()">🔄 刷新数据</button>
+            </div>
+        </header>
+
+        <!-- 统计概览卡片 -->
+        <div class="grid" id="stats-grid">
+            <div class="card">
+                <div class="card-title">采集样本总量</div>
+                <div class="stat-value" id="stat-total">0</div>
+                <div class="stat-desc">SQLite 持久化数据记录</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Soul 样本数</div>
+                <div class="stat-value" style="color: #00e5ff;" id="stat-soul">0</div>
+                <div class="stat-desc">Soul 内嵌 Webview 指纹</div>
+            </div>
+            <div class="card">
+                <div class="card-title">微信 / QQ 样本数</div>
+                <div class="stat-value" style="color: #22c55e;" id="stat-wx-qq">0</div>
+                <div class="stat-desc">腾讯系内嵌 Webview 指纹</div>
+            </div>
+            <div class="card">
+                <div class="card-title">移动端占比</div>
+                <div class="stat-value" style="color: #a855f7;" id="stat-mobile-pct">0%</div>
+                <div class="stat-desc">iOS / Android 真机样本比例</div>
+            </div>
+        </div>
+
+        <!-- 过滤工具栏 -->
+        <div class="card" style="margin-bottom: 20px; padding: 14px 20px;">
+            <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+                <div>
+                    <label style="font-size: 0.85rem; color: var(--text-muted); margin-right: 6px;">宿主应用:</label>
+                    <select id="filter-app" onchange="loadSamples()" style="background: var(--bg-secondary); border: 1px solid var(--border-color); color: #fff; padding: 6px 12px; border-radius: 6px;">
+                        <option value="">全部应用</option>
+                        <option value="Soul">Soul</option>
+                        <option value="WeChat">微信 (WeChat)</option>
+                        <option value="QQ">手机 QQ</option>
+                        <option value="Douyin">抖音 (Douyin)</option>
+                        <option value="Standard Browser">标准浏览器 (Safari/Chrome)</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="font-size: 0.85rem; color: var(--text-muted); margin-right: 6px;">操作系统:</label>
+                    <select id="filter-os" onchange="loadSamples()" style="background: var(--bg-secondary); border: 1px solid var(--border-color); color: #fff; padding: 6px 12px; border-radius: 6px;">
+                        <option value="">全部操作系统</option>
+                        <option value="iOS">iOS</option>
+                        <option value="Android">Android</option>
+                        <option value="macOS">macOS</option>
+                        <option value="Windows">Windows</option>
+                    </select>
+                </div>
+                <div style="margin-left: auto; display: flex; gap: 10px;">
+                    <button class="nav-btn" onclick="openBatchExportModal()">📥 批量导出到 KunKun</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 数据样本列表表格 -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 40px;"><input type="checkbox" id="check-all" onchange="toggleSelectAll(this)"></th>
+                        <th>ID</th>
+                        <th>采集时间</th>
+                        <th>宿主应用</th>
+                        <th>系统 / 平台</th>
+                        <th>屏幕分辨率</th>
+                        <th>DPR</th>
+                        <th>GPU 真实渲染器</th>
+                        <th>客户端 IP</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="samples-tbody">
+                    <tr>
+                        <td colspan="10" style="text-align: center; color: var(--text-muted); padding: 40px;">正在加载探针样本记录...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 模态框：查看原始 JSON 详情 -->
+    <div id="modal-detail" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-detail-title">样本详情原始 Payload</h3>
+                <button class="modal-close" onclick="closeModal('modal-detail')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <pre class="json-view" id="modal-detail-json"></pre>
+            </div>
+            <div class="modal-footer">
+                <button class="nav-btn" onclick="copyDetailJson()">📋 复制 JSON</button>
+                <button class="nav-btn primary" onclick="closeModal('modal-detail')">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模态框：KunKun 仿真指纹对比诊断 -->
+    <div id="modal-compare" class="modal-overlay">
+        <div class="modal-content" style="max-width: 1000px;">
+            <div class="modal-header">
+                <div>
+                    <h3 id="modal-compare-title">KunKun 仿真指纹拟合诊断</h3>
+                    <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">对比真实设备环境与 KunKun Ruln 仿真内核的属性差异</div>
+                </div>
+                <button class="modal-close" onclick="closeModal('modal-compare')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- 顶部得分面板 -->
+                <div style="display: flex; gap: 16px; align-items: center; margin-bottom: 20px; background: var(--bg-secondary); padding: 16px; border-radius: var(--radius);">
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">仿真拟合度得分</div>
+                        <div id="compare-score" style="font-size: 2.2rem; font-weight: 800; color: #22c55e;">--%</div>
+                    </div>
+                    <div style="border-left: 1px solid var(--border-color); padding-left: 16px; margin-left: 8px;">
+                        <div id="compare-counts" style="font-size: 0.9rem; color: var(--text-secondary);">完全吻合: 0 项 | 存在差异: 0 项 (关键差异: 0 项)</div>
+                        <div style="margin-top: 8px; display: flex; align-items: center; gap: 8px;">
+                            <label style="font-size: 0.85rem; color: var(--text-muted);">测试模拟模式:</label>
+                            <select id="compare-mode-select" onchange="rerunCompare()" style="background: var(--bg-card); border: 1px solid var(--border-color); color: #fff; padding: 4px 8px; border-radius: 4px;">
+                                <option value="soul">Soul 模式</option>
+                                <option value="wechat">微信模式</option>
+                                <option value="qq">QQ 模式</option>
+                                <option value="browser">标准浏览器模式</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 顶象 Token 捕获通知条 -->
+                <div id="compare-dxtoken-banner" style="display: none; background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.3); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 16px;">
+                    <div style="font-size: 0.85rem; font-weight: 600; color: #22c55e;">🎯 成功捕获顶象设备指纹 Token (dxToken):</div>
+                    <div id="compare-dxtoken-text" style="font-family: var(--font-mono); font-size: 0.8rem; color: #f8fafc; word-break: break-all; margin-top: 4px;"></div>
+                </div>
+
+                <!-- 优化改进建议 -->
+                <div id="compare-suggestions-box" style="margin-bottom: 16px; display: none;">
+                    <h4 style="font-size: 0.95rem; color: var(--accent-amber); margin-bottom: 8px;">💡 仿真度提升建议:</h4>
+                    <ul id="compare-suggestions-list" style="padding-left: 20px; color: #f1f5f9; font-size: 0.85rem;"></ul>
+                </div>
+
+                <!-- 属性差异表格 -->
+                <div class="table-container" style="max-height: 400px; overflow-y: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>分类</th>
+                                <th>属性名</th>
+                                <th>真机探测值 (Real)</th>
+                                <th>KunKun 仿真值 (Simulated)</th>
+                                <th>匹配状态</th>
+                            </tr>
+                        </thead>
+                        <tbody id="compare-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="nav-btn primary" onclick="closeModal('modal-compare')">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模态框：导出至 KunKun 设备池 -->
+    <div id="modal-export" class="modal-overlay">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>导出探针样本至 KunKun 设备池</h3>
+                <button class="modal-close" onclick="closeModal('modal-export')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="margin-bottom: 16px;">
+                    <label style="display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px;">导出的样本 ID 列表:</label>
+                    <input type="text" id="export-sample-ids" readonly style="width: 100%; background: #090d16; border: 1px solid var(--border-color); color: #38bdf8; padding: 8px 12px; border-radius: 6px; font-family: var(--font-mono);">
+                </div>
+                <div style="margin-bottom: 16px;">
+                    <label style="display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px;">目标注入模式:</label>
+                    <select id="export-mode" style="width: 100%; background: var(--bg-secondary); border: 1px solid var(--border-color); color: #fff; padding: 8px 12px; border-radius: 6px;">
+                        <option value="auto">自动识别 (根据样本 UA 与 JSBridge 特征)</option>
+                        <option value="soul">Soul 模式 (注入至 DeviceDataDecode.json 的 soul 数组)</option>
+                        <option value="wechat">微信模式 (注入至 wechat 数组)</option>
+                        <option value="qq">QQ 模式 (注入至 qq 数组)</option>
+                        <option value="browser">浏览器模式 (注入至 browser 数组)</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 16px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 6px; padding: 12px;">
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: #f1f5f9; font-size: 0.9rem;">
+                        <input type="checkbox" id="export-append-checkbox" checked style="width: 16px; height: 16px;">
+                        <span>直接合并追加到项目本地 <code>DeviceDataDecode.json</code></span>
+                    </label>
+                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 6px; margin-left: 24px;">勾选后将自动写入当前 KunKun 核心设备配置文件，立即生效可在抓取任务中被随机选出。</p>
+                </div>
+                <div id="export-result-box" style="display: none; background: #090d16; padding: 12px; border-radius: 6px; border: 1px solid var(--border-color);">
+                    <pre id="export-result-text" style="color: #22c55e; font-size: 0.8rem; font-family: var(--font-mono);"></pre>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="nav-btn" onclick="closeModal('modal-export')">取消</button>
+                <button class="nav-btn primary" id="btn-execute-export" onclick="executeExport()">立即导出</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 脚本引入 -->
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

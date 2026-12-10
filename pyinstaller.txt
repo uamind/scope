@@ -1,0 +1,39 @@
+Windows 打包（PowerShell Core 7）：
+
+```powershell
+./build.ps1
+```
+
+说明：
+- 请使用 PowerShell Core 7 运行脚本。
+- 脚本会先执行 `uv sync`，再激活 `.venv` 虚拟环境并直接调用 `pyinstaller`（与 `kunkun.spec` 是两条并行入口，产物名同为 `scope`）。
+- 打包资源由 `tools/pyinstaller_datas.py` 统一给出，`build.ps1` 的 `--add-data` 必须与它保持一致：
+  - 目录：`ui/`、`ui_web/`（WebUI `/ui` 的静态资源）、`img/`、`js/DeviceDataEncode.json`；
+  - 单文件：`libs/browser_provision/browsers.lock.json` → 目标目录 `libs/browser_provision`
+    （版本矩阵表；缺了它打包版的 `--browser-setup` 永远报 `lock_missing`）。
+- **不再打包 `firefox/`**（计划书 §9.1 / D1）：发行物不内置浏览器。首次使用由 GUI 首次启动向导，或
+  `uv run python main.py --browser-setup --engine all --yes`，把内核下载到 `<运行期目录>/browsers/`；
+  老用户 exe 旁的 `firefox/` 仍会被探测（来源 `legacy_bundled`）并提供一键迁移（同盘 rename / 跨盘复制校验后删源，失败保留原目录）。
+- 主程序包不包含明文设备库 `js/DeviceDataDecode.json`；设备版本管理工具包才包含它。
+- 打包后自检（两条都不联网）：
+  - `dist/scope --browser-status`：应打印「版本矩阵表：<generated_at>（packaged）」与两引擎候选；
+  - `dist/scope --browser-setup --dry-run --print-urls`：应打印两条 URL 与 sha256。
+
+设备版本管理工具打包：
+
+Windows（PowerShell Core 7）：
+
+```powershell
+./build_device_manager.ps1
+```
+
+macOS/Linux：
+
+```bash
+./build_device_manager.sh
+```
+
+说明：
+- 设备版本管理工具入口为 `main_device_manager.py`。
+- 工具需要读取并导出明文设备库，因此设备管理工具包会包含 `js/DeviceDataDecode.json`；主程序打包仍然不会包含明文设备库。
+- GUI 中可选择微信/QQ 的 Android 与 iPhone 版本，也可手动输入指定版本，导出时会保留 UA 其它字段，仅替换对应版本片段。

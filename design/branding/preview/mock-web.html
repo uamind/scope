@@ -1,0 +1,76 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0e14;font-family:"PingFang SC","Helvetica Neue",sans-serif;color:#d7dce6}
+.app{width:1440px;height:820px;display:flex;flex-direction:column;overflow:hidden}
+.tb{height:52px;flex:0 0 52px;background:#0f131b;border-bottom:1px solid #1c2230;display:flex;align-items:center;gap:12px;padding:0 20px}
+.word{font-size:16px;font-weight:700;letter-spacing:2.2px}
+.zh{font-size:12px;color:#7f8a9d;border-left:1px solid #2a3547;padding-left:10px}
+.tabs{display:flex;gap:2px;margin-left:24px}
+.tab{padding:7px 14px;border-radius:7px;font-size:12px;color:#7f8a9d}
+.tab.on{background:#16233c;color:#d7dce6;font-weight:600}
+.sp{flex:1}
+.b{height:26px;padding:0 10px;border-radius:7px;font-size:11px;display:flex;align-items:center;gap:6px;background:#0f2019;color:#38d39f}
+.b2{height:26px;padding:0 10px;border-radius:7px;font-size:11px;display:flex;align-items:center;background:#141a24;border:1px solid #1c2230;color:#7f8a9d}
+.btn{height:30px;padding:0 14px;border-radius:7px;font-size:12px;font-weight:600;display:flex;align-items:center;background:#2f6fe0;color:#fff}
+.wrap{flex:1;display:flex;min-height:0}
+.side{width:200px;flex:0 0 200px;background:#0f131b;border-right:1px solid #1c2230;padding:14px 10px;display:flex;flex-direction:column;gap:2px}
+.ni{padding:9px 12px;border-radius:7px;font-size:12px;color:#7f8a9d}
+.ni.on{background:#16233c;color:#5aa2ff;font-weight:600}
+.main{flex:1;padding:18px 22px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.h1{font-size:20px;font-weight:600}
+.cap{font-size:11px;color:#7f8a9d}
+.card{background:#0f131b;border:1px solid #1c2230;border-radius:10px}
+.ch{padding:12px 16px;border-bottom:1px solid #1c2230;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px}
+.st{background:#141a24;border:1px solid #1c2230;border-radius:7px;padding:11px 13px;display:flex;flex-direction:column;gap:4px}
+.st .k{font-size:11px;color:#7f8a9d}.st .v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+th{background:#0d1119;color:#7f8a9d;font-size:11px;font-weight:600;text-align:left;padding:8px 12px;border-right:1px solid #1c2230;border-bottom:1px solid #1c2230}
+td{padding:9px 12px;border-right:1px solid #1c2230;border-bottom:1px solid #1c2230}
+tr:nth-child(even) td{background:#0d1119}
+.mono{font-family:"SF Mono",Menlo,monospace;font-size:11px}
+.pill{display:inline-flex;height:19px;padding:0 7px;border-radius:5px;font-size:10px;font-weight:600;align-items:center}
+.pill.ok{background:#0f2019;color:#38d39f}.pill.run{background:#12213a;color:#5aa2ff}
+</style></head><body><div class="app">
+<div class="tb"><svg width="22" height="22" style="display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="a-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101a2c"/><stop offset="1" stop-color="#2f6fe0"/>
+    </linearGradient>
+    <radialGradient id="a-glow" cx="28%" cy="20%" r="72%">
+      <stop offset="0" stop-color="#7df0ff" stop-opacity="0.38"/><stop offset="1" stop-color="#7df0ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="12" y="12" width="232" height="232" rx="54" fill="url(#a-bg)"/>
+  <rect x="12" y="12" width="232" height="232" rx="54" fill="url(#a-glow)"/>
+  <circle cx="128" cy="128" r="76" fill="none" stroke="#ffffff" stroke-width="14" opacity="0.92"/>
+  <circle cx="128" cy="128" r="44" fill="none" stroke="#7df0ff" stroke-width="14" opacity="0.9"/>
+  <circle cx="128" cy="128" r="17" fill="#ffdb58"/>
+  <rect x="26" y="120" width="42" height="16" rx="8" fill="#0b1220" opacity="0.5"/>
+  <rect x="188" y="120" width="42" height="16" rx="8" fill="#0b1220" opacity="0.5"/>
+</svg><span class="word">SCOPE</span><span class="zh">巡界</span>
+<div class="tabs"><div class="tab on">运行台</div><div class="tab">任务</div><div class="tab">设备</div><div class="tab">代理</div><div class="tab">设置</div></div>
+<div class="sp"></div><div class="b"><span>●</span>服务在线</div><div class="b2">队列 2/8</div><div class="b2">Firefox</div><div class="btn">新建任务</div></div>
+<div class="wrap"><div class="side"><div class="ni on">运行台</div><div class="ni">任务队列</div><div class="ni">设备会话</div><div class="ni">代理池</div><div class="ni">审计日志</div><div class="ni">设置</div></div>
+<div class="main"><div style="display:flex;align-items:baseline;gap:10px"><span class="h1">运行台</span><span class="cap">SCOPE Ops 控制台 · 巡界</span></div>
+<div class="card"><div class="grid">
+<div class="st"><span class="k">今日任务</span><span class="v">128</span></div>
+<div class="st"><span class="k">成功率</span><span class="v" style="color:#38d39f">98.4%</span></div>
+<div class="st"><span class="k">设备会话</span><span class="v">12 <small style="font-size:11px;color:#7f8a9d">/ 32</small></span></div>
+<div class="st"><span class="k">队列深度</span><span class="v">2</span></div></div></div>
+<div class="card" style="flex:1;display:flex;flex-direction:column;min-height:0"><div class="ch"><span>任务队列</span><span class="cap">按 seq 实时推送</span></div>
+<table><tr><th style="width:90px">任务 ID</th><th style="width:auto">目标</th><th style="width:90px">模式</th><th style="width:90px">进度</th><th style="width:100px">结果</th><th style="width:90px">状态</th></tr>
+<tr><td class="mono">tsk_8f21</td><td class="mono">example.com/m/entry</td><td>QQ</td><td class="mono">3/3</td><td class="mono" style="color:#38d39f">3 / 0</td><td><span class="pill ok">已完成</span></td></tr>
+<tr><td class="mono">tsk_8f22</td><td class="mono">example.com/m/entry</td><td>微信</td><td class="mono">2/3</td><td class="mono">2 / 0</td><td><span class="pill run">运行中</span></td></tr>
+<tr><td class="mono">tsk_8f23</td><td class="mono">example.com/m/entry</td><td>浏览器</td><td class="mono">0/3</td><td class="mono" style="color:#7f8a9d">– / –</td><td><span class="pill ok" style="background:#151b26;color:#7f8a9d">排队</span></td></tr>
+</table></div>
+<div class="card" style="height:236px;display:flex;flex-direction:column">
+<div class="ch"><span>实时事件流</span><span class="cap">SSE · Last-Event-ID 续传</span></div>
+<div style="padding:12px 16px;font-family:'SF Mono',Menlo,monospace;font-size:11px;line-height:2.05;color:#7f8a9d">
+<div><span style="color:#4d5768">14:31:02</span>  <span style="color:#5aa2ff">task.started</span>   tsk_8f22 · 微信模式 · chromium/nodriver</div>
+<div><span style="color:#4d5768">14:31:09</span>  <span style="color:#38d39f">visit.ok</span>       tsk_8f22 · 停留 11.4s · 代理 103.***.***.42</div>
+<div><span style="color:#4d5768">14:31:18</span>  <span style="color:#f5b23e">captcha.detected</span> tsk_8f22 · 滑块 · 视觉识别重试 1/3</div>
+<div><span style="color:#4d5768">14:31:24</span>  <span style="color:#38d39f">captcha.solved</span>  tsk_8f22 · 耗时 6.1s · 置信度 0.93</div>
+<div><span style="color:#4d5768">14:31:31</span>  <span style="color:#5aa2ff">task.running</span>    tsk_8f22 · 2/3 · 产物目录已建 runs/gui-…-wx-02</div>
+</div></div>
+</div></div></div></body></html>

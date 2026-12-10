@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kun-kun-probe-ready</title>
+<!--
+  KunKun 离线指纹探针页（计划书 §6.2 / S4）。
+
+  三条硬约束（scripts/collect_fingerprint.py 与本文件一起保证）：
+  1. 自包含：样式与脚本全部内联，无 <script src>、无 <link>、无 <img>、无 @import、
+     无 fetch / XMLHttpRequest / WebSocket —— 打开页面不产生任何网络请求；
+  2. 只读：只采样 navigator / screen / WebGL / Intl，不写 cookie、不写 localStorage、
+     不发消息给任何外部方；
+  3. 可机器读取：采样结果同时放进 window.__KUNKUN_PROBE__（快照）与
+     window.__kunkunProbe()（异步重采样，含 userAgentData 高熵值），
+     并把 JSON 文本写进 #probe-json，方便人工在浏览器里直接看。
+
+  字段清单（与采集器 EXPECTED_FIELDS 对齐）：
+    navigator.userAgent / platform / languages / maxTouchPoints
+    navigator.userAgentData.{brands,mobile,platform} + getHighEntropyValues
+    screen.{width,height,availWidth,availHeight,colorDepth,pixelDepth}
+    window.{devicePixelRatio,innerWidth,innerHeight}
+    WebGL {VENDOR,RENDERER,UNMASKED_*,MAX_TEXTURE_SIZE,VERSION,SHADING_LANGUAGE_VERSION}
+    Intl 时区 + 时区偏移、navigator.hardwareConcurrency / deviceMemory
+-->
+<style>
+  :root { color-scheme: dark light; }
+  body { margin: 0; padding: 16px; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: #0f1115; color: #d7dae0; }
+  h1 { font-size: 14px; margin: 0 0 8px; color: #7fd1ff; }
+  #probe-json { white-space: pre-wrap; word-break: break-word; margin: 0; }
+  .hint { color: #8a8f98; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<h1>KunKun fingerprint probe (offline)</h1>
+<p class="hint">本页不发任何网络请求；采集结果同时写入 window.__KUNKUN_PROBE__ 与下方文本。</p>
+<pre id="probe-json">probe-pending</pre>
+<script>
+(function () {
+  "use strict";
+
+  function webglInfo() {
+    var info = { supported: false };
+    var canvas = document.createElement("canvas");
+    var gl = null;
+    try {
+      gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+    } catch (err) {
+      info.error = String(err && err.message ? err.message : err);
+      return info;
+    }
+    if (!gl) { return info; }
+    info.supported = true;
+    var debug = gl.getExtension("WEBGL_debug_renderer_info");
+    function param(name) {
+      try {
+        var value = gl.getParameter(name);
+        return value === null || value === undefined ? null : value;
+      } catch (err) {
+        return null;
+      }
+    }
+    info.VENDOR = param(gl.VENDOR);
+    info.RENDERER = param(gl.RENDERER);
+    info.UNMASKED_VENDOR_WEBGL = debug ? param(debug.UNMASKED_VENDOR_WEBGL) : null;
+    info.UNMASKED_RENDERER_WEBGL = debug ? param(debug.UNMASKED_RENDERER_WEBGL) : null;
+    info.MAX_TEXTURE_SIZE = param(gl.MAX_TEXTURE_SIZE);
+    info.VERSION = param(gl.VERSION);
+    info.SHADING_LANGUAGE_VERSION = param(gl.SHADING_LANGUAGE_VERSION);
+    info.webgl2 = Boolean(canvas.getContext("webgl2"));
+    return info;
+  }
+
+  function uaDataSync() {
+    var data = navigator.userAgentData;
+    if (!data) { return null; }
+    var brands = [];
+    if (data.brands && data.brands.length) {
+      for (var i = 0; i < data.brands.length; i += 1) {
+        brands.push({ brand: String(data.brands[i].brand), version: String(data.brands[i].version) });
+      }
+    }
+    return {
+      brands: brands,
+      mobile: typeof data.mobile === "boolean" ? data.mobile : null,
+      platform: data.platform === undefined ? null : String(data.platform)
+    };
+  }
+
+  function uaDataHighEntropy() {
+    var data = navigator.userAgentData;
+    if (!data || typeof data.getHighEntropyValues !== "function") {
+      return Promise.resolve(null);
+    }
+    return data
+      .getHighEntropyValues([
+        "architecture", "bitness", "model", "platformVersion", "fullVersionList", "wow64"
+      ])
+      .then(function (values) {
+        var list = [];
+        if (values.fullVersionList && values.fullVersionList.length) {
+          for (var i = 0; i < values.fullVersionList.length; i += 1) {
+            list.push({
+              brand: String(values.fullVersionList[i].brand),
+              version: String(values.fullVersionList[i].version)
+            });
+          }
+        }
+        return {
+          architecture: values.architecture === undefined ? null : values.architecture,
+          bitness: values.bitness === undefined ? null : values.bitness,
+          model: values.model === undefined ? null : values.model,
+          platformVersion: values.platformVersion === undefined ? null : values.platformVersion,
+          fullVersionList: list,
+          wow64: typeof values.wow64 === "boolean" ? values.wow64 : null
+        };
+      })
+      .catch(function () { return null; });
+  }
+
+  function timezoneInfo() {
+    var name = null;
+    try {
+      name = Intl.DateTimeFormat().resolvedOptions().timeZone || null;
+    } catch (err) {
+      name = null;
+    }
+    return {
+      timezone: name,
+      offsetMinutes: new Date().getTimezoneOffset(),
+      offsetLabel: (function () {
+        var offset = -new Date().getTimezoneOffset();
+        var sign = offset >= 0 ? "+" : "-";
+        var abs = Math.abs(offset);
+        var hh = String(Math.floor(abs / 60)).padStart(2, "0");
+        var mm = String(abs % 60).padStart(2, "0");
+        return "UTC" + sign + hh + ":" + mm;
+      })()
+    };
+  }
+
+  function numberOrNull(value) {
+    return typeof value === "number" && isFinite(value) ? value : null;
+  }
+
+  function snapshot() {
+    var tz = timezoneInfo();
+    var screenInfo = {
+      width: numberOrNull(screen.width),
+      height: numberOrNull(screen.height),
+      availWidth: numberOrNull(screen.availWidth),
+      availHeight: numberOrNull(screen.availHeight),
+      colorDepth: numberOrNull(screen.colorDepth),
+      pixelDepth: numberOrNull(screen.pixelDepth)
+    };
+    return {
+      probeVersion: "kunkun-probe/1",
+      collectedAt: new Date().toISOString(),
+      href: String(location.href),
+      userAgent: String(navigator.userAgent || ""),
+      platform: navigator.platform === undefined ? null : String(navigator.platform),
+      languages: navigator.languages ? Array.prototype.map.call(navigator.languages, String) : null,
+      language: navigator.language === undefined ? null : String(navigator.language),
+      maxTouchPoints: numberOrNull(navigator.maxTouchPoints),
+      hardwareConcurrency: numberOrNull(navigator.hardwareConcurrency),
+      deviceMemory: numberOrNull(navigator.deviceMemory),
+      webdriver: typeof navigator.webdriver === "boolean" ? navigator.webdriver : null,
+      screen: screenInfo,
+      viewport: {
+        devicePixelRatio: numberOrNull(window.devicePixelRatio),
+        innerWidth: numberOrNull(window.innerWidth),
+        innerHeight: numberOrNull(window.innerHeight),
+        outerWidth: numberOrNull(window.outerWidth),
+        outerHeight: numberOrNull(window.outerHeight)
+      },
+      timezone: tz.timezone,
+      timezoneOffsetMinutes: tz.offsetMinutes,
+      timezoneOffsetLabel: tz.offsetLabel,
+      webgl: webglInfo(),
+      userAgentData: uaDataSync(),
+      userAgentDataHighEntropy: null
+    };
+  }
+
+  function publish(data) {
+    window.__KUNKUN_PROBE__ = data;
+    var target = document.getElementById("probe-json");
+    if (target) {
+      target.textContent = JSON.stringify(data, null, 2);
+    }
+    document.documentElement.setAttribute("data-probe-ready", "1");
+  }
+
+  function uniq(values) {
+    var seen = {};
+    var out = [];
+    for (var i = 0; i < values.length; i += 1) {
+      var key = String(values[i]);
+      if (!seen[key]) { seen[key] = true; out.push(values[i]); }
+    }
+    return out;
+  }
+
+  function collect() {
+    var data = snapshot();
+    return uaDataHighEntropy().then(function (high) {
+      data.userAgentDataHighEntropy = high;
+      publish(data);
+      return data;
+    });
+  }
+
+  var pending = collect();
+  window.__kunkunProbe = function () { return collect(); };
+  window.__KUNKUN_PROBE_PROMISE__ = pending;
+  if (pending && typeof pending.catch === "function") {
+    pending.catch(function (err) { publish({ probeVersion: "kunkun-probe/1", error: String(err) }); });
+  }
+  window.__kunkunUniq = uniq;
+})();
+</script>
+</body>
+</html>
+

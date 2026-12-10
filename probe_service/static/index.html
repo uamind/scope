@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KunKun 设备指纹与浏览器环境探针</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">
+                <h1>KunKun 探针服务</h1>
+                <span class="badge">Device Fingerprint Probe</span>
+            </div>
+            <div class="nav-links">
+                <a href="/dashboard" class="nav-btn primary">📊 打开控制台看板</a>
+                <button id="btn-reprobe" class="nav-btn" style="display: none;" onclick="startProbe()">🔄 重新探测</button>
+            </div>
+        </header>
+
+        <!-- 桌面端访问提示与真机探测指引 -->
+        <div class="qr-section" id="mobile-guide">
+            <div class="qr-info">
+                <h4>📱 真机与目标 APP 探测指引</h4>
+                <p>将当前页面链接发送至目标 APP（如 <strong>Soul 私聊/动态</strong>、<strong>微信聊天框</strong>、<strong>手机 QQ</strong>、<strong>抖音</strong>）并在其内嵌浏览器中点击打开，即可自动采集该 APP 真实 Webview 的指纹特征与原生 JSBridge 注入对象。</p>
+                <div style="margin-top: 8px; display: flex; gap: 10px; align-items: center;">
+                    <input type="text" id="current-url" readonly style="background: #090d16; border: 1px solid var(--border-color); color: #38bdf8; padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; width: 320px;">
+                    <button class="nav-btn" onclick="copyCurrentUrl()">📋 复制链接</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 探测进度展示 -->
+        <div id="probe-progress" class="progress-box">
+            <div class="spinner"></div>
+            <h3 id="progress-text" style="color: #38bdf8; font-size: 1.1rem; margin-bottom: 6px;">正在初始化探针组件...</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">正在全方位采集真实浏览器与硬件管线特征，请稍候约 1 秒...</p>
+        </div>
+
+        <!-- 探测结果卡片 (采集完成后显示) -->
+        <div id="probe-result" style="display: none;">
+            <div class="grid">
+                <div class="card">
+                    <div class="card-title">
+                        <span>识别宿主环境</span>
+                        <span id="badge-app" class="app-badge Browser">检测中</span>
+                    </div>
+                    <div class="stat-value" id="res-app-name">--</div>
+                    <div class="stat-desc" id="res-os-name">操作系统: --</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">
+                        <span>GPU 真实渲染器</span>
+                        <span class="badge" style="background: rgba(34, 197, 94, 0.15); color: #22c55e;">WebGL 硬件</span>
+                    </div>
+                    <div class="stat-value" style="font-size: 1.1rem; word-break: break-all;" id="res-gpu-renderer">--</div>
+                    <div class="stat-desc" id="res-gpu-vendor">供应商: --</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">
+                        <span>屏幕物理分辨率</span>
+                        <span class="badge" style="background: rgba(168, 85, 247, 0.15); color: #a855f7;" id="res-dpr">DPR: --</span>
+                    </div>
+                    <div class="stat-value" id="res-screen-res">--</div>
+                    <div class="stat-desc" id="res-touch-pts">触摸点数: --</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">
+                        <span>服务端持久化</span>
+                        <span class="badge" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8;">已入库</span>
+                    </div>
+                    <div class="stat-value" id="res-sample-id">#--</div>
+                    <div class="stat-desc" id="res-duration">探测耗时: -- ms</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">
+                        <span>顶象 SDK (dxToken)</span>
+                        <span class="badge" id="badge-dxtoken" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b;">未捕获</span>
+                    </div>
+                    <div class="stat-value mono" style="font-size: 0.95rem; word-break: break-all;" id="res-dxtoken">未检测到 Token</div>
+                    <div class="stat-desc" id="res-dxscript">脚本引入: 否</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">
+                        <span>防篡改与 Hook 体检</span>
+                        <span class="badge" id="badge-tamper" style="background: rgba(34, 197, 94, 0.15); color: #22c55e;">安全</span>
+                    </div>
+                    <div class="stat-value" style="font-size: 1.15rem;" id="res-tamper-status">原生环境</div>
+                    <div class="stat-desc" id="res-tamper-desc">Function.toString 完整度: 正常</div>
+                </div>
+            </div>
+
+            <!-- 详细指纹剖析面板 -->
+            <div class="card" style="margin-bottom: 24px;">
+                <div class="card-title">
+                    <span>全维度特征采集概要 (对标顶象商业风控)</span>
+                    <button class="action-btn" onclick="toggleRawJson()">查看完整原始 Payload JSON</button>
+                </div>
+                <div class="prop-list">
+                    <div class="prop-item">
+                        <div class="prop-name">User-Agent</div>
+                        <div class="prop-val mono" id="detail-ua">--</div>
+                    </div>
+                    <div class="prop-item">
+                        <div class="prop-name">时区与区域 (Intl)</div>
+                        <div class="prop-val" id="detail-timezone">--</div>
+                    </div>
+                    <div class="prop-item">
+                        <div class="prop-name">多仓存储持久化</div>
+                        <div class="prop-val" id="detail-storage">--</div>
+                    </div>
+                    <div class="prop-item">
+                        <div class="prop-name">WebRTC 内网探测</div>
+                        <div class="prop-val" id="detail-webrtc">--</div>
+                    </div>
+                    <div class="prop-item">
+                        <div class="prop-name">Canvas 2D SHA-256</div>
+                        <div class="prop-val mono" id="detail-canvas-hash">--</div>
+                    </div>
+                    <div class="prop-item">
+                        <div class="prop-name">Audio 声卡哈希</div>
+                        <div class="prop-val mono" id="detail-audio-hash">--</div>
+                    </div>
+                    <div class="prop-item">
+                        <div class="prop-name">Navigator 硬件并发数 (CPU)</div>
+                        <div class="prop-val" id="detail-cpu">--</div>
+                    </div>
+                    <div class="prop-item">
+                        <div class="prop-name">WebGL 扩展数量</div>
+                        <div class="prop-val" id="detail-gl-exts">--</div>
+                    </div>
+                    <div class="prop-item">
+                        <div class="prop-name">宿主桥接 (JSBridge)</div>
+                        <div class="prop-val" id="detail-bridges">--</div>
+                    </div>
+                    <div class="prop-item">
+                        <div class="prop-name">自动化/反爬检测</div>
+                        <div class="prop-val" id="detail-automation">正常 (无 Webdriver)</div>
+                    </div>
+                    <div class="prop-item">
+                        <div class="prop-name">防篡改体检详情</div>
+                        <div class="prop-val" id="detail-anti-tamper">--</div>
+                    </div>
+                    <div class="prop-item">
+                        <div class="prop-name">系统字体探测数</div>
+                        <div class="prop-val" id="detail-fonts">--</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 原始 JSON 抽屉/模态框 -->
+            <div id="raw-json-box" style="display: none; margin-bottom: 24px;">
+                <pre class="json-view" id="raw-json-content"></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- 探针脚本引入 -->
+    <script src="/static/js/probe.js?t=1024_02"></script>
+    <script>
+        let latestProbeData = null;
+
+        document.getElementById('current-url').value = window.location.href;
+
+        function copyCurrentUrl() {
+            const input = document.getElementById('current-url');
+            input.select();
+            document.execCommand('copy');
+            alert('探针链接已复制到剪贴板，请发送到手机 Soul/微信/QQ 聊天框中点开！');
+        }
+
+        async function startProbe() {
+            document.getElementById('probe-progress').style.display = 'block';
+            document.getElementById('probe-result').style.display = 'none';
+            document.getElementById('btn-reprobe').style.display = 'none';
+
+            const progressText = document.getElementById('progress-text');
+
+            const res = await KunKunProbe.runProbe({
+                onProgress: (msg) => {
+                    progressText.innerText = msg;
+                }
+            });
+
+            document.getElementById('probe-progress').style.display = 'none';
+            document.getElementById('probe-result').style.display = 'block';
+            document.getElementById('btn-reprobe').style.display = 'inline-flex';
+
+            latestProbeData = res;
+
+            if (res.success) {
+                const payload = res.payload;
+                const server = res.serverResult || {};
+
+                // 宿主 App
+                const appName = server.appDetected || 'Standard Browser';
+                const appBadge = document.getElementById('badge-app');
+                appBadge.innerText = appName;
+                appBadge.className = 'app-badge ' + (['Soul', 'WeChat', 'QQ', 'Douyin', 'Xiaohongshu'].includes(appName) ? appName : 'Browser');
+                document.getElementById('res-app-name').innerText = appName;
+                document.getElementById('res-os-name').innerText = '操作系统: ' + (server.osName || payload.navigator.platform);
+
+                // GPU
+                const gl = payload.webgl || payload.webgl2 || {};
+                document.getElementById('res-gpu-renderer').innerText = gl.unmaskedRenderer || gl.renderer || '未检测到 WebGL';
+                document.getElementById('res-gpu-vendor').innerText = '供应商: ' + (gl.unmaskedVendor || gl.vendor || 'Unknown');
+
+                // 屏幕
+                document.getElementById('res-screen-res').innerText = `${payload.screen.width} × ${payload.screen.height}`;
+                document.getElementById('res-dpr').innerText = 'DPR: ' + payload.windowProps.devicePixelRatio;
+                document.getElementById('res-touch-pts').innerText = '触摸点数: ' + payload.touch.maxTouchPoints;
+
+                // 样本入库状态
+                document.getElementById('res-sample-id').innerText = '#' + (server.sampleId || 'N/A');
+                document.getElementById('res-duration').innerText = '探测耗时: ' + payload.durationMs + ' ms';
+
+                // 顶象 SDK Token 状态
+                const dx = payload.dingxiang || {};
+                const dxBadge = document.getElementById('badge-dxtoken');
+                if (dx.dxToken) {
+                    dxBadge.innerText = '已捕获';
+                    dxBadge.style.background = 'rgba(34, 197, 94, 0.15)';
+                    dxBadge.style.color = '#22c55e';
+                    document.getElementById('res-dxtoken').innerText = dx.dxToken.substring(0, 28) + '...';
+                } else {
+                    dxBadge.innerText = '未注入';
+                    dxBadge.style.background = 'rgba(245, 158, 11, 0.15)';
+                    dxBadge.style.color = '#f59e0b';
+                    document.getElementById('res-dxtoken').innerText = '当前页未挂载 dxToken';
+                }
+                document.getElementById('res-dxscript').innerText = '脚本引入: ' + (dx.hasDingXiangScript ? '是 (包含 ctu-group/constid)' : '否');
+
+                // 防篡改与 Hook 状态
+                const at = payload.antiTamper || {};
+                const tamperBadge = document.getElementById('badge-tamper');
+                if (at.isTampered) {
+                    tamperBadge.innerText = '疑似伪造';
+                    tamperBadge.style.background = 'rgba(239, 68, 68, 0.15)';
+                    tamperBadge.style.color = '#ef4444';
+                    document.getElementById('res-tamper-status').innerText = '⚠️ 检测到异常 Hook';
+                    document.getElementById('res-tamper-desc').innerText = at.webdriverOwnProp ? 'webdriver 直接挂载在实例' : 'API toString 异常';
+                } else {
+                    tamperBadge.innerText = '安全';
+                    tamperBadge.style.background = 'rgba(34, 197, 94, 0.15)';
+                    tamperBadge.style.color = '#22c55e';
+                    document.getElementById('res-tamper-status').innerText = '原生纯净环境';
+                    document.getElementById('res-tamper-desc').innerText = 'API 原生 code & 原型链一致';
+                }
+
+                // 详细属性
+                document.getElementById('detail-ua').innerText = payload.navigator.userAgent;
+                const intl = payload.intl || {};
+                document.getElementById('detail-timezone').innerText = `${intl.timezone || '未知'} (Offset: ${intl.timezoneOffset ?? '--'}m, Locale: ${intl.locale || '--'})`;
+
+                const stor = payload.storage || {};
+                document.getElementById('detail-storage').innerText = `Local: ${stor.localStorage}, Session: ${stor.sessionStorage}, IDB: ${stor.indexedDB ? '是' : '否'}`;
+
+                const rtc = payload.webrtc || {};
+                document.getElementById('detail-webrtc').innerText = rtc.supported ? `已启用 (捕获 ${rtc.candidateCount || 0} 个候选网络)` : '不支持/未开启';
+
+                document.getElementById('detail-canvas-hash').innerText = payload.canvas2d.hash ? payload.canvas2d.hash.substring(0, 24) + '...' : '不支持';
+                document.getElementById('detail-audio-hash').innerText = payload.audio.audioHash ? payload.audio.audioHash.substring(0, 24) + '...' : '不支持';
+                document.getElementById('detail-cpu').innerText = payload.navigator.hardwareConcurrency + ' 核心';
+                document.getElementById('detail-gl-exts').innerText = (gl.extensionsCount || 0) + ' 个扩展支持';
+
+                // 宿主 APP 桥接注入简析
+                const bridges = [];
+                if (payload.hostApp.bridges.soulAppDetected) bridges.push('SoulApp 特征');
+                if (payload.hostApp.soulDetails.hasSoulDevice) bridges.push('__ENTRY_FAN_DEVICE__');
+                if (payload.hostApp.soulDetails.hasOuterUA) bridges.push('__OUTER_UA__');
+                if (payload.hostApp.bridges.wechatDetected) bridges.push('WeixinJSBridge');
+                if (payload.hostApp.bridges.qqDetected) bridges.push('mqq/qbrowser');
+                if (payload.hostApp.bridges.douyinDetected) bridges.push('ToutiaoJSBridge');
+                document.getElementById('detail-bridges').innerText = bridges.length ? bridges.join(', ') : '无特有注入 (纯净环境)';
+
+                // 反爬与防篡改
+                const auto = payload.automation;
+                document.getElementById('detail-automation').innerText = auto.webdriver ? '⚠️ 检测到 navigator.webdriver = true' : '正常 (未检测到自动化特征)';
+                document.getElementById('detail-anti-tamper').innerText = at.isTampered ? '❌ 检测到 Hook 或属性代理' : '✅ Function.toString 与原型链正常';
+                document.getElementById('detail-fonts').innerText = `${payload.fonts.length} 种常见中英文字体已匹配`;
+
+                // 原始 JSON
+                document.getElementById('raw-json-content').innerText = JSON.stringify(payload, null, 2);
+            } else {
+                alert('探测上报失败：' + res.error);
+            }
+        }
+
+        function toggleRawJson() {
+            const el = document.getElementById('raw-json-box');
+            el.style.display = el.style.display === 'none' ? 'block' : 'none';
+        }
+
+        // 页面打开即刻自动开始探测
+        window.addEventListener('DOMContentLoaded', () => {
+            startProbe();
+        });
+    </script>
+</body>
+</html>

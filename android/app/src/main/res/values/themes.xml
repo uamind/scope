@@ -1,0 +1,6 @@
+<resources>
+    <!-- 启动窗口主题占位：t6 用 tokens 生成 Compose 主题，这里只保证首帧背景不闪白。 -->
+    <style name="Theme.ScopeScanner" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@android:color/white</item>
+    </style>
+</resources>

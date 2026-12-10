@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>KunKun UI 改版 · 三套样式稿</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #0f1115; color: #e6e8ee; padding: 20px 24px 40px; }
+  .picker { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+  .picker h1 { font-size: 15px; font-weight: 600; margin: 0 16px 0 0; letter-spacing: .2px; }
+  .picker .hint { color: #7b8393; font-size: 12px; margin-left: auto; }
+  .tab { border: 1px solid #2a3040; background: #171a21; color: #aab2c0; padding: 7px 14px;
+         border-radius: 999px; font-size: 13px; cursor: pointer; white-space: nowrap; }
+  .tab.active { background: #e6e8ee; color: #0f1115; border-color: #e6e8ee; font-weight: 600; }
+  .mock { display: none; }
+  .mock.active { display: block; }
+
+  /* ---------- 共用窗口外壳 ---------- */
+  .win { border-radius: 12px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+  .winbar { display: flex; align-items: center; gap: 8px; padding: 9px 14px; font-size: 12px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .winbar .title { margin-left: 8px; font-size: 12px; letter-spacing: .3px; }
+  .winbar .right { margin-left: auto; font-size: 11px; }
+
+  /* =====================================================
+     A · Ops 控制台（深色 / 高密度 / 表格优先）
+     ===================================================== */
+  .opt-a .win { background: #0b0e14; color: #d7dce6; border: 1px solid #1c2230; }
+  .opt-a .winbar { background: #0f131b; border-bottom: 1px solid #1c2230; color: #6f7a8d; }
+  .opt-a .dot:nth-child(1){ background:#3a3f4b } .opt-a .dot:nth-child(2){ background:#3a3f4b } .opt-a .dot:nth-child(3){ background:#3a3f4b }
+  .opt-a .app { display: grid; grid-template-columns: 58px 1fr; min-height: 660px; }
+  .opt-a .rail { background: #0e121a; border-right: 1px solid #1c2230; display: flex; flex-direction: column;
+                 align-items: center; padding-top: 14px; gap: 6px; }
+  .opt-a .rail .ic { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center;
+                     color: #6f7a8d; font-size: 15px; cursor: default; }
+  .opt-a .rail .ic.on { background: #16233c; color: #5aa2ff; box-shadow: inset 0 0 0 1px #24406b; }
+  .opt-a .rail .spacer { flex: 1 }
+  .opt-a .main { display: grid; grid-template-rows: 48px 1fr; min-width: 0; }
+  .opt-a .topbar { display: flex; align-items: center; gap: 14px; padding: 0 16px; border-bottom: 1px solid #1c2230; }
+  .opt-a .brand { font-weight: 700; font-size: 14px; letter-spacing: .4px; }
+  .opt-a .brand span { color: #5aa2ff; }
+  .opt-a .pill { font-size: 11px; padding: 3px 8px; border-radius: 999px; border: 1px solid #263141; color: #8b96a8; }
+  .opt-a .pill.ok { color: #38d39f; border-color: #1e4034; background: #0f2019; }
+  .opt-a .pill.warn { color: #f5b23e; border-color: #46361a; background: #22190b; }
+  .opt-a .top-actions { margin-left: auto; display: flex; gap: 8px; }
+  .opt-a .btn { font-size: 12px; padding: 7px 13px; border-radius: 7px; border: 1px solid #2a3547;
+                background: #131926; color: #c3cad8; cursor: default; }
+  .opt-a .btn.primary { background: #2f6fe0; border-color: #2f6fe0; color: #fff; font-weight: 600; }
+  .opt-a .content { display: grid; grid-template-columns: 1fr 340px; min-height: 0; }
+  .opt-a .left { padding: 14px 16px; min-width: 0; border-right: 1px solid #1c2230; }
+  .opt-a .formbar { display: grid; grid-template-columns: 1.6fr .8fr .6fr .6fr 1fr auto; gap: 8px; margin-bottom: 14px; }
+  .opt-a .field { background: #0f131b; border: 1px solid #232b3a; border-radius: 7px; padding: 8px 10px; }
+  .opt-a .field label { display: block; font-size: 10px; color: #6f7a8d; margin-bottom: 3px; letter-spacing: .3px; }
+  .opt-a .field .val { font-size: 12.5px; color: #dfe4ee; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .opt-a .table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .opt-a .table th { text-align: left; font-weight: 500; color: #6f7a8d; font-size: 11px;
+                     padding: 7px 8px; border-bottom: 1px solid #1c2230; }
+  .opt-a .table td { padding: 9px 8px; border-bottom: 1px solid #151b26; color: #c9d1de; }
+  .opt-a .table tr.sel td { background: #101a2b; }
+  .opt-a .mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; }
+  .opt-a .st { font-size: 11px; padding: 2px 7px; border-radius: 4px; }
+  .opt-a .st.run { color: #5aa2ff; background: #10223d; }
+  .opt-a .st.ok { color: #38d39f; background: #0f2019; }
+  .opt-a .st.err { color: #ff6b6b; background: #2a1214; }
+  .opt-a .st.wait { color: #8b96a8; background: #171c26; }
+  .opt-a .bar { height: 3px; background: #1a2230; border-radius: 2px; overflow: hidden; }
+  .opt-a .bar i { display: block; height: 100%; background: #2f6fe0; }
+  .opt-a .detail { padding: 14px; background: #0d1119; }
+  .opt-a .detail h3 { font-size: 12px; color: #8b96a8; font-weight: 500; margin: 0 0 10px; letter-spacing: .4px; }
+  .opt-a .kv { display: grid; grid-template-columns: 84px 1fr; gap: 6px 10px; font-size: 12px; }
+  .opt-a .kv .k { color: #6f7a8d; }
+  .opt-a .kv .v { color: #dfe4ee; word-break: break-all; }
+  .opt-a .stream { margin-top: 16px; border-top: 1px solid #1c2230; padding-top: 10px; }
+  .opt-a .line { font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: #8b96a8;
+                 padding: 3px 0; border-bottom: 1px dashed #161d29; }
+  .opt-a .line .t { color: #4b5668; margin-right: 6px; }
+  .opt-a .line .ok { color: #38d39f; } .opt-a .line .warn { color: #f5b23e; }
+
+  /* =====================================================
+     B · 引导工作台（浅色 / 卡片 / 三步法）
+     ===================================================== */
+  .opt-b .win { background: #f7f8fb; color: #1e2433; border: 1px solid #e6e9f0; }
+  .opt-b .winbar { background: #ffffff; border-bottom: 1px solid #e9ecf3; color: #9aa3b5; }
+  .opt-b .dot:nth-child(1){ background:#f2c9c9 } .opt-b .dot:nth-child(2){ background:#f4e3bd } .opt-b .dot:nth-child(3){ background:#c9e8d4 }
+  .opt-b .hero { display: flex; align-items: center; gap: 14px; padding: 18px 26px 6px; }
+  .opt-b .logo { width: 34px; height: 34px; border-radius: 10px; background: #4f46e5; color: #fff;
+                 display: grid; place-items: center; font-weight: 800; font-size: 15px; }
+  .opt-b .hero h2 { margin: 0; font-size: 17px; letter-spacing: .2px; }
+  .opt-b .hero p { margin: 2px 0 0; font-size: 12px; color: #8a93a6; }
+  .opt-b .hero .status { margin-left: auto; display: flex; gap: 8px; }
+  .opt-b .chip { font-size: 11.5px; padding: 5px 10px; border-radius: 999px; background: #eef1f7; color: #5a6478; }
+  .opt-b .chip.ok { background: #e8f7ef; color: #1f8f5f; }
+  .opt-b .body { padding: 10px 26px 26px; }
+  .opt-b .steps { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .opt-b .card { background: #fff; border: 1px solid #e9ecf3; border-radius: 16px; padding: 18px;
+                 box-shadow: 0 8px 24px rgba(23,32,64,.05); }
+  .opt-b .card .hd { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .opt-b .n { width: 22px; height: 22px; border-radius: 50%; background: #eef0ff; color: #4f46e5;
+              display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+  .opt-b .card h4 { margin: 0; font-size: 13.5px; }
+  .opt-b .card .sub { margin-left: auto; font-size: 11px; color: #9aa3b5; }
+  .opt-b .input { border: 1px solid #e3e7f0; border-radius: 10px; padding: 10px 12px; font-size: 12.5px;
+                  color: #2b3346; background: #fbfcff; margin-bottom: 10px; }
+  .opt-b .row { display: flex; gap: 10px; }
+  .opt-b .row > * { flex: 1; }
+  .opt-b .toggle { display: flex; align-items: center; justify-content: space-between;
+                   font-size: 12.5px; color: #404a60; padding: 8px 0; border-bottom: 1px dashed #eef1f6; }
+  .opt-b .toggle:last-child { border-bottom: 0; }
+  .opt-b .sw { width: 34px; height: 20px; border-radius: 999px; background: #dfe4ef; position: relative; }
+  .opt-b .sw.on { background: #4f46e5; }
+  .opt-b .sw i { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+  .opt-b .sw.on i { left: 16px; }
+  .opt-b .slider { margin: 6px 0 14px; }
+  .opt-b .slider .lab { display: flex; justify-content: space-between; font-size: 11.5px; color: #7d879a; margin-bottom: 6px; }
+  .opt-b .track { height: 6px; border-radius: 999px; background: #eceff6; position: relative; }
+  .opt-b .track i { position: absolute; inset: 0 auto 0 0; width: 46%; border-radius: 999px; background: linear-gradient(90deg,#6366f1,#8b5cf6); }
+  .opt-b .track b { position: absolute; top: -5px; left: 46%; width: 16px; height: 16px; border-radius: 50%;
+                    background: #fff; border: 2px solid #6366f1; }
+  .opt-b .summary { background: #f6f7ff; border: 1px dashed #d9dcf7; border-radius: 12px; padding: 12px; margin: 12px 0; }
+  .opt-b .summary .line { display: flex; justify-content: space-between; font-size: 12px; color: #4b5570; padding: 3px 0; }
+  .opt-b .summary .line b { color: #1e2433; font-variant-numeric: tabular-nums; }
+  .opt-b .cta { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+  .opt-b .btn { border-radius: 10px; padding: 10px 18px; font-size: 13px; border: 1px solid #e0e4ee;
+                background: #fff; color: #3b4459; cursor: default; }
+  .opt-b .btn.primary { background: #4f46e5; border-color: #4f46e5; color: #fff; font-weight: 600; }
+  .opt-b .hint { font-size: 11.5px; color: #9aa3b5; }
+  .opt-b .recent { margin-top: 18px; background: #fff; border: 1px solid #e9ecf3; border-radius: 16px; overflow: hidden; }
+  .opt-b .recent .rh { display: flex; align-items: center; padding: 13px 18px; border-bottom: 1px solid #f0f2f8; font-size: 13px; }
+  .opt-b .recent .rh .more { margin-left: auto; font-size: 11.5px; color: #6d7689; }
+  .opt-b table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .opt-b th { text-align: left; color: #9aa3b5; font-weight: 500; font-size: 11px; padding: 9px 18px; background: #fafbfe; }
+  .opt-b td { padding: 11px 18px; border-top: 1px solid #f2f4f9; color: #3b4459; }
+  .opt-b .st { font-size: 11px; padding: 3px 8px; border-radius: 999px; }
+  .opt-b .st.run { background: #eef2ff; color: #4f46e5; }
+  .opt-b .st.ok { background: #e8f7ef; color: #1f8f5f; }
+  .opt-b .st.err { background: #fdecec; color: #cf3b3b; }
+  .opt-b .st.wait { background: #f1f3f8; color: #7d879a; }
+
+  /* =====================================================
+     C · 实时监控大屏（深海军蓝 / KPI + 事件流）
+     ===================================================== */
+  .opt-c .win { background: linear-gradient(160deg,#0a1020 0%,#0d1830 55%,#0b1426 100%);
+                color: #dbe7f5; border: 1px solid #1b2a45; }
+  .opt-c .winbar { background: #08101d; border-bottom: 1px solid #16263f; color: #5d7291; }
+  .opt-c .dot:nth-child(1){ background:#243449 } .opt-c .dot:nth-child(2){ background:#243449 } .opt-c .dot:nth-child(3){ background:#243449 }
+  .opt-c .app { display: grid; grid-template-columns: 200px 1fr; min-height: 660px; }
+  .opt-c .nav { border-right: 1px solid #16263f; padding: 16px 12px; background: rgba(6,14,26,.5); }
+  .opt-c .nav .brand { display: flex; align-items: center; gap: 9px; padding: 0 6px 16px; }
+  .opt-c .nav .brand .m { width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(135deg,#22d3ee,#3b82f6); }
+  .opt-c .nav .brand b { font-size: 13px; letter-spacing: .3px; }
+  .opt-c .nav a { display: flex; align-items: center; gap: 9px; padding: 9px 10px; border-radius: 8px;
+                  color: #7f93b0; font-size: 12.5px; margin-bottom: 2px; }
+  .opt-c .nav a.on { background: #10203a; color: #a8e9f5; box-shadow: inset 2px 0 0 #22d3ee; }
+  .opt-c .nav .sep { height: 1px; background: #16263f; margin: 12px 6px; }
+  .opt-c .nav .kv { font-size: 11px; color: #5d7291; padding: 4px 10px; display: flex; justify-content: space-between; }
+  .opt-c .nav .kv b { color: #cfe3f5; font-variant-numeric: tabular-nums; }
+  .opt-c .stage { padding: 18px 20px; display: grid; grid-template-rows: auto 1fr; gap: 16px; min-width: 0; }
+  .opt-c .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .opt-c .kpi { border: 1px solid #1b2a45; border-radius: 12px; padding: 12px 14px;
+                background: linear-gradient(180deg,rgba(19,36,62,.85),rgba(12,23,42,.85)); }
+  .opt-c .kpi .k { font-size: 11px; color: #6f86a5; letter-spacing: .4px; }
+  .opt-c .kpi .v { font-size: 26px; font-weight: 700; letter-spacing: -.5px; margin-top: 4px;
+                   font-variant-numeric: tabular-nums; }
+  .opt-c .kpi .v.cyan { color: #22d3ee; } .opt-c .kpi .v.green { color: #34d399; }
+  .opt-c .kpi .v.amber { color: #fbbf24; } .opt-c .kpi .v.blue { color: #93c5fd; }
+  .opt-c .kpi .d { font-size: 11px; color: #4f6884; margin-top: 2px; }
+  .opt-c .split { display: grid; grid-template-columns: 1.35fr .85fr; gap: 16px; min-height: 0; }
+  .opt-c .panel { border: 1px solid #1b2a45; border-radius: 12px; background: rgba(9,18,33,.72); overflow: hidden; }
+  .opt-c .panel h3 { margin: 0; padding: 11px 14px; font-size: 12px; color: #8fa7c4; font-weight: 500;
+                     border-bottom: 1px solid #16263f; letter-spacing: .4px; }
+  .opt-c .lane { display: grid; grid-template-columns: 104px 1fr 92px 78px; align-items: center; gap: 12px;
+                 padding: 11px 14px; border-bottom: 1px solid #13223a; font-size: 12px; }
+  .opt-c .lane .id { color: #9fb6d1; font-family: ui-monospace, Menlo, monospace; font-size: 11px; }
+  .opt-c .lane .prog { height: 6px; border-radius: 999px; background: #12213a; overflow: hidden; }
+  .opt-c .lane .prog i { display: block; height: 100%; background: linear-gradient(90deg,#22d3ee,#3b82f6); }
+  .opt-c .lane .prog.g i { background: linear-gradient(90deg,#34d399,#10b981); }
+  .opt-c .lane .ip { color: #7f93b0; font-family: ui-monospace, Menlo, monospace; font-size: 11px; }
+  .opt-c .lane .badge { font-size: 10.5px; text-align: center; padding: 3px 0; border-radius: 5px; }
+  .opt-c .badge.run { color: #7dd3fc; background: #0e2b46; }
+  .opt-c .badge.ok { color: #6ee7b7; background: #0d2a22; }
+  .opt-c .badge.err { color: #fca5a5; background: #2c1518; }
+  .opt-c .feed { padding: 10px 14px; font-family: ui-monospace, Menlo, monospace; font-size: 11px; }
+  .opt-c .feed .ln { display: flex; gap: 8px; padding: 4px 0; border-bottom: 1px dashed #12213a; color: #7f93b0; }
+  .opt-c .feed .t { color: #3f566f; }
+  .opt-c .feed .ok { color: #6ee7b7; } .opt-c .feed .cy { color: #7dd3fc; } .opt-c .feed .wn { color: #fbbf24; }
+  .opt-c .footer { display: flex; gap: 8px; padding: 10px 14px; border-top: 1px solid #16263f; }
+  .opt-c .btn { font-size: 12px; padding: 7px 13px; border-radius: 8px; border: 1px solid #23405f;
+                background: #0e1d33; color: #a8c3e0; }
+  .opt-c .btn.primary { background: #0e7490; border-color: #0891b2; color: #e6fbff; font-weight: 600; }
+  .opt-c .tag { font-size: 10.5px; color: #7dd3fc; border: 1px solid #1e4a66; padding: 2px 7px; border-radius: 999px; margin-left: auto; }
+
+
+  /* ========== 双模（简易 / 高级）扩展 ========== */
+  .opt-a { --bd:#1c2230; --surf:#0f131b; --grp:#0c1118; --txt:#d7dce6; --muted:#6f7a8d; --acc:#2f6fe0; }
+  .opt-b { --bd:#e9ecf3; --surf:#fff; --grp:#fbfcff; --txt:#1e2433; --muted:#8a93a6; --acc:#4f46e5; }
+  .opt-c { --bd:#1b2a45; --surf:#0d1830; --grp:#0a1526; --txt:#dbe7f5; --muted:#6f86a5; --acc:#22d3ee; }
+  .advwrap { padding: 14px 16px; display: grid; gap: 12px; }
+  .advgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .advgrid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grp { border: 1px solid var(--bd); border-radius: 10px; padding: 10px 12px; background: var(--grp); min-width: 0; }
+  .grp h5 { margin: 0 0 8px; font-size: 11px; letter-spacing: .4px; color: var(--muted); font-weight: 600; }
+  .f { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 12px; color: var(--txt); }
+  .f label { min-width: 66px; color: var(--muted); font-size: 11.5px; flex: none; }
+  .f .in { flex: 1; min-width: 0; border: 1px solid var(--bd); border-radius: 6px; padding: 4px 8px;
+           background: var(--surf); color: var(--txt); font-size: 11.5px; white-space: nowrap;
+           overflow: hidden; text-overflow: ellipsis; }
+  .f .num { width: 54px; flex: none; text-align: right; }
+  .f .sp { flex: 1; }
+  .chk { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--txt); margin: 5px 8px 5px 0; white-space: nowrap; }
+  .chk i { width: 12px; height: 12px; border: 1px solid var(--bd); border-radius: 3px; display: inline-block; }
+  .chk i.on { background: var(--acc); border-color: var(--acc); }
+  .advbar { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--bd); }
+  .advbar .grow { flex: 1; }
+  .advtable { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .advtable th { text-align: left; color: var(--muted); font-weight: 500; font-size: 11px; padding: 7px 10px; border-bottom: 1px solid var(--bd); }
+  .advtable td { padding: 8px 10px; border-bottom: 1px solid var(--bd); color: var(--txt); }
+  .modehint { font-size: 11px; color: var(--muted); margin-left: 6px; }
+
+  .note { margin-top: 14px; font-size: 12px; color: #7b8393; line-height: 1.7; }
+  .note b { color: #cfd6e4; }
+</style>
+</head>
+<body>
+  <div class="picker">
+    <h1>KunKun UI 改版 · 三套样式稿</h1>
+    <button class="tab active" data-t="opt-0">0 · 当前界面</button>
+    <button class="tab" data-t="opt-a">A · 简易</button>
+    <button class="tab" data-t="opt-a-adv">A · 高级</button>
+    <button class="tab" data-t="opt-b">B · 简易</button>
+    <button class="tab" data-t="opt-b-adv">B · 高级</button>
+    <button class="tab" data-t="opt-c">C · 简易</button>
+    <button class="tab" data-t="opt-c-adv">C · 高级</button>
+    <span class="hint">同一功能面 · 三种信息密度与视觉语言</span>
+  </div>
+
+  <!-- ================= 0 · 现状 ================= -->
+  <section class="mock opt-0 active" id="opt-0">
+    <div class="win" style="background:#0b0e14;border:1px solid #1c2230">
+      <div class="winbar" style="background:#0f131b;border-bottom:1px solid #1c2230;color:#6f7a8d">
+        <span class="dot" style="background:#3a3f4b"></span><span class="dot" style="background:#3a3f4b"></span><span class="dot" style="background:#3a3f4b"></span>
+        <span class="title">KunKun · 当前 Qt 界面（v2.6.0 · 深色主题 · 1440×920）</span>
+        <span class="right">实机 offscreen 渲染</span></div>
+      <img src="original-ui.png" alt="当前 Qt 界面（高级模式）" style="display:block;width:100%" />
+    </div>
+    <div class="note" style="margin-bottom:10px"><b>现状 · 高级模式</b>（上图）：25 个字段平铺，任务表 12 列，右侧 9 个开关同权重。</div>
+    <div class="win" style="background:#0b0e14;border:1px solid #1c2230">
+      <div class="winbar" style="background:#0f131b;border-bottom:1px solid #1c2230;color:#6f7a8d">
+        <span class="dot" style="background:#3a3f4b"></span><span class="dot" style="background:#3a3f4b"></span><span class="dot" style="background:#3a3f4b"></span>
+        <span class="title">KunKun · 当前 Qt 界面（简易模式 · 1440×920）</span>
+        <span class="right">实机 offscreen 渲染</span></div>
+      <img src="original-ui-simple.png" alt="当前 Qt 界面（简易模式）" style="display:block;width:100%" />
+    </div>
+    <div class="note"><b>现状 · 简易模式</b>（上图）：比例滑杆 + 单一运行按钮，但与高级模式是两套独立页面，切换后布局跳变。浅色版见 <code>original-ui-light.png</code>。</div>
+  </section>
+
+  <!-- ================= A ================= -->
+  <section class="mock opt-a" id="opt-a">
+    <div class="win">
+      <div class="winbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="title">KunKun · Ops Console</span>
+        <span class="right">v2.6.0 · API 在线 · 并发 2/2</span></div>
+      <div class="app">
+        <div class="rail">
+          <div class="ic on">▤</div><div class="ic">◉</div><div class="ic">⚙</div><div class="ic">⚡</div>
+          <div class="spacer"></div><div class="ic">?</div>
+        </div>
+        <div class="main">
+          <div class="topbar">
+            <div class="brand">KUN<span>KUN</span></div>
+            <span class="pill ok">设备池 2474</span>
+            <span class="pill">队列 0</span>
+            <span class="pill warn">Firefox 不可用</span>
+            <div class="top-actions">
+              <button class="btn">预检</button>
+              <button class="btn primary">运行任务</button>
+            </div>
+          </div>
+          <div class="content">
+            <div class="left">
+              <div class="formbar">
+                <div class="field"><label>目标地址</label><div class="val">https://example.com/landing</div></div>
+                <div class="field"><label>模式</label><div class="val">微信 · wechat</div></div>
+                <div class="field"><label>轮数</label><div class="val mono">3</div></div>
+                <div class="field"><label>扫码</label><div class="val mono">1–3</div></div>
+                <div class="field"><label>代理</label><div class="val">socks5 1.2.3.4:1080</div></div>
+                <div class="field"><label>&nbsp;</label><div class="val" style="color:#5aa2ff">高级参数 ▾</div></div>
+              </div>
+              <table class="table">
+                <thead><tr><th style="width:26px"></th><th>任务</th><th>状态</th><th>进度</th><th>出口 IP</th><th>UA</th><th>停留</th></tr></thead>
+                <tbody>
+                  <tr class="sel"><td><span class="st run">▸</span></td><td class="mono">tsk_9f2a…</td>
+                    <td><span class="st run">运行中</span></td>
+                    <td style="width:110px"><div class="bar"><i style="width:46%"></i></div></td>
+                    <td class="mono">203.0.113.7</td><td class="mono">MicroMessenger 8.0.73</td><td class="mono">12s</td></tr>
+                  <tr><td><span class="st ok">✓</span></td><td class="mono">tsk_71c4…</td>
+                    <td><span class="st ok">成功</span></td>
+                    <td><div class="bar"><i style="width:100%"></i></div></td>
+                    <td class="mono">198.51.100.24</td><td class="mono">iPhone · 8.0.72</td><td class="mono">18s</td></tr>
+                  <tr><td><span class="st err">!</span></td><td class="mono">tsk_55be…</td>
+                    <td><span class="st err">失败</span></td>
+                    <td><div class="bar"><i style="width:100%;background:#ef4444"></i></div></td>
+                    <td class="mono">—</td><td class="mono">Android · 8.0.71</td><td class="mono">4s</td></tr>
+                  <tr><td><span class="st wait">·</span></td><td class="mono">tsk_23d0…</td>
+                    <td><span class="st wait">排队</span></td>
+                    <td><div class="bar"><i style="width:0"></i></div></td>
+                    <td class="mono">—</td><td class="mono">—</td><td class="mono">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="detail">
+              <h3>任务详情 · tsk_9f2a…</h3>
+              <div class="kv">
+                <div class="k">状态</div><div class="v" style="color:#5aa2ff">运行中 · 第 2/3 轮</div>
+                <div class="k">目标</div><div class="v">example.com/landing</div>
+                <div class="k">设备</div><div class="v">Android 14 · 393×852 · 2.75</div>
+                <div class="k">出口 IP</div><div class="v mono">203.0.113.7</div>
+                <div class="k">开始</div><div class="v mono">15:42:08</div>
+                <div class="k">预计剩余</div><div class="v mono">42s</div>
+              </div>
+              <div class="stream">
+                <h3>事件流 · SSE</h3>
+                <div class="line"><span class="t">15:42:08</span><span class="ok">task.started</span></div>
+                <div class="line"><span class="t">15:42:10</span>visit.started #1</div>
+                <div class="line"><span class="t">15:42:22</span><span class="ok">visit.completed</span> ip 203.0.113.7</div>
+                <div class="line"><span class="t">15:42:25</span>visit.started #2</div>
+                <div class="line"><span class="t">15:42:31</span><span class="warn">captcha.detected</span> 视觉识别中…</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note"><b>定位：</b>给熟手用。信息密度最高，任务表 + 详情抽屉 + 实时事件三栏同屏；数字全部等宽对齐，状态只靠颜色和 1 个字表达。适合每天跑几十上百条、需要盯出口 IP 与失败重试的场景。</div>
+  </section>
+
+  <!-- ================= B ================= -->
+  <section class="mock opt-b" id="opt-b">
+    <div class="win">
+      <div class="winbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="title">KunKun · 工作台</span>
+        <span class="right">WebUI · 127.0.0.1:8787/ui</span></div>
+      <div class="hero">
+        <div class="logo">K</div>
+        <div><h2>今天要跑哪一批？</h2><p>三步配好，剩下的交给指纹浏览器</p></div>
+        <div class="status"><span class="chip ok">API 在线</span><span class="chip">设备 2474</span><span class="chip">队列 0</span></div>
+      </div>
+      <div class="body">
+        <div class="steps">
+          <div class="card">
+            <div class="hd"><div class="n">1</div><h4>目标与网络</h4><div class="sub">必填</div></div>
+            <div class="input">https://example.com/landing</div>
+            <div class="row">
+              <div class="input">模式 · 微信</div>
+              <div class="input">SOCKS5 · 1.2.3.4:1080</div>
+            </div>
+            <div class="toggle">不使用代理<div class="sw"><i></i></div></div>
+            <div class="toggle">自动设置网络类型<div class="sw on"><i></i></div></div>
+          </div>
+
+          <div class="card">
+            <div class="hd"><div class="n">2</div><h4>策略</h4><div class="sub">可微调</div></div>
+            <div class="slider">
+              <div class="lab"><span>扫码次数占比</span><span>1 次 50% · 多次 50%</span></div>
+              <div class="track"><i></i><b></b></div>
+            </div>
+            <div class="slider">
+              <div class="lab"><span>Android 设备占比</span><span>50%</span></div>
+              <div class="track"><i style="width:50%"></i><b style="left:50%"></b></div>
+            </div>
+            <div class="row">
+              <div class="input">轮数 · 3</div>
+              <div class="input">停留 · 8–20s</div>
+            </div>
+            <div class="toggle">自动验证码<div class="sw on"><i></i></div></div>
+            <div class="toggle">拟人点击<div class="sw on"><i></i></div></div>
+          </div>
+
+          <div class="card">
+            <div class="hd"><div class="n">3</div><h4>确认并运行</h4><div class="sub">预计 96s</div></div>
+            <div class="summary">
+              <div class="line"><span>设备预览</span><b>2× Android · 1× iPhone</b></div>
+              <div class="line"><span>扫码总数</span><b>1–3 次 / 轮</b></div>
+              <div class="line"><span>流量预估</span><b>≈ 4.2 MB</b></div>
+              <div class="line"><span>出口 IP</span><b>203.0.113.7</b></div>
+            </div>
+            <div class="cta">
+              <button class="btn primary">开始运行</button>
+              <button class="btn">仅预演</button>
+              <span class="hint">先预演不会启动浏览器</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="recent">
+          <div class="rh">最近运行<span class="more">查看全部 →</span></div>
+          <table>
+            <thead><tr><th>任务</th><th>模式</th><th>状态</th><th>出口 IP</th><th>结果</th><th>用时</th></tr></thead>
+            <tbody>
+              <tr><td>tsk_9f2a…</td><td>微信</td><td><span class="st run">运行中 46%</span></td><td>203.0.113.7</td><td>1/3 轮</td><td>—</td></tr>
+              <tr><td>tsk_71c4…</td><td>微信</td><td><span class="st ok">成功</span></td><td>198.51.100.24</td><td>3 轮 · 点击 2</td><td>1m 12s</td></tr>
+              <tr><td>tsk_55be…</td><td>浏览器</td><td><span class="st err">失败</span></td><td>—</td><td>browser_launch_failed</td><td>4s</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="note"><b>定位：</b>给"一天跑几次"的人用。把 25 个输入框压缩成三步，滑杆和开关就是全部参数；预演/运行分两个按钮，误操作成本最低。这一版天然适合直接做成 WebUI（同一个页面在浏览器里打开）。</div>
+  </section>
+
+  <!-- ================= C ================= -->
+  <section class="mock opt-c" id="opt-c">
+    <div class="win">
+      <div class="winbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="title">KunKun · Mission Control</span>
+        <span class="right">live · 2 tasks running</span></div>
+      <div class="app">
+        <div class="nav">
+          <div class="brand"><div class="m"></div><b>KunKun</b></div>
+          <a class="on">◉ 运行总览</a>
+          <a>▤ 任务</a>
+          <a>◈ 设备池</a>
+          <a>⇄ 代理</a>
+          <a>⌁ 日志</a>
+          <div class="sep"></div>
+          <div class="kv"><span>并发</span><b>2 / 2</b></div>
+          <div class="kv"><span>队列</span><b>0</b></div>
+          <div class="kv"><span>成功 / 失败</span><b>128 / 3</b></div>
+          <div class="kv"><span>视觉调用</span><b>46</b></div>
+        </div>
+        <div class="stage">
+          <div class="kpis">
+            <div class="kpi"><div class="k">运行中</div><div class="v cyan">2</div><div class="d">平均已跑 38s</div></div>
+            <div class="kpi"><div class="k">今日成功</div><div class="v green">128</div><div class="d">成功率 97.7%</div></div>
+            <div class="kpi"><div class="k">失败</div><div class="v amber">3</div><div class="d">1× 代理不可达</div></div>
+            <div class="kpi"><div class="k">平均停留</div><div class="v blue">14.2s</div><div class="d">目标 8–20s</div></div>
+          </div>
+          <div class="split">
+            <div class="panel">
+              <h3>执行泳道</h3>
+              <div class="lane">
+                <div class="id">tsk_9f2a…</div>
+                <div><div class="prog"><i style="width:46%"></i></div></div>
+                <div class="ip">203.0.113.7</div><div class="badge run">RUN 46%</div>
+              </div>
+              <div class="lane">
+                <div class="id">tsk_71c4…</div>
+                <div><div class="prog g"><i style="width:100%"></i></div></div>
+                <div class="ip">198.51.100.24</div><div class="badge ok">DONE</div>
+              </div>
+              <div class="lane">
+                <div class="id">tsk_55be…</div>
+                <div><div class="prog"><i style="width:100%;background:#f87171"></i></div></div>
+                <div class="ip">—</div><div class="badge err">FAIL</div>
+              </div>
+              <div class="lane">
+                <div class="id">tsk_23d0…</div>
+                <div><div class="prog"><i style="width:8%"></i></div></div>
+                <div class="ip">—</div><div class="badge run">QUEUE</div>
+              </div>
+              <div class="footer">
+                <button class="btn primary">新建任务</button>
+                <button class="btn">暂停队列</button>
+                <span class="tag">SSE 已连接</span>
+              </div>
+            </div>
+            <div class="panel">
+              <h3>实时事件</h3>
+              <div class="feed">
+                <div class="ln"><span class="t">15:42:31</span><span class="wn">captcha</span>视觉识别 · 置信 0.87</div>
+                <div class="ln"><span class="t">15:42:28</span><span class="cy">visit</span>#2 started · Android 14</div>
+                <div class="ln"><span class="t">15:42:22</span><span class="ok">visit</span>#1 completed · 12s</div>
+                <div class="ln"><span class="t">15:42:10</span><span class="cy">task</span>started · 3 轮</div>
+                <div class="ln"><span class="t">15:42:08</span><span class="ok">queue</span>claimed by worker</div>
+                <div class="ln"><span class="t">15:41:57</span><span class="ok">device</span>pool 2474 · 61% Android</div>
+                <div class="ln"><span class="t">15:41:40</span><span class="cy">proxy</span>test ok · 29ms</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note"><b>定位：</b>给"看板党"和长时间挂机用。KPI 磁贴一眼看健康度，泳道看并发，事件流看现场；配色对比度最高，适合放在副屏常驻。WebUI 版本可直接当远程监控页。</div>
+  </section>
+
+
+  <!-- ================= A 高级 ================= -->
+  <section class="mock opt-a" id="opt-a-adv">
+    <div class="win">
+      <div class="winbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="title">KunKun · Ops Console · 高级模式</span>
+        <span class="right">全部 25 个参数 · 分组折叠</span></div>
+      <div class="app">
+        <div class="rail"><div class="ic on">▤</div><div class="ic">◉</div><div class="ic">⚙</div><div class="ic">⚡</div><div class="spacer"></div><div class="ic">?</div></div>
+        <div class="main">
+          <div class="topbar">
+            <div class="brand">KUN<span>KUN</span></div>
+            <span class="pill ok">设备池 2474</span><span class="pill">队列 0</span><span class="pill warn">Firefox 不可用</span>
+            <div class="top-actions"><button class="btn">保存模板</button><button class="btn">加入队列</button><button class="btn primary">立即运行</button></div>
+          </div>
+          <div class="content">
+            <div class="left">
+              <div class="advgrid">
+                <div class="grp"><h5>访问与代理</h5>
+                  <div class="f"><label>访问地址</label><div class="in">https://example.com/landing</div></div>
+                  <div class="f"><label>普通代理</label><div class="in">socks5://1.2.3.4:1080</div></div>
+                  <div class="f"><label>流量代理</label><div class="in">http://5.6.7.8:8080</div></div>
+                  <div class="f"><span class="sp"></span><div class="chk"><i></i>不使用代理</div></div>
+                </div>
+                <div class="grp"><h5>任务参数</h5>
+                  <div class="f"><label>扫码次数</label><div class="in num">1</div><span>–</span><div class="in num">5</div></div>
+                  <div class="f"><label>扫码一次</label><div class="in">55%</div></div>
+                  <div class="f"><label>停留</label><div class="in num">3</div><span>–</span><div class="in num">30</div><span>秒</span></div>
+                  <div class="f"><label>窗口标识</label><div class="in">run-01</div></div>
+                </div>
+                <div class="grp"><h5>间隔与次数</h5>
+                  <div class="f"><label>任务间隔</label><div class="in num">5</div><span>–</span><div class="in num">60</div><span>秒</span></div>
+                  <div class="f"><label>执行次数</label><div class="in num">1</div><span>个</span></div>
+                  <div class="f"><label>访问轮数</label><div class="in num">3</div></div>
+                  <div class="f"><label>单任务超时</label><div class="in num">900</div><span>秒</span></div>
+                </div>
+                <div class="grp"><h5>设备与环境</h5>
+                  <div class="f"><label>访问模式</label><div class="in">微信模式 ▾</div></div>
+                  <div class="f"><label>安卓比例</label><div class="in">50%</div></div>
+                  <div class="f"><span class="sp"></span><div class="chk"><i class="on"></i>不修改微信版本</div></div>
+                  <div class="f"><span class="sp"></span><div class="chk"><i class="on"></i>窗口自动排序</div><div class="chk"><i></i>随机 UA</div></div>
+                </div>
+                <div class="grp"><h5>网络与代理策略</h5>
+                  <div class="f"><div class="chk"><i></i>网络类型 WIFI</div><div class="chk"><i></i>使用第二代理</div></div>
+                  <div class="f"><div class="chk"><i class="on"></i>自动设置网络类型</div><div class="chk"><i></i>专注模式</div></div>
+                  <div class="f"><div class="chk"><i></i>使用外部浏览器</div><div class="chk"><i class="on"></i>随机设备</div></div>
+                  <div class="f"><label>引擎</label><div class="in">auto ▾</div></div>
+                </div>
+                <div class="grp"><h5>自动化</h5>
+                  <div class="f"><div class="chk"><i class="on"></i>自动验证码</div><div class="chk"><i class="on"></i>输入吸附</div></div>
+                  <div class="f"><label>验证码比例</label><div class="in">100%</div></div>
+                  <div class="f"><div class="chk"><i class="on"></i>自动点击</div><div class="chk"><i></i>录制规则</div></div>
+                  <div class="f"><label>点击比例</label><div class="in">100%</div></div>
+                </div>
+                <div class="grp"><h5>输出与回调</h5>
+                  <div class="f"><div class="chk"><i class="on"></i>生成报告</div><div class="chk"><i class="on"></i>截图</div></div>
+                  <div class="f"><label>回调 URL</label><div class="in">https://inner.example/hook</div></div>
+                  <div class="f"><label>结果目录</label><div class="in">api_data/runs/</div></div>
+                  <div class="f"><span class="sp"></span><div class="chk"><i class="on"></i>包含 UA</div></div>
+                </div>
+                <div class="grp"><h5>队列与限制</h5>
+                  <div class="f"><label>并发 / 队列</label><div class="in">2 / 100</div></div>
+                  <div class="f"><label>视觉预算</label><div class="in num">20</div><span>次</span></div>
+                  <div class="f"><label>幂等键</label><div class="in">batch-1124-01</div></div>
+                  <div class="f"><span class="sp"></span><div class="chk"><i></i>允许测试模式</div></div>
+                </div>
+              </div>
+              <table class="advtable" style="margin-top:14px">
+                <thead><tr><th>任务</th><th>状态</th><th>轮次</th><th>出口 IP</th><th>耗时</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">tsk_9f2a…</td><td><span class="st run">运行中</span></td><td class="mono">2/3</td><td class="mono">203.0.113.7</td><td class="mono">38s</td></tr>
+                  <tr><td class="mono">tsk_71c4…</td><td><span class="st ok">成功</span></td><td class="mono">3/3</td><td class="mono">198.51.100.24</td><td class="mono">1m12s</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="detail">
+              <h3>参数校验</h3>
+              <div class="kv">
+                <div class="k">必填</div><div class="v" style="color:#38d39f">已齐（目标地址）</div>
+                <div class="k">风险</div><div class="v" style="color:#f5b23e">focus 模式 + 外部浏览器互斥</div>
+                <div class="k">预计</div><div class="v">3 轮 · 96s · ≈4.2MB</div>
+                <div class="k">设备</div><div class="v">2× Android 14 / 1× iPhone</div>
+              </div>
+              <div class="stream">
+                <h3>事件流 · SSE</h3>
+                <div class="line"><span class="t">15:42:08</span><span class="ok">task.started</span></div>
+                <div class="line"><span class="t">15:42:10</span>visit.started #1</div>
+                <div class="line"><span class="t">15:42:22</span><span class="ok">visit.completed</span> ip 203.0.113.7</div>
+                <div class="line"><span class="t">15:42:31</span><span class="warn">captcha</span> 视觉识别中…</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note"><b>A 高级：</b>8 个参数组四列平铺，一组一屏不折叠也放得下；右侧常驻"参数校验"把冲突和预估提前暴露，避免点了运行才报错。</div>
+  </section>
+
+  <!-- ================= B 高级 ================= -->
+  <section class="mock opt-b" id="opt-b-adv">
+    <div class="win">
+      <div class="winbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="title">KunKun · 工作台 · 高级模式</span><span class="right">WebUI · 127.0.0.1:8787/ui</span></div>
+      <div class="hero">
+        <div class="logo">K</div>
+        <div><h2>高级参数</h2><p>简易模式的三步仍然有效，这里补齐全部开关</p></div>
+        <div class="status"><span class="chip ok">API 在线</span><span class="chip">设备 2474</span><span class="chip">队列 0</span></div>
+      </div>
+      <div class="body">
+        <div class="advgrid two">
+          <div class="grp"><h5>访问与代理</h5>
+            <div class="f"><label>访问地址</label><div class="in">https://example.com/landing</div></div>
+            <div class="f"><label>普通代理</label><div class="in">socks5://1.2.3.4:1080</div></div>
+            <div class="f"><label>流量代理</label><div class="in">http://5.6.7.8:8080</div></div>
+            <div class="f"><span class="sp"></span><div class="chk"><i></i>不使用代理</div><div class="chk"><i></i>使用第二代理</div></div>
+          </div>
+          <div class="grp"><h5>任务参数</h5>
+            <div class="f"><label>扫码次数</label><div class="in num">1</div><span>–</span><div class="in num">5</div></div>
+            <div class="f"><label>扫码一次</label><div class="in">55%</div><label>安卓比例</label><div class="in">50%</div></div>
+            <div class="f"><label>停留</label><div class="in num">3</div><span>–</span><div class="in num">30</div><span>秒</span></div>
+            <div class="f"><label>窗口标识</label><div class="in">run-01</div></div>
+          </div>
+          <div class="grp"><h5>间隔与次数</h5>
+            <div class="f"><label>任务间隔</label><div class="in num">5</div><span>–</span><div class="in num">60</div><span>秒</span></div>
+            <div class="f"><label>执行次数</label><div class="in num">1</div><label>轮数</label><div class="in num">3</div></div>
+            <div class="f"><label>单任务超时</label><div class="in num">900</div><span>秒</span><label>视觉预算</label><div class="in num">20</div></div>
+          </div>
+          <div class="grp"><h5>设备与环境</h5>
+            <div class="f"><label>访问模式</label><div class="in">微信模式 ▾</div><label>引擎</label><div class="in">auto ▾</div></div>
+            <div class="f"><div class="chk"><i class="on"></i>不改微信版本</div><div class="chk"><i class="on"></i>窗口自动排序</div></div>
+            <div class="f"><div class="chk"><i></i>随机 UA</div><div class="chk"><i class="on"></i>随机设备</div></div>
+          </div>
+          <div class="grp"><h5>网络策略</h5>
+            <div class="f"><div class="chk"><i></i>网络类型 WIFI</div><div class="chk"><i class="on"></i>自动网络类型</div></div>
+            <div class="f"><div class="chk"><i></i>专注模式</div><div class="chk"><i></i>使用外部浏览器</div></div>
+            <div class="f"><span class="sp"></span><div class="chk"><i></i>允许测试模式（dwell=0）</div></div>
+          </div>
+          <div class="grp"><h5>自动化</h5>
+            <div class="f"><div class="chk"><i class="on"></i>自动验证码</div><label>比例</label><div class="in">100%</div></div>
+            <div class="f"><div class="chk"><i class="on"></i>输入吸附</div><div class="chk"><i class="on"></i>自动点击</div></div>
+            <div class="f"><label>点击比例</label><div class="in">100%</div><div class="chk"><i></i>录制规则</div></div>
+          </div>
+          <div class="grp"><h5>输出与回调</h5>
+            <div class="f"><label>回调 URL</label><div class="in">https://inner.example/hook</div></div>
+            <div class="f"><label>结果目录</label><div class="in">api_data/runs/</div></div>
+            <div class="f"><div class="chk"><i class="on"></i>生成报告</div><div class="chk"><i class="on"></i>截图</div><div class="chk"><i class="on"></i>包含 UA</div></div>
+          </div>
+          <div class="grp"><h5>队列与幂等</h5>
+            <div class="f"><label>并发 / 队列</label><div class="in">2 / 100</div></div>
+            <div class="f"><label>幂等键</label><div class="in">batch-1124-01</div></div>
+            <div class="f"><label>模板</label><div class="in">默认 · 微信批量</div></div>
+          </div>
+        </div>
+        <div class="advbar" style="border:1px solid var(--bd);border-radius:14px;margin-top:12px;background:var(--surf)">
+          <span class="chip ok">校验通过</span><span class="hint">预计 96s · 3 轮 · ≈4.2MB · 3 台设备</span>
+          <span class="grow"></span>
+          <button class="btn">保存为模板</button><button class="btn">加入队列</button>
+          <button class="btn primary">立即运行</button>
+        </div>
+      </div>
+    </div>
+    <div class="note"><b>B 高级：</b>不改简易模式的三步，只把 8 个参数组以两列铺开；底部一条"校验通过"条给出预估，主按钮仍是「立即运行」。这一版在 WebUI 与桌面共用同一份 DOM。</div>
+  </section>
+
+  <!-- ================= C 高级 ================= -->
+  <section class="mock opt-c" id="opt-c-adv">
+    <div class="win">
+      <div class="winbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="title">KunKun · Mission Control · 高级参数</span><span class="right">live · 2 tasks running</span></div>
+      <div class="app">
+        <div class="nav">
+          <div class="brand"><div class="m"></div><b>KunKun</b></div>
+          <a class="on">◉ 运行总览</a><a>▤ 任务</a><a>◈ 设备池</a><a>⇄ 代理</a><a>⌁ 日志</a>
+          <div class="sep"></div>
+          <div class="kv"><span>并发</span><b>2 / 2</b></div>
+          <div class="kv"><span>队列</span><b>0</b></div>
+          <div class="kv"><span>成功 / 失败</span><b>128 / 3</b></div>
+        </div>
+        <div class="stage">
+          <div class="split" style="grid-template-columns:1.45fr .75fr">
+            <div class="panel" style="padding:0">
+              <h3 style="margin:0">参数 · 按组折叠</h3>
+              <div class="advwrap" style="padding:12px 14px">
+                <div class="advgrid two">
+                  <div class="grp"><h5>访问与代理</h5>
+                    <div class="f"><label>访问地址</label><div class="in">https://example.com/landing</div></div>
+                    <div class="f"><label>普通代理</label><div class="in">socks5://1.2.3.4:1080</div></div>
+                    <div class="f"><label>流量代理</label><div class="in">http://5.6.7.8:8080</div></div>
+                  </div>
+                  <div class="grp"><h5>任务参数</h5>
+                    <div class="f"><label>扫码次数</label><div class="in num">1</div><span>–</span><div class="in num">5</div></div>
+                    <div class="f"><label>停留</label><div class="in num">3</div><span>–</span><div class="in num">30</div><span>秒</span></div>
+                    <div class="f"><label>间隔</label><div class="in num">5</div><span>–</span><div class="in num">60</div><span>秒</span></div>
+                  </div>
+                  <div class="grp"><h5>设备与环境</h5>
+                    <div class="f"><label>访问模式</label><div class="in">微信模式 ▾</div></div>
+                    <div class="f"><label>安卓比例</label><div class="in">50%</div><label>引擎</label><div class="in">auto ▾</div></div>
+                    <div class="f"><div class="chk"><i class="on"></i>不改微信版本</div><div class="chk"><i></i>随机 UA</div></div>
+                  </div>
+                  <div class="grp"><h5>自动化</h5>
+                    <div class="f"><div class="chk"><i class="on"></i>自动验证码</div><label>比例</label><div class="in">100%</div></div>
+                    <div class="f"><div class="chk"><i class="on"></i>自动点击</div><label>比例</label><div class="in">100%</div></div>
+                    <div class="f"><div class="chk"><i></i>录制规则</div><div class="chk"><i class="on"></i>输入吸附</div></div>
+                  </div>
+                  <div class="grp"><h5>输出与回调</h5>
+                    <div class="f"><label>回调 URL</label><div class="in">https://inner.example/hook</div></div>
+                    <div class="f"><div class="chk"><i class="on"></i>报告</div><div class="chk"><i class="on"></i>截图</div><div class="chk"><i class="on"></i>UA</div></div>
+                  </div>
+                  <div class="grp"><h5>限制与幂等</h5>
+                    <div class="f"><label>超时</label><div class="in num">900</div><span>秒</span><label>视觉</label><div class="in num">20</div></div>
+                    <div class="f"><label>幂等键</label><div class="in">batch-1124-01</div></div>
+                    <div class="f"><span class="sp"></span><div class="chk"><i></i>允许测试模式</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <h3>校验与队列</h3>
+              <div class="feed">
+                <div class="ln"><span class="ok">✓</span>目标地址可用</div>
+                <div class="ln"><span class="ok">✓</span>代理连通 29ms</div>
+                <div class="ln"><span class="wn">!</span>focus 与外部浏览器互斥</div>
+                <div class="ln"><span class="cy">i</span>预计 96s · 4.2MB</div>
+              </div>
+              <div class="lane" style="border-top:1px solid #16263f">
+                <div class="id">tsk_9f2a…</div><div><div class="prog"><i style="width:46%"></i></div></div>
+                <div class="ip">203.0.113.7</div><div class="badge run">RUN</div>
+              </div>
+              <div class="lane" style="border:0">
+                <div class="id">tsk_23d0…</div><div><div class="prog"><i style="width:8%"></i></div></div>
+                <div class="ip">—</div><div class="badge run">QUEUE</div>
+              </div>
+              <div class="footer"><button class="btn primary">加入队列</button><button class="btn">立即运行</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note"><b>C 高级：</b>参数面板做成可折叠分组，右侧常驻"校验与队列"；适合边看泳道边改参数，改完直接入队，不离开监控页。</div>
+  </section>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const mocks = document.querySelectorAll('.mock');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.remove('active'));
+    mocks.forEach(m => m.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.t).classList.add('active');
+  }));
+</script>
+</body>
+</html>

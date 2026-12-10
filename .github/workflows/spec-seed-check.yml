@@ -1,0 +1,49 @@
+name: spec-seed-check
+
+# specs/ 数据、生成器、种子包任何一侧变了都跑一遍：
+# assets 里的种子包必须与生成器此刻的输出逐字节一致，防止「改了 specs 忘了重生成」。
+on:
+  push:
+    branches: [main]
+    paths:
+      - "specs/**"
+      - "tools/build_spec_pack.py"
+      - "android/app/src/main/assets/spec-seed/**"
+      - ".github/workflows/spec-seed-check.yml"
+  pull_request:
+    paths:
+      - "specs/**"
+      - "tools/build_spec_pack.py"
+      - "android/app/src/main/assets/spec-seed/**"
+      - ".github/workflows/spec-seed-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: spec-seed-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: 种子包 vs 生成器（逐字节）
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 生成器语法自检
+        run: |
+          python -m py_compile tools/build_spec_pack.py
+          python tools/build_spec_pack.py --help > /dev/null
+
+      - name: 种子包与生成器逐字节比对
+        run: |
+          python tools/build_spec_pack.py --check \
+            --seed-out android/app/src/main/assets/spec-seed

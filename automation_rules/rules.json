@@ -1,0 +1,65 @@
+{
+  "rules": [
+    {
+      "name": "ecommerce_example",
+      "enabled": true,
+      "priority": 10,
+      "domain_patterns": [
+        ".*\\.example-shop\\.com$"
+      ],
+      "dom_signatures": [
+        ".cart-button",
+        "#checkout"
+      ],
+      "module": "handler",
+      "function": "ecommerce_process",
+      "requires_sms": false,
+      "metadata": {
+        "desc": "电商下单页示例规则"
+      }
+    },
+    {
+      "name": "captcha_example",
+      "enabled": true,
+      "priority": 20,
+      "domain_patterns": [
+        ".*\\.example-captcha\\.com$"
+      ],
+      "dom_signatures": [
+        ".captcha-frame",
+        "#verify-slider"
+      ],
+      "module": "handler",
+      "function": "captcha_process",
+      "requires_sms": true,
+      "metadata": {
+        "desc": "验证码页面示例规则"
+      }
+    },
+    {
+      "name": "通用三步",
+      "enabled": true,
+      "priority": 50,
+      "domain_patterns": [
+        ".*"
+      ],
+      "dom_signatures": [
+        {
+          "frame_locator": "iframe",
+          "element_locator": "button.el-button.el-button--danger.el-button--medium.is-round:has-text('满')"
+        },
+        {
+          "frame_locator": "iframe",
+          "element_locator": "button.el-button.el-button--danger.el-button--medium.is-round:has-text('不满')"
+        }
+      ],
+      "module": "handler",
+      "function": "tree_process",
+      "requires_sms": false,
+      "metadata": {
+        "desc": "通用三步 登录页：iframe 内依次点击满/是/能",
+        "recorded_url": ""
+      }
+    }
+  ]
+}

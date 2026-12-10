@@ -1,0 +1,9 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8"><title>跨域帧宿主</title></head>
+  <body>
+    <button id="outer" data-onclick="text=外层已点击">外层按钮</button>
+    <iframe id="cross" src="{{CROSS_BASE}}/frame.html"
+            data-offset-x="300" data-offset-y="120" data-w="400" data-h="300"></iframe>
+  </body>
+</html>

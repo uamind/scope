@@ -1,0 +1,126 @@
+{
+  "schema_version": 2,
+  "rules": [
+    {
+      "name": "cwp8_survey_three_steps",
+      "enabled": false,
+      "priority": 80,
+      "match": {
+        "domain_patterns": [
+          "cwp8[.]tigjiz[.]cn$"
+        ],
+        "frame_urls": [
+          "popis.yvcxee.com"
+        ],
+        "dom_signatures": [
+          {
+            "frame_locator": "iframe",
+            "element_locator": "button.el-button--danger"
+          }
+        ],
+        "min_score": 70
+      },
+      "actions": [
+        {
+          "id": "wait_q1",
+          "action": "wait_for",
+          "target": {
+            "locator": "role=button[name='满']",
+            "fallbacks": [
+              "text=满"
+            ],
+            "frame": {
+              "url_contains": "popis.yvcxee.com"
+            },
+            "timeout_ms": 15000
+          }
+        },
+        {
+          "id": "q1",
+          "action": "click",
+          "target": {
+            "locator": "role=button[name='满']",
+            "fallbacks": [
+              "text=满"
+            ],
+            "frame": {
+              "url_contains": "popis.yvcxee.com"
+            }
+          }
+        },
+        {
+          "id": "wait_q2",
+          "action": "wait_for",
+          "target": {
+            "locator": "role=button[name='是']",
+            "fallbacks": [
+              "text=是"
+            ],
+            "frame": {
+              "url_contains": "popis.yvcxee.com"
+            }
+          }
+        },
+        {
+          "id": "q2",
+          "action": "click",
+          "target": {
+            "locator": "role=button[name='是']",
+            "fallbacks": [
+              "text=是"
+            ],
+            "frame": {
+              "url_contains": "popis.yvcxee.com"
+            }
+          }
+        },
+        {
+          "id": "wait_q3",
+          "action": "wait_for",
+          "target": {
+            "locator": "role=button[name='能']",
+            "fallbacks": [
+              "text=能"
+            ],
+            "frame": {
+              "url_contains": "popis.yvcxee.com"
+            }
+          }
+        },
+        {
+          "id": "q3",
+          "action": "click",
+          "target": {
+            "locator": "role=button[name='能']",
+            "fallbacks": [
+              "text=能"
+            ],
+            "frame": {
+              "url_contains": "popis.yvcxee.com"
+            }
+          }
+        },
+        {
+          "id": "done",
+          "action": "assert",
+          "text_contains": "成功",
+          "timeout_ms": 8000,
+          "optional": true
+        }
+      ],
+      "limits": {
+        "max_steps": 20,
+        "max_duration_ms": 60000,
+        "max_clicks": 10
+      },
+      "on_error": "fallback",
+      "metadata": {
+        "author": "ai:lead",
+        "status": "draft",
+        "source": "recording:automation_recordings/cwp8.tigjiz.cn/20260620_222627_886002",
+        "version": 1
+      },
+      "schema_version": 2
+    }
+  ]
+}

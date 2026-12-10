@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>验证码输入测试</title>
+  <style>
+    body { margin: 0; width: 436px; min-height: 930px; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; background: linear-gradient(#f8fafc, #e0f2fe); }
+    .card { margin: 210px 16px 0; padding: 24px 20px; background: white; border-radius: 18px; box-shadow: 0 12px 40px rgba(15, 23, 42, 0.18); }
+    h1 { font-size: 22px; margin: 0 0 12px; text-align: center; }
+    p { margin: 0 0 14px; color: #475569; text-align: center; }
+    canvas { display: block; width: 260px; height: 90px; margin: 8px auto 18px; border-radius: 12px; border: 1px solid #cbd5e1; background: #fff7ed; }
+    .row { display: flex; gap: 10px; align-items: center; }
+    input { flex: 1; height: 42px; border: 1px solid #94a3b8; border-radius: 8px; font-size: 20px; padding: 0 12px; }
+    button { width: 112px; height: 44px; border: 0; border-radius: 8px; background: #2563eb; color: white; font-size: 16px; }
+    #status { margin-top: 14px; text-align: center; font-weight: 700; color: #64748b; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>安全验证</h1>
+    <p>请输入下方图片验证码</p>
+    <canvas id="captcha" width="260" height="90" aria-label="验证码 6251"></canvas>
+    <form id="form" class="row">
+      <input id="captchaInput" name="captcha" autocomplete="off" placeholder="请输入验证码">
+      <button id="submitButton" type="submit">验证</button>
+    </form>
+    <div id="status">等待输入</div>
+  </main>
+  <script>
+    const answer = '6251';
+    const canvas = document.getElementById('captcha');
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff7ed';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = '#fb923c';
+    for (let i = 0; i < 8; i += 1) {
+      ctx.beginPath();
+      ctx.moveTo(Math.random() * 260, Math.random() * 90);
+      ctx.lineTo(Math.random() * 260, Math.random() * 90);
+      ctx.stroke();
+    }
+    ctx.font = 'bold 48px Arial';
+    ctx.fillStyle = '#0f172a';
+    ctx.setTransform(1, -0.06, 0.04, 1, 0, 0);
+    ctx.fillText(answer, 72, 62);
+    document.getElementById('form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const ok = document.getElementById('captchaInput').value.trim() === answer;
+      document.getElementById('status').textContent = ok ? '验证码通过' : '验证码错误';
+      document.body.dataset.captchaSolved = ok ? '1' : '0';
+    });
+  </script>
+</body>
+</html>

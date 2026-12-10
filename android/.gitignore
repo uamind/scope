@@ -1,0 +1,20 @@
+# Local, machine-specific toolchain state (see docs/android/toolchain.md)
+local.properties
+
+# Release 签名材料（计划书 §9.3 / docs/android/ci.md §3）：
+# 真实 keystore 与口令永不入库；只提交 keystore.properties.example
+keystore.properties
+keystore/
+*.jks
+*.keystore
+*.p12
+
+# Gradle / Android build output
+.gradle/
+build/
+**/build/
+.kotlin/
+captures/
+.cxx/
+*.iml
+.idea/

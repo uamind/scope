@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-25T15:04:39+08:00",
+  "generator": "scripts/migrate_to_specs.py",
+  "sources": {
+    "device_library_v2": {
+      "path": "DeviceDataDecode.json",
+      "schema_version": 2,
+      "commit": "d115cc9",
+      "sha256": "dee311c7449516c1fe6612e35b79e15a5b7a8e7d30a8959d82c0128e29a36038",
+      "rows": 2474
+    },
+    "device_faker_config": {
+      "repo": "https://github.com/Seyud/device_faker_config",
+      "commit": "c42b6b646664f9c98a268619d3e2aabfc166398b",
+      "short_commit": "c42b6b6",
+      "blob": "dist/templates.toml",
+      "blob_sha1": "e14c6be018d6334ab477bf55a69bfce677d73cb5",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3",
+      "size": 270687,
+      "license": "MIT",
+      "license_blob": "LICENSE-MIT",
+      "fields": [
+        "device",
+        "product",
+        "marketname",
+        "characteristics"
+      ],
+      "usage": "只读引入 identity；不导出 device_faker TOML",
+      "evidence": "specs/evidence/device_faker_config/20261125.jsonl"
+    }
+  },
+  "outputs": {
+    "specs/models/android.jsonl": {
+      "sha256": "ac260da3410030bbeebde653deaf4f2a86e9e919dc2bb8a4e41e45c7173d4c43",
+      "records": 671,
+      "variants": 851
+    },
+    "specs/models/ios.jsonl": {
+      "sha256": "d691976a2270fb25037968fea5a28473d19ac9d35bfb7e8d4ab763f175d819d4",
+      "records": 21,
+      "variants": 118
+    }
+  }
+}

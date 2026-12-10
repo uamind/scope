@@ -1,0 +1,82 @@
+{
+  "schema_version": 2,
+  "rules": [
+    {
+      "name": "example_close_popup",
+      "enabled": false,
+      "priority": 40,
+      "match": {
+        "domain_patterns": [
+          "(^|[.])example[.]com$"
+        ],
+        "text_any": [
+          "知道了",
+          "关闭"
+        ],
+        "min_score": 70,
+        "dom_signatures": [
+          "body"
+        ]
+      },
+      "actions": [
+        {
+          "id": "maybe_popup",
+          "action": "if",
+          "condition": {
+            "target": {
+              "locator": "text=知道了",
+              "fallbacks": [
+                "text=关闭"
+              ],
+              "timeout_ms": 1000
+            }
+          },
+          "then": [
+            {
+              "action": "click",
+              "target": {
+                "locator": "text=知道了",
+                "fallbacks": [
+                  "text=关闭"
+                ]
+              }
+            },
+            {
+              "action": "wait_idle",
+              "quiet_ms": 500
+            }
+          ],
+          "else": [
+            {
+              "action": "wait_ms",
+              "ms": 200
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "action": "assert",
+          "target": {
+            "locator": "css=body",
+            "fallbacks": [
+              "css=html"
+            ],
+            "timeout_ms": 3000
+          }
+        }
+      ],
+      "limits": {
+        "max_steps": 10,
+        "max_duration_ms": 15000,
+        "max_clicks": 3
+      },
+      "metadata": {
+        "author": "ai:lead",
+        "status": "draft",
+        "source": "manual",
+        "version": 1
+      },
+      "schema_version": 2
+    }
+  ]
+}

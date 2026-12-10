@@ -1,0 +1,89 @@
+{
+  "_meta": {
+    "schema": "min-sdk-matrix/2",
+    "generated_at": "2026-11-25T15:31:38+08:00",
+    "semantics": "chrome_min/chrome_max = 该 Android 版本上可能出现的 Chrome 主版本区间；null = 官方出处拿不到，判定不拦",
+    "sources": [
+      {
+        "name": "chromiumdash",
+        "ref": "https://chromiumdash.appspot.com/fetch_releases?channel=Stable&platform=Android&milestone=*&num=200",
+        "license": "Google 官方发布数据（chromiumdash，引用）"
+      },
+      {
+        "name": "android_platforms",
+        "ref": "https://developer.android.com/tools/releases/platforms",
+        "license": "Android Developers 官方文档（引用）"
+      },
+      {
+        "name": "chrome_requirements_wayback",
+        "ref": "https://support.google.com/chrome/a/answer/7100626",
+        "license": "Google 官方支持文档（Wayback 快照，引用）"
+      }
+    ],
+    "granularity": "chrome_min 用 Android SDK Revision 1 的年月（偏宽）；chrome_max 用官方文档快照日期（上界偏宽）",
+    "coverage": {
+      "both": [
+        "8.0.0",
+        "8.1.0",
+        "9"
+      ],
+      "min_only": [
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
+      "max_only": [],
+      "neither": [
+        "17"
+      ]
+    }
+  },
+  "8.0.0": {
+    "chrome_min": 61,
+    "chrome_max": 143
+  },
+  "8.1.0": {
+    "chrome_min": 63,
+    "chrome_max": 143
+  },
+  "9": {
+    "chrome_min": 69,
+    "chrome_max": 143
+  },
+  "10": {
+    "chrome_min": 84,
+    "chrome_max": null
+  },
+  "11": {
+    "chrome_min": 84,
+    "chrome_max": null
+  },
+  "12": {
+    "chrome_min": 99,
+    "chrome_max": null
+  },
+  "13": {
+    "chrome_min": 103,
+    "chrome_max": null
+  },
+  "14": {
+    "chrome_min": 115,
+    "chrome_max": null
+  },
+  "15": {
+    "chrome_min": 126,
+    "chrome_max": null
+  },
+  "16": {
+    "chrome_min": 135,
+    "chrome_max": null
+  },
+  "17": {
+    "chrome_min": null,
+    "chrome_max": null
+  }
+}

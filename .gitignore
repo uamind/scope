@@ -1,0 +1,177 @@
+# --- Python 缓存 / 编译产物 ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+*.pyo
+
+# --- Python 构建 / 打包产物 ---
+build/
+dist/
+wheels/
+*.egg-info/
+.eggs/
+*.egg
+pip-wheel-metadata/
+
+# --- Python 环境 / 依赖 ---
+.venv/
+venv/
+ENV/
+env/
+.virtualenv/
+.python-version.local
+
+# --- 本地配置 / 密钥 ---
+.env
+.env.*
+!.env.example
+*.local
+*.secret
+*.secrets
+setting.ini
+
+# --- 测试 / 覆盖率 / 质量工具缓存 ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyre/
+.tox/
+.nox/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# --- 日志 / 临时文件 ---
+*.log
+logfile.log
+error.log
+networkLog.txt
+logs/
+tmp/
+temp/
+.cache/
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+*.orig
+*.rej
+
+# --- 运行导出 / 自动化报告 / 浏览器调试产物 ---
+exports/
+reports/**
+!reports/
+!reports/**/
+test-results/
+playwright-report/
+blob-report/
+*.har
+*.trace.zip
+screenshots/
+recordings/
+
+# --- WebUI 测试运行时截图（不跟踪）---
+# 三个 WebUI 套件把实际截图写到 .runtime/ 运行时目录；已提交的 impl-web-*.png 视觉基线只读，
+# 由 tests/test_ui_visual_baseline.py 校验已提交文件，跑测试不再改脏工作区。
+docs/design/ui-preview/.runtime/
+
+# --- API 服务运行期产物（api_service）---
+# 默认数据目录、任务运行目录、引导 token 与 SQLite/JSONL 审计都写在运行期目录，
+# 不得进版本库（*.db / *.jsonl 已在下面统一忽略）。
+api_data/
+runs/
+api_token.txt
+
+# --- 数据文件 / 本地数据库 / 表格导入导出 ---
+*.sqlite
+*.sqlite3
+*.db
+*.jsonl
+# 规范数据：机型库以 JSONL 逐行评审，必须进版本库（采集证据与运行期 jsonl 继续忽略）
+!specs/models/*.jsonl
+!specs/evidence/**/*.jsonl
+# APK 随包的种子机型：Android assets 里的 seed.jsonl 必须入库，否则 CI checkout 后 assets 缺文件
+!android/app/src/main/assets/spec-seed/models/android/seed.jsonl
+*.ods
+*.xls
+*.xlsx
+*.csv
+.~lock.*
+.*.ods#
+
+# --- 浏览器二进制 / 自动化缓存 ---
+/browser/
+/firefox/
+/ms-playwright/
+
+# --- 本地 agent/worktree 工具 ---
+.worktrees/
+.workstation/
+.claude/worktrees/
+
+# --- 系统 / 编辑器 ---
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+*~
+
+# --- 打包工具缓存 ---
+*.spec.bak
+installer/
+release/
+*.7z
+*.zip
+# --- KunKun 运行/逆向调试产物 ---
+crm_json/
+/img_runtime/
+# 历史 GUI 任务目录（裸序号 1/、2/ …）：2.9.0 起产物统一进 /runs/，
+# 这一行是升级前残留目录的兜底，别删（计划书 §四 D6 / §五）。
+/[0-9]*/
+# 唯一的产物根：GUI 的 gui-<时间戳>-<模式>-<序号>/ 与 API 的 <task_id>/ 共用，运行期生成
+/runs/
+# 浏览器托管安装目录（browser_provision 运行期产物：manifest/.install.lock/downloads/解压树）
+/browsers/
+/问题.md
+/新需求和问题.txt
+docs/realData/*.xlsx
+docs/realData/*.xls
+docs/realData/*.csv
+docs/realData/*_stats.json
+docs/*_raw.json
+docs/*_reverse_report.md
+docs/reverse/
+docs/*.xpi
+
+# scripts/
+
+# --- KunKun 任务运行记录 ---
+docs/*上粉记录.json
+docs/*_record.json
+docs/*_report.json
+
+docs/访客数据/
+# docs/reports/ 是运行产物：只豁免两份**发版证据**，其余（截图/临时分析/JSON）继续忽略。
+# - browser-provision-smoke.md：三平台冒烟记录（由 scripts/smoke_browser_provision.py 覆盖生成，勿手改）
+# - browser-provision-verification.md：T14 独立验证报告（AC-1~AC-10 证据，随仓库留档）
+docs/reports/*
+!docs/reports/browser-provision-smoke.md
+!docs/reports/browser-provision-verification.md
+docs/exports/
+# --- 验证码/逆向运行报告默认不追踪，发版报告除外 ---
+
+automation_recordings/
+
+# --- AgentTeams 团队协作运行状态（本地工具产物，不参与版本控制）---
+.agent-teams/

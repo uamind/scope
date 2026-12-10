@@ -1,0 +1,255 @@
+name: android
+
+# SCOPE 扫码器 Android 流水线（计划书 §9.6）
+#   1) 种子包与生成器逐字节比对（t3 的 --check；与 spec-seed-check.yml 同口径）
+#   2) 单元测试（含 UA golden 对拍）
+#   3) assembleRelease（R8 + 签名）
+#   4) apksigner verify / aapt2 badging 断言 arm64-v8a / 体积门禁（一条命令：scripts/verify_apk.sh）
+#   5) 归档 SCOPE-Scanner-<versionName>-arm64-v8a.apk 并上传 artifact
+#
+# 本机复现（任一步都可单独跑）：
+#   source android/toolchain.env.sh
+#   python3 tools/build_spec_pack.py --check --seed-out android/app/src/main/assets/spec-seed
+#   cd android && ./gradlew :app:testDebugUnitTest :app:assembleRelease
+#   bash android/scripts/verify_apk.sh
+# 说明见 docs/android/ci.md。
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths:
+      - "android/**"
+      - "specs/**"
+      - "tools/build_spec_pack.py"
+      - "design/tokens.json"
+      - "scripts/build_android_theme.py"
+      - ".github/workflows/android.yml"
+  pull_request:
+    paths:
+      - "android/**"
+      - "specs/**"
+      - "tools/build_spec_pack.py"
+      - "design/tokens.json"
+      - "scripts/build_android_theme.py"
+      - ".github/workflows/android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  JAVA_VERSION: "17"
+  PYTHON_VERSION: "3.12"
+  # 体积门禁上限：12 MiB（计划书 §9.4）
+  APK_MAX_BYTES: "12582912"
+
+jobs:
+  test:
+    name: 种子对拍 + 单测
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: 检出
+        uses: actions/checkout@v4
+
+      - name: 安装 Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: 种子包与生成器逐字节比对
+        run: python tools/build_spec_pack.py --check --seed-out android/app/src/main/assets/spec-seed
+
+      # t6 的主题生成器：design/tokens.json 是唯一来源，生成的 Compose 文件必须逐字节一致。
+      # 改了令牌忘记重生成、或手改了生成物，都在这里红掉（脚本只用标准库，无需 uv）。
+      - name: 主题令牌与生成物漂移检查
+        run: python3 scripts/build_android_theme.py --check
+
+      - name: 安装 JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - name: Gradle 缓存
+        uses: gradle/actions/setup-gradle@v4
+
+      # 只用仓库内的 android/gradlew，且必须钉在 8.14.3：系统 gradle 9.x 不在支持矩阵内
+      - name: 确认 Gradle wrapper 版本（8.14.3）
+        working-directory: android
+        run: |
+          set -euo pipefail
+          java -version 2>&1 | head -1
+          v="$(./gradlew --version | awk '/^Gradle /{print $2; exit}')"
+          echo "wrapper gradle=$v"
+          if [[ "$v" != "8.14.3" ]]; then
+            echo "::error::android/gradlew 版本必须钉在 8.14.3（见 docs/android/toolchain.md），实际 $v"
+            exit 1
+          fi
+
+      - name: 单元测试
+        working-directory: android
+        run: ./gradlew --no-daemon --stacktrace :app:testDebugUnitTest
+
+      - name: 上传测试报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-reports
+          path: |
+            android/app/build/reports/tests/**
+            android/app/build/test-results/**
+          retention-days: 7
+          if-no-files-found: ignore
+
+  release:
+    name: 签名 APK + 体积门禁
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: 检出
+        uses: actions/checkout@v4
+
+      - name: 安装 JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - name: 安装 Android SDK 35
+        uses: android-actions/setup-android@v3
+        with:
+          packages: |
+            platforms;android-35
+            build-tools;35.0.0
+            platform-tools
+
+      - name: Gradle 缓存
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: 计算版本号（tag vX.Y.Z 优先，否则读 android/version.properties）
+        id: ver
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            name="${GITHUB_REF_NAME#v}"
+          else
+            name="$(sed -n 's/^version[.]name=//p' android/version.properties | head -1 | tr -d '[:space:]')"
+          fi
+          if [[ ! "$name" =~ ^([0-9]+)[.]([0-9]+)[.]([0-9]+)$ ]]; then
+            echo "::error::版本号必须是 major.minor.patch，实际 '$name'"
+            exit 1
+          fi
+          code=$(( 10#${BASH_REMATCH[1]} * 10000 + 10#${BASH_REMATCH[2]} * 100 + 10#${BASH_REMATCH[3]} ))
+          {
+            echo "name=$name"
+            echo "code=$code"
+          } >> "$GITHUB_OUTPUT"
+          echo "versionName=$name versionCode=$code"
+
+      - name: 还原 release 签名材料（Secrets → android/keystore.properties）
+        id: signing
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          is_tag=false
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then is_tag=true; fi
+          if [[ -z "${KEYSTORE_B64:-}" ]]; then
+            if [[ "$is_tag" == true ]]; then
+              echo "::error::tag 构建必须配置 ANDROID_KEYSTORE_BASE64 等 Secrets：不允许 debug 签名产物外发"
+              exit 1
+            fi
+            echo "::warning::未配置签名 Secrets，release 走 debug 签名兜底（仅 PR / 分支预检，不可发布）"
+            echo "require_args=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          mkdir -p android/keystore
+          printf '%s' "$KEYSTORE_B64" | base64 -d > android/keystore/release.jks
+          umask 077
+          {
+            echo "storeFile=keystore/release.jks"
+            echo "storePassword=${KEYSTORE_PASSWORD}"
+            echo "keyAlias=${KEY_ALIAS}"
+            echo "keyPassword=${KEY_PASSWORD}"
+          } > android/keystore.properties
+          echo "require_args=-Pscope.requireReleaseSigning=true" >> "$GITHUB_OUTPUT"
+          echo "已还原 keystore（android/keystore/release.jks）；runner 用完即弃，不进 artifact"
+
+      - name: 构建 release APK
+        working-directory: android
+        env:
+          SCOPE_VERSION_NAME: ${{ steps.ver.outputs.name }}
+          SCOPE_VERSION_CODE: ${{ steps.ver.outputs.code }}
+          SCOPE_REQUIRE_SIGNING: ${{ steps.signing.outputs.require_args }}
+          # R1：规格数据源地址（repo variable）。未配置时客户端显式显示「数据源未配置」。
+          SCOPE_SPEC_BASE_URL: ${{ vars.SCOPE_SPEC_BASE_URL }}
+        run: |
+          ./gradlew --no-daemon --stacktrace :app:assembleRelease \
+            -Pscope.versionName="$SCOPE_VERSION_NAME" \
+            -Pscope.versionCode="$SCOPE_VERSION_CODE" \
+            -Pscope.specBaseUrl="$SCOPE_SPEC_BASE_URL" \
+            $SCOPE_REQUIRE_SIGNING
+
+      - name: 校验 APK（签名 / ABI / 版本 / 体积 / 权限）
+        env:
+          MAX_APK_BYTES: ${{ env.APK_MAX_BYTES }}
+          EXPECT_VERSION_NAME: ${{ steps.ver.outputs.name }}
+          EXPECT_VERSION_CODE: ${{ steps.ver.outputs.code }}
+        run: bash android/scripts/verify_apk.sh android/app/build/outputs/apk/release/app-release.apk
+
+      - name: 归档产物名（计划书 §9.2）
+        env:
+          VERSION_NAME: ${{ steps.ver.outputs.name }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          out="dist/SCOPE-Scanner-${VERSION_NAME}-arm64-v8a.apk"
+          cp android/app/build/outputs/apk/release/app-release.apk "$out"
+          ( cd dist && sha256sum "$(basename "$out")" > "$(basename "$out").sha256" )
+          ls -l dist
+          cat dist/*.sha256
+
+      - name: 上传 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SCOPE-Scanner-${{ steps.ver.outputs.name }}-arm64-v8a
+          path: dist/
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: 上传 R8 mapping（还原线上崩溃栈用）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r8-mapping-${{ steps.ver.outputs.name }}
+          path: android/app/build/outputs/mapping/release/mapping.txt
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: 写入 Job Summary
+        if: always()
+        run: |
+          set -euo pipefail
+          apk=android/app/build/outputs/apk/release/app-release.apk
+          {
+            echo "## SCOPE Scanner release"
+            echo
+            echo "| 项 | 值 |"
+            echo "|---|---|"
+            echo "| versionName | ${{ steps.ver.outputs.name }} |"
+            echo "| versionCode | ${{ steps.ver.outputs.code }} |"
+            if [[ -f "$apk" ]]; then
+              echo "| 体积 | $(awk -v b="$(stat -c %s "$apk")" 'BEGIN{printf "%.2f MiB", b/1048576}') |"
+              echo "| sha256 | $(sha256sum "$apk" | cut -d' ' -f1) |"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

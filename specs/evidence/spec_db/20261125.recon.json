@@ -1,0 +1,3915 @@
+{
+  "schema": "spec-recon/1",
+  "generated_at": "2026-11-25T15:45:13+08:00",
+  "seed": 20261125,
+  "sample_size": 50,
+  "models": [
+    "22041211AC",
+    "23049RAD8C",
+    "23113RKC6C",
+    "24069RA21C",
+    "24117RK2CC",
+    "25053RT47C",
+    "2509FPN0BC",
+    "ADY-AL10",
+    "AMG-AN00",
+    "CHL-AN00",
+    "CLK-AN00",
+    "CMA-AN00",
+    "CMA-AN40",
+    "FNE-AN00",
+    "JLH-AN00",
+    "JUY-AL00",
+    "LE2125",
+    "LSA-AN00",
+    "MIX",
+    "NOP-AN00",
+    "NX679S",
+    "PEAM00",
+    "PERM00",
+    "PFGM00",
+    "PGT-AN00",
+    "PHJ110",
+    "PHW110",
+    "PJB110",
+    "PJY110",
+    "PKA110",
+    "PKB110",
+    "PNM-AN10",
+    "PPA-AL20",
+    "RMX3888",
+    "RMX5200",
+    "Redmi K30 Pro Zoom Edition",
+    "STG-AL00",
+    "V2001A",
+    "V2020CA",
+    "V2034A",
+    "V2048A",
+    "V2056A",
+    "V2123A",
+    "V2162A",
+    "V2230A",
+    "V2245A",
+    "V2353DA",
+    "V2426A",
+    "V2532A",
+    "VER-AN00"
+  ],
+  "sources": {
+    "phonedb": {
+      "source": "phonedb",
+      "title": "PhoneDB 机型规格页",
+      "license": "proprietary (PhoneDB 站点条款：内容归 PhoneDB，禁止再分发/批量镜像)",
+      "homepage": "https://phonedb.net/",
+      "collectable": true,
+      "notes": "POST index.php?m=device&s=list 搜索，再解析设备页文本；内容受版权保护，证据仅本地留存、不进发行物。",
+      "models": 50,
+      "identity_hits": 35,
+      "resolved": 35,
+      "resolved_with_spec": 35,
+      "field_hits": {
+        "display.physical.width_px": 35,
+        "display.physical.ppi": 35,
+        "soc.chipset": 35,
+        "soc.gpu": 20,
+        "display.physical.height_px": 35
+      },
+      "notes_hist": {
+        "ok": 35,
+        "model_not_found": 14,
+        "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>": 1
+      }
+    },
+    "device_faker_config": {
+      "source": "device_faker_config",
+      "title": "device_faker_config 模板库（dist/templates.toml 单文件 bundle）",
+      "license": "MIT",
+      "homepage": "https://github.com/Seyud/device_faker_config",
+      "collectable": true,
+      "notes": "MIT；只含身份字段，没有任何屏幕/SoC 数据。",
+      "models": 50,
+      "identity_hits": 22,
+      "resolved": 22,
+      "resolved_with_spec": 0,
+      "field_hits": {
+        "display.physical.width_px": 0,
+        "display.physical.ppi": 0,
+        "soc.chipset": 0,
+        "soc.gpu": 0
+      },
+      "notes_hist": {
+        "model_not_found": 28,
+        "identity_only": 22
+      }
+    },
+    "play_catalog": {
+      "source": "play_catalog",
+      "title": "Google Play supported_devices.csv",
+      "license": "Google 公开数据集（Play Console supported_devices.csv，仅身份字段）",
+      "homepage": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "collectable": false,
+      "notes": "UTF-16 CSV；给 model → marketing name，可补 identity，规格仍是 0%。",
+      "models": 50,
+      "identity_hits": 0,
+      "resolved": 0,
+      "resolved_with_spec": 0,
+      "field_hits": {
+        "display.physical.width_px": 0,
+        "display.physical.ppi": 0,
+        "soc.chipset": 0,
+        "soc.gpu": 0
+      },
+      "notes_hist": {
+        "payload_too_large>4000000": 50
+      }
+    },
+    "gsmarena": {
+      "source": "gsmarena",
+      "title": "GSMArena 规格页",
+      "license": "proprietary (GSMArena 站点条款：禁止抓取/再分发)",
+      "homepage": "https://www.gsmarena.com/",
+      "collectable": false,
+      "notes": "搜索页被 Cloudflare Turnstile 挡；自动化不可用（2026-11 实测）。",
+      "models": 50,
+      "identity_hits": 0,
+      "resolved": 0,
+      "resolved_with_spec": 0,
+      "field_hits": {
+        "display.physical.width_px": 0,
+        "display.physical.ppi": 0,
+        "soc.chipset": 0,
+        "soc.gpu": 0
+      },
+      "notes_hist": {
+        "bot_check:Turnstile check": 50
+      }
+    },
+    "devicespecifications": {
+      "source": "devicespecifications",
+      "title": "DeviceSpecifications 规格页",
+      "license": "proprietary (DeviceSpecifications 站点条款：禁止抓取/再分发)",
+      "homepage": "https://www.devicespecifications.com/",
+      "collectable": false,
+      "notes": "搜索页返回 JS 壳（服务端无结果）；自动化不可用（2026-11 实测）。",
+      "models": 50,
+      "identity_hits": 0,
+      "resolved": 0,
+      "resolved_with_spec": 0,
+      "field_hits": {
+        "display.physical.width_px": 0,
+        "display.physical.ppi": 0,
+        "soc.chipset": 0,
+        "soc.gpu": 0
+      },
+      "notes_hist": {
+        "js_gated_search": 50
+      }
+    },
+    "kimovil": {
+      "source": "kimovil",
+      "title": "Kimovil 规格页",
+      "license": "proprietary (Kimovil 站点条款：禁止抓取/再分发)",
+      "homepage": "https://www.kimovil.com/",
+      "collectable": false,
+      "notes": "Cloudflare 直接 403；自动化不可用（2026-11 实测）。",
+      "models": 50,
+      "identity_hits": 0,
+      "resolved": 0,
+      "resolved_with_spec": 0,
+      "field_hits": {
+        "display.physical.width_px": 0,
+        "display.physical.ppi": 0,
+        "soc.chipset": 0,
+        "soc.gpu": 0
+      },
+      "notes_hist": {
+        "http_403": 50
+      }
+    },
+    "wikipedia": {
+      "source": "wikipedia",
+      "title": "Wikipedia（MediaWiki API）",
+      "license": "CC BY-SA 4.0 (Wikipedia / MediaWiki API)",
+      "homepage": "https://en.wikipedia.org/",
+      "collectable": false,
+      "notes": "许可最干净，但机型条目稀疏、字段不规整；只作交叉核对补充。",
+      "models": 50,
+      "identity_hits": 0,
+      "resolved": 0,
+      "resolved_with_spec": 0,
+      "field_hits": {
+        "display.physical.width_px": 0,
+        "display.physical.ppi": 0,
+        "soc.chipset": 0,
+        "soc.gpu": 0
+      },
+      "notes_hist": {
+        "no_article": 37,
+        "no_article_match": 13
+      }
+    }
+  },
+  "records": [
+    {
+      "source": "phonedb",
+      "model": "22041211AC",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=20525",
+      "sha256": "967a890fbe3f50cc1865645435d01995060814a8057f4240ba8acfd05812a8f2"
+    },
+    {
+      "source": "phonedb",
+      "model": "23049RAD8C",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset",
+        "soc.gpu"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=21979",
+      "sha256": "c38c057a90e7a7c27b5cca27e34fe28e2442c6f1d93a03653d61b809bd940fab"
+    },
+    {
+      "source": "phonedb",
+      "model": "23113RKC6C",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset",
+        "soc.gpu"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=23255",
+      "sha256": "c3acafd75738df4e2dcb5fc62de6df708b6f5816cb48c6bf4dc47ee659b65426"
+    },
+    {
+      "source": "phonedb",
+      "model": "24069RA21C",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=24195",
+      "sha256": "701908f493d60183ace658c0774fd8d854bf36654654e5e5472bbc09e637d501"
+    },
+    {
+      "source": "phonedb",
+      "model": "24117RK2CC",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset",
+        "soc.gpu"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=24223",
+      "sha256": "e03f541d1fd031f4c57b312548263cec07133cce070aaac35cfcd77cb81b094d"
+    },
+    {
+      "source": "phonedb",
+      "model": "25053RT47C",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset",
+        "soc.gpu"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=24986",
+      "sha256": "ceea9653bed2ea83f466cad7b6dbcb4e25e78f1c71851cdd997373945ec3c772"
+    },
+    {
+      "source": "phonedb",
+      "model": "2509FPN0BC",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset",
+        "soc.gpu"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=25810",
+      "sha256": "37815d767c56eb223bfe24c7cc55210976d6d6e9696cea4cabb6a16473332973"
+    },
+    {
+      "source": "phonedb",
+      "model": "ADY-AL10",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset",
+        "soc.gpu"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=23770",
+      "sha256": "a4661b831217f01e06365246a6e12b77a1ea084e2b64e311e361e51d7cc13264"
+    },
+    {
+      "source": "phonedb",
+      "model": "AMG-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://phonedb.net/index.php?m=device&s=list",
+      "sha256": "e193ff6ca9363323f5cfcfd9803ca6df7a7bac1f4e31f228333d74ac7665f72e"
+    },
+    {
+      "source": "phonedb",
+      "model": "CHL-AN00",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset",
+        "soc.gpu"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=19613",
+      "sha256": "4494e9465af0c27934acb518840d91980003eb2cce0f22514baafe6a2a59fd31"
+    },
+    {
+      "source": "phonedb",
+      "model": "CLK-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://phonedb.net/index.php?m=device&s=list",
+      "sha256": "da62bdbd80f594502f3fb07d1bd64f18432b3bb992f216ab28091b6ff94eaa5c"
+    },
+    {
+      "source": "phonedb",
+      "model": "CMA-AN00",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset",
+        "soc.gpu"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=20323",
+      "sha256": "1f1d44e0a4d910841ca3fd4adea2815b0bc2d4c4a95600ef6d9ef201c8787d58"
+    },
+    {
+      "source": "phonedb",
+      "model": "CMA-AN40",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset",
+        "soc.gpu"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=20345",
+      "sha256": "0f36514c94fbf74b040b9631da9aca5939a24f955705d02c25510c8ade43dc3b"
+    },
+    {
+      "source": "phonedb",
+      "model": "FNE-AN00",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=20362",
+      "sha256": "a383d7ec056c4219b1d2009cb9d485625e7405ebf04f97de5b7d63f0b96aea2f"
+    },
+    {
+      "source": "phonedb",
+      "model": "JLH-AN00",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=18821",
+      "sha256": "aba51f36be63927ea38d2a260be8a08020cc5d8d3437f85fd41ed683d2518efc"
+    },
+    {
+      "source": "phonedb",
+      "model": "JUY-AL00",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=25605",
+      "sha256": "45421e525bee724530acf2d4f40c804f8dbf9f77335c75a987d7eb504010168d"
+    },
+    {
+      "source": "phonedb",
+      "model": "LE2125",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset",
+        "soc.gpu"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=18206",
+      "sha256": "8e11450dc2a0ced56277e36b5226fab2ee978620f22e3d5fda49aef5b1e92a78"
+    },
+    {
+      "source": "phonedb",
+      "model": "LSA-AN00",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset",
+        "soc.gpu"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=20331",
+      "sha256": "c4a04c0c92411ed36ad652fe7e098afa54475c6044045c7ab1ce9f5745ec3447"
+    },
+    {
+      "source": "phonedb",
+      "model": "MIX",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=25055",
+      "sha256": "2e713929bad5a0c8eb73cb3b4345b0cd2d186578a10a9ba6019bda0cf0f6f395"
+    },
+    {
+      "source": "phonedb",
+      "model": "NOP-AN00",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=17944",
+      "sha256": "f6941367aee28aacd139b9deef1599809473be48a97dddcb1ea90c0e39904f75"
+    },
+    {
+      "source": "phonedb",
+      "model": "NX679S",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset",
+        "soc.gpu"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=20456",
+      "sha256": "0b5aeadad549e530c6d9c9f51c95203b6d984be7784b450c676c89767c25b3cd"
+    },
+    {
+      "source": "phonedb",
+      "model": "PEAM00",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=18000",
+      "sha256": "97e77b4da425240dd8a3fe9db14252c372d62366eda25fa34f4a05766861e4c9"
+    },
+    {
+      "source": "phonedb",
+      "model": "PERM00",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=17996",
+      "sha256": "b3ecb684dd1394d9f9f21ceffea261cd510dcd3a94d99a06cd81d1a4e0a4264b"
+    },
+    {
+      "source": "phonedb",
+      "model": "PFGM00",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset",
+        "soc.gpu"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=19389",
+      "sha256": "6a79fed7bb907e8762fd95e9cb0312e1c3b436a18e9afbdcba6d6161081175b6"
+    },
+    {
+      "source": "phonedb",
+      "model": "PGT-AN00",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset",
+        "soc.gpu"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=22382",
+      "sha256": "acd6fed78e3f18aa19de52070905bff0793c1cfec0c84b19d72a7bf26128e2ee"
+    },
+    {
+      "source": "phonedb",
+      "model": "PHJ110",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset",
+        "soc.gpu"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=21496",
+      "sha256": "3ac7a2da4a0b991e434cbbf1cd44e2efd111487d97b22a41cb8a0622233aad53"
+    },
+    {
+      "source": "phonedb",
+      "model": "PHW110",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset",
+        "soc.gpu"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=22750",
+      "sha256": "c18e28de6f52cbda8a865ea2b45719d9988198b56c471b13f33cbe529845e0cf"
+    },
+    {
+      "source": "phonedb",
+      "model": "PJB110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://phonedb.net/index.php?m=device&s=list",
+      "sha256": "7ae27a9a0e61e2b6ebd2928bb257635cea4abe888b4354a180ac567edb0bcde7"
+    },
+    {
+      "source": "phonedb",
+      "model": "PJY110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://phonedb.net/index.php?m=device&s=list",
+      "sha256": "b539b74812682d27ce1d59a21db94ed1892a2f2770797dbe65cc9e00b74664a0"
+    },
+    {
+      "source": "phonedb",
+      "model": "PKA110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://phonedb.net/index.php?m=device&s=list",
+      "sha256": "c832865fd630d908d3a0507addfad0bc006c69a61666976a3a22d050008a7ba5"
+    },
+    {
+      "source": "phonedb",
+      "model": "PKB110",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset",
+        "soc.gpu"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=24311",
+      "sha256": "6f16d1db6f7a433635a0b50d3fdff2f3598a7430243fcae6695995b5b8dd1e5b"
+    },
+    {
+      "source": "phonedb",
+      "model": "PNM-AN10",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://phonedb.net/index.php?m=device&s=list",
+      "sha256": "3d76fdd8e50fa0ca7ba5be579e3236a11d73e5ba4633827a5fb3306a6a64c145"
+    },
+    {
+      "source": "phonedb",
+      "model": "PPA-AL20",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=17932",
+      "sha256": "740cf466b652bb3b72e5748d6e3ea8cfafeb51e2533054ebf23bd72f76ae889f"
+    },
+    {
+      "source": "phonedb",
+      "model": "RMX3888",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://phonedb.net/index.php?m=device&s=list",
+      "sha256": "1056ebcd5cd8dac9f0e9d6f9dedb7702898776bc0c561c7e211e844d42144a42"
+    },
+    {
+      "source": "phonedb",
+      "model": "RMX5200",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://phonedb.net/index.php?m=device&s=list",
+      "sha256": "dafb396640ea0aa2e973d787e6af1185df4ba3481eaacccf6c5637070f91b065"
+    },
+    {
+      "source": "phonedb",
+      "model": "Redmi K30 Pro Zoom Edition",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://phonedb.net/index.php?m=device&s=list",
+      "sha256": "75b01175c18c7b070770f6ae932a07cdaa14133888f1e106e2fd95c8287e9875"
+    },
+    {
+      "source": "phonedb",
+      "model": "STG-AL00",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset",
+        "soc.gpu"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=22394",
+      "sha256": "bde86e0bb5c7fe7abb90eefae0f2012b6bb30bd5e3b2690cc310ff940d090b32"
+    },
+    {
+      "source": "phonedb",
+      "model": "V2001A",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=17302",
+      "sha256": "92ea90ef37ea9aabe32ba82375c90a70d7f8cd299262d2bdc10178e4c622be3e"
+    },
+    {
+      "source": "phonedb",
+      "model": "V2020CA",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=17374",
+      "sha256": "74494fc0e0b120fa01a4ab1573dc37870a4200d1d0990587e323053cd23bc34e"
+    },
+    {
+      "source": "phonedb",
+      "model": "V2034A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://phonedb.net/index.php?m=device&s=list",
+      "sha256": "e4631690650baf6cfd743f4c7ad0d02c50d06691c33dabd5c7abdd343f82dd66"
+    },
+    {
+      "source": "phonedb",
+      "model": "V2048A",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=19357",
+      "sha256": "ae43cfdcd45734f9c764a22c95eb28016cab18555fe35ec4f79136bf3f7cf938"
+    },
+    {
+      "source": "phonedb",
+      "model": "V2056A",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset",
+        "soc.gpu"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=19406",
+      "sha256": "873f628cd5ddb8a61fdeb94b430bf3e0ad5ec45639160f9a1791f21e8bff6bcb"
+    },
+    {
+      "source": "phonedb",
+      "model": "V2123A",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=19919",
+      "sha256": "58b1bca39d8f7bf9d0eecf32c44141d3d5f5bcb43647c1ba9a15f6f03f3380a9"
+    },
+    {
+      "source": "phonedb",
+      "model": "V2162A",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset",
+        "soc.gpu"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=20118",
+      "sha256": "c10facfa81ad7fd0164be5fbf7f27b4718e6d797cbd065b7175f4d70504132b2"
+    },
+    {
+      "source": "phonedb",
+      "model": "V2230A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>",
+      "ref": "https://phonedb.net/index.php?m=device&id=21772",
+      "sha256": null
+    },
+    {
+      "source": "phonedb",
+      "model": "V2245A",
+      "resolved": true,
+      "spec_fields": [
+        "display.physical.width_px",
+        "display.physical.height_px",
+        "display.physical.ppi",
+        "soc.chipset"
+      ],
+      "identity": true,
+      "note": "ok",
+      "ref": "https://phonedb.net/index.php?m=device&id=22334",
+      "sha256": "e230bef9b7c80f52a3fcd93a4af5f27f74be7a833fbcbf3dd605b008e421480c"
+    },
+    {
+      "source": "phonedb",
+      "model": "V2353DA",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://phonedb.net/index.php?m=device&s=list",
+      "sha256": "48910fef896c8a8dfd5f021ffa74c67d36750ff5a3eeeaef16e09420f9ba3ba5"
+    },
+    {
+      "source": "phonedb",
+      "model": "V2426A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://phonedb.net/index.php?m=device&s=list",
+      "sha256": "cad43803d05c4676e0528be4793ec0e1f0a095d1e873380fbb39295cae4001e2"
+    },
+    {
+      "source": "phonedb",
+      "model": "V2532A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://phonedb.net/index.php?m=device&s=list",
+      "sha256": "123333391bfcfa4802bc7a44617cf9023491a0fa51f2ccc3f9635167ec85d158"
+    },
+    {
+      "source": "phonedb",
+      "model": "VER-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://phonedb.net/index.php?m=device&s=list",
+      "sha256": "ec43fa642e9d7d0ea7b6b7d29b005333e1a99cefabb61079e0681307644e662b"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "22041211AC",
+      "resolved": true,
+      "spec_fields": [],
+      "identity": true,
+      "note": "identity_only",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "23049RAD8C",
+      "resolved": true,
+      "spec_fields": [],
+      "identity": true,
+      "note": "identity_only",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "23113RKC6C",
+      "resolved": true,
+      "spec_fields": [],
+      "identity": true,
+      "note": "identity_only",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "24069RA21C",
+      "resolved": true,
+      "spec_fields": [],
+      "identity": true,
+      "note": "identity_only",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "24117RK2CC",
+      "resolved": true,
+      "spec_fields": [],
+      "identity": true,
+      "note": "identity_only",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "25053RT47C",
+      "resolved": true,
+      "spec_fields": [],
+      "identity": true,
+      "note": "identity_only",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "2509FPN0BC",
+      "resolved": true,
+      "spec_fields": [],
+      "identity": true,
+      "note": "identity_only",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "ADY-AL10",
+      "resolved": true,
+      "spec_fields": [],
+      "identity": true,
+      "note": "identity_only",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "AMG-AN00",
+      "resolved": true,
+      "spec_fields": [],
+      "identity": true,
+      "note": "identity_only",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "CHL-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "CLK-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "CMA-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "CMA-AN40",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "FNE-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "JLH-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "JUY-AL00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "LE2125",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "LSA-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "MIX",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "NOP-AN00",
+      "resolved": true,
+      "spec_fields": [],
+      "identity": true,
+      "note": "identity_only",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "NX679S",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "PEAM00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "PERM00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "PFGM00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "PGT-AN00",
+      "resolved": true,
+      "spec_fields": [],
+      "identity": true,
+      "note": "identity_only",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "PHJ110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "PHW110",
+      "resolved": true,
+      "spec_fields": [],
+      "identity": true,
+      "note": "identity_only",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "PJB110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "PJY110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "PKA110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "PKB110",
+      "resolved": true,
+      "spec_fields": [],
+      "identity": true,
+      "note": "identity_only",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "PNM-AN10",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "PPA-AL20",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "RMX3888",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "RMX5200",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "Redmi K30 Pro Zoom Edition",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "STG-AL00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "V2001A",
+      "resolved": true,
+      "spec_fields": [],
+      "identity": true,
+      "note": "identity_only",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "V2020CA",
+      "resolved": true,
+      "spec_fields": [],
+      "identity": true,
+      "note": "identity_only",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "V2034A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "V2048A",
+      "resolved": true,
+      "spec_fields": [],
+      "identity": true,
+      "note": "identity_only",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "V2056A",
+      "resolved": true,
+      "spec_fields": [],
+      "identity": true,
+      "note": "identity_only",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "V2123A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "V2162A",
+      "resolved": true,
+      "spec_fields": [],
+      "identity": true,
+      "note": "identity_only",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "V2230A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "V2245A",
+      "resolved": true,
+      "spec_fields": [],
+      "identity": true,
+      "note": "identity_only",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "V2353DA",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "model_not_found",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "V2426A",
+      "resolved": true,
+      "spec_fields": [],
+      "identity": true,
+      "note": "identity_only",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "V2532A",
+      "resolved": true,
+      "spec_fields": [],
+      "identity": true,
+      "note": "identity_only",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "device_faker_config",
+      "model": "VER-AN00",
+      "resolved": true,
+      "spec_fields": [],
+      "identity": true,
+      "note": "identity_only",
+      "ref": "https://raw.githubusercontent.com/Seyud/device_faker_config/main/dist/templates.toml",
+      "sha256": "37e182c13816ac4340deaf75d3db058cede1040854d056ea746a3e72c54443f3"
+    },
+    {
+      "source": "play_catalog",
+      "model": "22041211AC",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "23049RAD8C",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "23113RKC6C",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "24069RA21C",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "24117RK2CC",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "25053RT47C",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "2509FPN0BC",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "ADY-AL10",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "AMG-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "CHL-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "CLK-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "CMA-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "CMA-AN40",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "FNE-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "JLH-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "JUY-AL00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "LE2125",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "LSA-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "MIX",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "NOP-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "NX679S",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "PEAM00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "PERM00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "PFGM00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "PGT-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "PHJ110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "PHW110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "PJB110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "PJY110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "PKA110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "PKB110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "PNM-AN10",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "PPA-AL20",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "RMX3888",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "RMX5200",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "Redmi K30 Pro Zoom Edition",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "STG-AL00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "V2001A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "V2020CA",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "V2034A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "V2048A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "V2056A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "V2123A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "V2162A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "V2230A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "V2245A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "V2353DA",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "V2426A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "V2532A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "play_catalog",
+      "model": "VER-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "payload_too_large>4000000",
+      "ref": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "sha256": null
+    },
+    {
+      "source": "gsmarena",
+      "model": "22041211AC",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=22041211AC",
+      "sha256": "d35baead18ccba8d08c931b9d7ed00313edc65cdd62107af85acb17f1ddb5d62"
+    },
+    {
+      "source": "gsmarena",
+      "model": "23049RAD8C",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=23049RAD8C",
+      "sha256": "66747386ea30f7314c0082b7e55f3cce47469c824ea34e602646b731cc81d76f"
+    },
+    {
+      "source": "gsmarena",
+      "model": "23113RKC6C",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=23113RKC6C",
+      "sha256": "a729a4239947f84513b047e83d074ae361c907aeae9d94c8d826bc9c6380b4f5"
+    },
+    {
+      "source": "gsmarena",
+      "model": "24069RA21C",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=24069RA21C",
+      "sha256": "4c9dadd8e727a623eaf5b3989b2d7042300715902f50f58d1741532758b123c5"
+    },
+    {
+      "source": "gsmarena",
+      "model": "24117RK2CC",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=24117RK2CC",
+      "sha256": "715236623ebf016287f7774327df4d83ae5837c9351612cc5ac25949ab6e3e11"
+    },
+    {
+      "source": "gsmarena",
+      "model": "25053RT47C",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=25053RT47C",
+      "sha256": "cc655d952abf37bfcfe3120df7ea29b05de7e0323a68f3897c36368b6b58ffe8"
+    },
+    {
+      "source": "gsmarena",
+      "model": "2509FPN0BC",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=2509FPN0BC",
+      "sha256": "42f53d7c04dfbcd524f4f3d11ff78ed419f5a0b010e8c98e73493da4afdea95f"
+    },
+    {
+      "source": "gsmarena",
+      "model": "ADY-AL10",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=ADY-AL10",
+      "sha256": "f3e9563b2e0dbaabcac5963dbf8ee60404a6f2acd44dbafd8954833ead52994f"
+    },
+    {
+      "source": "gsmarena",
+      "model": "AMG-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=AMG-AN00",
+      "sha256": "d57acb471b26eebdec06d9ae8de62db2f2f344d6ba7123cc0281dc9eed1d1eb5"
+    },
+    {
+      "source": "gsmarena",
+      "model": "CHL-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=CHL-AN00",
+      "sha256": "25a6f7506cdc8becde09e788877c29ccc8497b93cd72cc60456486f77965b42e"
+    },
+    {
+      "source": "gsmarena",
+      "model": "CLK-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=CLK-AN00",
+      "sha256": "21a7da82d5730638bb944dded69d8c671119e5f7bec5d48114241ef3bac3438f"
+    },
+    {
+      "source": "gsmarena",
+      "model": "CMA-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=CMA-AN00",
+      "sha256": "036c2314e390b2fac08796b455f493a0e1d593abcbc9c691f8104aef9ba20cea"
+    },
+    {
+      "source": "gsmarena",
+      "model": "CMA-AN40",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=CMA-AN40",
+      "sha256": "a0277ed2c861a5227f079d768d62114c9e25ab40dadbb1dbfeda919b6fe0ed83"
+    },
+    {
+      "source": "gsmarena",
+      "model": "FNE-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=FNE-AN00",
+      "sha256": "3a51ffbaeae01e5a563c9c24d9d8546e3f9208deee5496fe7fb22aa75a1b2662"
+    },
+    {
+      "source": "gsmarena",
+      "model": "JLH-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=JLH-AN00",
+      "sha256": "fa06fa85d9c15b913c09d7da8f9f595328f94f0ceb934d5c3a5e7bf911b6629b"
+    },
+    {
+      "source": "gsmarena",
+      "model": "JUY-AL00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=JUY-AL00",
+      "sha256": "0a4ad5f57fad7b35b502b5f1f49616aac9330314ff713a2d104752f663b5586a"
+    },
+    {
+      "source": "gsmarena",
+      "model": "LE2125",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=LE2125",
+      "sha256": "6a20ef77b08433ca0060ebe73b015dc703551ae436c0cc14f3f0b4bce4609667"
+    },
+    {
+      "source": "gsmarena",
+      "model": "LSA-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=LSA-AN00",
+      "sha256": "f7d2dbd8e50ce3d5518ab91dd85040c90b8051ab87f826549dfd08d93a97f244"
+    },
+    {
+      "source": "gsmarena",
+      "model": "MIX",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=MIX",
+      "sha256": "34906b39bc769109a5dcc7550d742ff314bc318d6c117ec3d5b01baf346678ca"
+    },
+    {
+      "source": "gsmarena",
+      "model": "NOP-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=NOP-AN00",
+      "sha256": "0d9a39102622e1b5a5464ad3b068394b8c02a3e7b36ac81a59deb7b326d0033a"
+    },
+    {
+      "source": "gsmarena",
+      "model": "NX679S",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=NX679S",
+      "sha256": "ac7a3ed9cde0a48285c40e74b92bf0f08cad3c20ae43b5c4fe9f0d446cb759da"
+    },
+    {
+      "source": "gsmarena",
+      "model": "PEAM00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=PEAM00",
+      "sha256": "f8660bafbcdaa978854d6a8b5ed56f383c7c9bd625ee9507466be78d75ad5dae"
+    },
+    {
+      "source": "gsmarena",
+      "model": "PERM00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=PERM00",
+      "sha256": "7bd43ebaeb312b6a3132e3d78f26392ae8343f54aee82d0524201cb7db378fcd"
+    },
+    {
+      "source": "gsmarena",
+      "model": "PFGM00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=PFGM00",
+      "sha256": "3ac35348a136f2103f9a2adb5230bf2d9c27ea94b3035ffa9d1f9fdf1a08b09b"
+    },
+    {
+      "source": "gsmarena",
+      "model": "PGT-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=PGT-AN00",
+      "sha256": "857a07d5076728862da328a244c26c612332cc0e0ec37fcd76572bc4800aec1b"
+    },
+    {
+      "source": "gsmarena",
+      "model": "PHJ110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=PHJ110",
+      "sha256": "a868a66e4817de582a5afeb58aa252ddab86f88b49c836611bd2c5db72f57e0d"
+    },
+    {
+      "source": "gsmarena",
+      "model": "PHW110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=PHW110",
+      "sha256": "a983fc0528e0efa9a777c0f0afc544d743571f7f0aad5264cd1d1dfa82695a53"
+    },
+    {
+      "source": "gsmarena",
+      "model": "PJB110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=PJB110",
+      "sha256": "38083e2727ab24bef36f29a78c90a43e0ae541e5ad3242c7be475211c6ff6de6"
+    },
+    {
+      "source": "gsmarena",
+      "model": "PJY110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=PJY110",
+      "sha256": "366281b53c7ecc63176f25b4a89de9bd4fafe546b9a8c408c9ea69216fc38b11"
+    },
+    {
+      "source": "gsmarena",
+      "model": "PKA110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=PKA110",
+      "sha256": "523e3685548d9b1f8da22f9799e37b2ff4159967aeed40b2d080cbd88779fc87"
+    },
+    {
+      "source": "gsmarena",
+      "model": "PKB110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=PKB110",
+      "sha256": "0c49ed12c7a9278499586c2b20d62497d3ded600684e001efb074b40f401e50b"
+    },
+    {
+      "source": "gsmarena",
+      "model": "PNM-AN10",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=PNM-AN10",
+      "sha256": "1194e3ab881faea5de0d494f2e026f290bee371a4e185afd3b25520e4b4ef414"
+    },
+    {
+      "source": "gsmarena",
+      "model": "PPA-AL20",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=PPA-AL20",
+      "sha256": "f58f1fecabd22372d6a82ec9e98d0541dcb2baa039f4003c5b1f07b5f40d0f78"
+    },
+    {
+      "source": "gsmarena",
+      "model": "RMX3888",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=RMX3888",
+      "sha256": "1fb367dba6d3a57c4c762a815292c2615284ec4fa53b3a99f4fc32def620cd3c"
+    },
+    {
+      "source": "gsmarena",
+      "model": "RMX5200",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=RMX5200",
+      "sha256": "5676a052af86cc49612811344a2b012157d2f3834df8f7ba02845c86fc75e337"
+    },
+    {
+      "source": "gsmarena",
+      "model": "Redmi K30 Pro Zoom Edition",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=Redmi+K30+Pro+Zoom+Edition",
+      "sha256": "6622b8bcb1e5e356314a11e882b2e7113d0838f91317b4a9bc1b48916c081c16"
+    },
+    {
+      "source": "gsmarena",
+      "model": "STG-AL00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=STG-AL00",
+      "sha256": "66825e5d978b07bd7e3a965ea79fc2e501bb615c5eca2a4a041419ce1a32754b"
+    },
+    {
+      "source": "gsmarena",
+      "model": "V2001A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=V2001A",
+      "sha256": "8affffc74449bbec9fbc8853935dadaedbf3685dd79d4ca05e8e0c1cbc07ea02"
+    },
+    {
+      "source": "gsmarena",
+      "model": "V2020CA",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=V2020CA",
+      "sha256": "cc513911ba2ef31ae7c8c899af93e0827d7bf5dee877396c123eb737ee259a9e"
+    },
+    {
+      "source": "gsmarena",
+      "model": "V2034A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=V2034A",
+      "sha256": "c107a00ed05eb4872599e738d1d22bdd991496aa6b1ed7bc025df67c3c1439af"
+    },
+    {
+      "source": "gsmarena",
+      "model": "V2048A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=V2048A",
+      "sha256": "17cebf40650bda7f96b96badadbbd1b7aafec960f396b33ac51abe6671bc7dc7"
+    },
+    {
+      "source": "gsmarena",
+      "model": "V2056A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=V2056A",
+      "sha256": "22efaabb93c6bcd7f7108c9d17b487c6f764c8085159b0688d1d861000331a67"
+    },
+    {
+      "source": "gsmarena",
+      "model": "V2123A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=V2123A",
+      "sha256": "020be8f2b951e90c8d8b78b276416eda9f28d671227b3a2c8a8636f029667b64"
+    },
+    {
+      "source": "gsmarena",
+      "model": "V2162A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=V2162A",
+      "sha256": "9d270281d4f8b3557450fd1440a0ce6df36dc8ede2f9925473c05eea648b2e07"
+    },
+    {
+      "source": "gsmarena",
+      "model": "V2230A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=V2230A",
+      "sha256": "dc99c2b9f93f961df194b75d50ef6e6c6e5b32644b7a1fc205a7a323f87f7925"
+    },
+    {
+      "source": "gsmarena",
+      "model": "V2245A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=V2245A",
+      "sha256": "c7590d2a3fe2553a1469b825bb13a81888e4f0d5ac655eea3786833f51f0915b"
+    },
+    {
+      "source": "gsmarena",
+      "model": "V2353DA",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=V2353DA",
+      "sha256": "c655615da3103ddde871455d1c8bd47c6286b71012393b7a288efffed274fbf9"
+    },
+    {
+      "source": "gsmarena",
+      "model": "V2426A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=V2426A",
+      "sha256": "68a9147be278808b9c8a2f364a2cbdc2f69bff2394df377372927b6400a2f9f3"
+    },
+    {
+      "source": "gsmarena",
+      "model": "V2532A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=V2532A",
+      "sha256": "b8c9c4155e1462385bffc973123bc1b79447ea20d99b7c895941878e28ab4bfb"
+    },
+    {
+      "source": "gsmarena",
+      "model": "VER-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "bot_check:Turnstile check",
+      "ref": "https://www.gsmarena.com/res.php3?sSearch=VER-AN00",
+      "sha256": "0c852aaa9768655559f1a5bddbc15779e68c7c98b1079ce0293b8a5981e81e27"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "22041211AC",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=22041211AC",
+      "sha256": "a5dbb0ab8e9998c71925fc315c83911d6493e43fe0856f302df52b2178dbe58c"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "23049RAD8C",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=23049RAD8C",
+      "sha256": "c7a2fee4c1d58b4d31deb898510e95f45ab39ed02e1fa58ed6c8ccd8d45568c6"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "23113RKC6C",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=23113RKC6C",
+      "sha256": "d5082fff1902525b4414a3dbd1f8e84759e2c37573ee5fda7d28f1b697079377"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "24069RA21C",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=24069RA21C",
+      "sha256": "79c626f938839d70acd42ad1772c56b999dc4a16451925f22ee2caebbb38f4e3"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "24117RK2CC",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=24117RK2CC",
+      "sha256": "4d2d9c1fe2aa6378aca0e3ef32cb85496a79f4fd0749a329fa87a2a608fbfd7c"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "25053RT47C",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=25053RT47C",
+      "sha256": "a7d44d6f3c280f1a3a3fbded2df34ba33bb31198855a060d29e0e254f9386213"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "2509FPN0BC",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=2509FPN0BC",
+      "sha256": "d946f8355cfa9eebb0fd82315d6ae404839bd623b880d0aac133d61ef7b1b474"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "ADY-AL10",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=ADY-AL10",
+      "sha256": "33e16e207f42cd8227b9000c8d6a1fb0f4ee659806adf2383f962ae124094723"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "AMG-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=AMG-AN00",
+      "sha256": "120eca2e412838a045a40d800ff713952416067b9bc979c64cade20e6df85fc9"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "CHL-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=CHL-AN00",
+      "sha256": "cf226d2d76db15a69a50171ad3957400261a8c9e428bd7d1ece81240211bc1e7"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "CLK-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=CLK-AN00",
+      "sha256": "997bbef0d4378823b2d9e15117a4a13559ca883e1177f789fa62dfaa39490eda"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "CMA-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=CMA-AN00",
+      "sha256": "26ac63a9bfbf5fa17e222b57de19ce08d99d3a4fbdb1a217674574f0316fa6e4"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "CMA-AN40",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=CMA-AN40",
+      "sha256": "7f50491234aeafd47cc7e001fda485dc7be310e51c16719608e142723972dbec"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "FNE-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=FNE-AN00",
+      "sha256": "e7b2dc56fcbf3fb4b8034bef43103f9e5590770ecdb7c0c22e3720005c4e74af"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "JLH-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=JLH-AN00",
+      "sha256": "a2c9490161c913d5703fbebd14c1027bd5564a84ef481d4011eb85914fc3c6d5"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "JUY-AL00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=JUY-AL00",
+      "sha256": "c81540ec51cadf8e59ccbadbdcd89827424f9642d769bfeabc716d69c870df09"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "LE2125",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=LE2125",
+      "sha256": "13a96b69daa8ba1245e0c72c0f0243496b3a93a8008f5acdaab1a66102787c5b"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "LSA-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=LSA-AN00",
+      "sha256": "639d67b7b0db868e1fe444f2ab2ad6a1a0bdaa260e9ff9055743bfbfec0c254a"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "MIX",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=MIX",
+      "sha256": "1bded97b6be7f769bacabf1c9427a329ab0eb0d2ba6d93b0e80bd83a8986bcaf"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "NOP-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=NOP-AN00",
+      "sha256": "3ec27645fa6a2d2738281044b61612cbec85c84c14d1f1ac6a857db0c115afb4"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "NX679S",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=NX679S",
+      "sha256": "b041deeb38cb729b0888fe4473e4137c9de146cc7b748c137a0755075eb3a5c0"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "PEAM00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=PEAM00",
+      "sha256": "19cf4741f73585c347a89853059b8b0cde3ff782a633f50814b0c454be472dd6"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "PERM00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=PERM00",
+      "sha256": "33c884a6d1ba382fb23949e373d48319811cda912d3f49946191667db74addd8"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "PFGM00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=PFGM00",
+      "sha256": "a2ef76dc37419df0caf21a0f2155a5ac9cfd17add5320b0b352925ef5eb6974a"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "PGT-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=PGT-AN00",
+      "sha256": "2d0515931dbdbaa7285f7edf831417fc02bb6c82348a182a8bb61a72ed5c0a2c"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "PHJ110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=PHJ110",
+      "sha256": "6364194f52c0ce55946ed97259e83464dbc519a48471ac5a597cb51a48a22008"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "PHW110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=PHW110",
+      "sha256": "1f748b0703ff1a0a3a9794b3213d6d7c85a32df67639d115432de02efee1dcba"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "PJB110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=PJB110",
+      "sha256": "95b73ef5a8c3f7c62dc57b59db3e8c973bf5d04b6ee73b8f98fae9fd68637c6b"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "PJY110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=PJY110",
+      "sha256": "fec6fc93a344ec2cefd050099bd8a2ef4ed83e10aefa2f5c0deda721d6808026"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "PKA110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=PKA110",
+      "sha256": "bd26750c9e1c09149a507b42c309019b6dd4c452441a31644aca74b7b5cf7264"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "PKB110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=PKB110",
+      "sha256": "1ce35cab9043a8919b55e68b781734361b907927ac65cb87ea8eb43ca21c985f"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "PNM-AN10",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=PNM-AN10",
+      "sha256": "409f646543854eb1154ee403d3a9160071cef3c73fed2f8ccee43fea772fa975"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "PPA-AL20",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=PPA-AL20",
+      "sha256": "f9098afdf0515b4edae8054ed64c110b8f07fe9aa93712bab7442fe55a265f16"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "RMX3888",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=RMX3888",
+      "sha256": "885fda3c3caa3167f41eecb3d3b6c1a59bc0ceb73a7918941a3102582c615b37"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "RMX5200",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=RMX5200",
+      "sha256": "61616cad20bb17414e1df4e4979d2c79760b5d3abee79b9359bd60464c89553c"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "Redmi K30 Pro Zoom Edition",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=Redmi+K30+Pro+Zoom+Edition",
+      "sha256": "0027ff929c3fd8d88b5bf7cc404d87126b77157e4ccd009ec37f70702307faed"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "STG-AL00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=STG-AL00",
+      "sha256": "f09266b01e7f25b8090654f3231435957dd456b45921e2cfa709b9a8f10939c5"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "V2001A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=V2001A",
+      "sha256": "feae678efe30803b8560da4ecab763b399a3f4d1e308e4ac9cdb1ab2f011ffad"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "V2020CA",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=V2020CA",
+      "sha256": "13451359a0e4be56a0dee433b4112d5ab3ee799df2acee70d4ed7baeb0b8a45d"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "V2034A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=V2034A",
+      "sha256": "70c724f9dc7c10498764737a61a3b9a768cefcba990f4ef1090f5d2c16eb0b5d"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "V2048A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=V2048A",
+      "sha256": "70d358c4da947e3b92639a46307049b5869a132fa80b4a5433252a2c39c94b80"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "V2056A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=V2056A",
+      "sha256": "5fbaf1283413cad51c0f616cf8b3741d86286894d82bae3c03e782f6e9cb84a3"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "V2123A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=V2123A",
+      "sha256": "3da4ce9b4d250d4069d43072cdd237afac2701ea78b542f27e78330b54558a8f"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "V2162A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=V2162A",
+      "sha256": "e5a0b53f5547ef6b617c8a6cf3345b0579080fbfd06db408263f4bc532e07936"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "V2230A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=V2230A",
+      "sha256": "011a6a5cdb98b8535a6ee61fec7359ce3ccf825eb8faf0bb6fdcc878a5062566"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "V2245A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=V2245A",
+      "sha256": "e088aff08a5d897f87fc4639d2ca86a89ff66de096b58026e1cd6334a554bb48"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "V2353DA",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=V2353DA",
+      "sha256": "4a48cee6dd5c4500253880a3940e82f65ff576c528e885378215c951aaebe2e9"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "V2426A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=V2426A",
+      "sha256": "e22f875a0b9e825fa000712acbf82c34879cd537e9676e15d279d639a2a83f0f"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "V2532A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=V2532A",
+      "sha256": "0239dd02503d312e0dc1096901d6325da9a68cbaacb18b8936163313508817c4"
+    },
+    {
+      "source": "devicespecifications",
+      "model": "VER-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "js_gated_search",
+      "ref": "https://www.devicespecifications.com/en/search?q=VER-AN00",
+      "sha256": "ee032a5a84a369d5373886caa9b182ea0cab03abbb41c6bb402ff4e9ba89f488"
+    },
+    {
+      "source": "kimovil",
+      "model": "22041211AC",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-Redmi+K50",
+      "sha256": "1d30d44332da626ca06773f537608ec8ceaee5ec715977d1a284e17d6b38ba74"
+    },
+    {
+      "source": "kimovil",
+      "model": "23049RAD8C",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-Redmi+Note+12+Turbo",
+      "sha256": "514101e08fc39007edd278f4bfb52a002e5f1b12db8152b45d32af2ba8a707dc"
+    },
+    {
+      "source": "kimovil",
+      "model": "23113RKC6C",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-Redmi+K70",
+      "sha256": "33ca794d28f312e69110f2f03bb2bd42d41b315fefb26914fd732c03b4d4126e"
+    },
+    {
+      "source": "kimovil",
+      "model": "24069RA21C",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-Redmi+Turbo+3",
+      "sha256": "97fe9d3fde42f53838b5f368f3e944f6fdb1f446179eb078c7e2a2b31ef7d50d"
+    },
+    {
+      "source": "kimovil",
+      "model": "24117RK2CC",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-REDMI+K80",
+      "sha256": "44c3184620e557707a01318f6d0deea9a1603587fe5c48a5290dc738138d16ff"
+    },
+    {
+      "source": "kimovil",
+      "model": "25053RT47C",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-REDMI+Turbo+4+Pro",
+      "sha256": "cf69b4e7c6f9656559e3ac11fb9040f041d1bf8c6c8f120840892a98ce97d61e"
+    },
+    {
+      "source": "kimovil",
+      "model": "2509FPN0BC",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-Xiaomi+17+Pro+Max",
+      "sha256": "4e3e06dd16c08a76ebbe47b6be1b70eea64178ce9308b2a81a9bd71f654ca77b"
+    },
+    {
+      "source": "kimovil",
+      "model": "ADY-AL10",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-HUAWEI+Pura+70",
+      "sha256": "ffb5f5ae1783fa0625047e45b1e741d543a88ea74c4baa72f728a68cf8c7aedf"
+    },
+    {
+      "source": "kimovil",
+      "model": "AMG-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-HONOR+GT",
+      "sha256": "688dddc43ddc58ba0eeb90e089db4add40cded1c09a0d2e0d70631c18dd319d7"
+    },
+    {
+      "source": "kimovil",
+      "model": "CHL-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-CHL-AN00",
+      "sha256": "f0d9b58b54827f65520f5c46764419d621d212fcfe7b4f099db488d6da2afe04"
+    },
+    {
+      "source": "kimovil",
+      "model": "CLK-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-CLK-AN00",
+      "sha256": "cd1cb188dd7c6ca0ae553be2747ff610f190ad1d42fc023b24d45a2b09ec78a0"
+    },
+    {
+      "source": "kimovil",
+      "model": "CMA-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-CMA-AN00",
+      "sha256": "689486bf91b03ed0497b30dbd3c24dac07b7270d5fa59c2e8effc133368f7c57"
+    },
+    {
+      "source": "kimovil",
+      "model": "CMA-AN40",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-CMA-AN40",
+      "sha256": "b412fdd6cf9391c4eb3e651abb9993b743ecf92bf1697a0aaab74427c9d0a97c"
+    },
+    {
+      "source": "kimovil",
+      "model": "FNE-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-FNE-AN00",
+      "sha256": "12a6cb1281bf2af070e17cf97f00891f2f6aae5816e3bcb34692f4b7c8f4f1ac"
+    },
+    {
+      "source": "kimovil",
+      "model": "JLH-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-JLH-AN00",
+      "sha256": "36bcf4b5ea8f6ff290830d477ec7552568836f9c8c86b91f0caadfdbe03cfc50"
+    },
+    {
+      "source": "kimovil",
+      "model": "JUY-AL00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-JUY-AL00",
+      "sha256": "c8b1a55856033256feaebd5a3637b7b2445ae964c4bcf9eb2d62e60de788f6de"
+    },
+    {
+      "source": "kimovil",
+      "model": "LE2125",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-LE2125",
+      "sha256": "ffa367e64dca7249b2131a69644b631d1b010771185c92131c1dc749f60ccb5a"
+    },
+    {
+      "source": "kimovil",
+      "model": "LSA-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-LSA-AN00",
+      "sha256": "0dcfda0cafb6343cd7d47e5b539d1fc83a1241698363fab80bddf91668842eb9"
+    },
+    {
+      "source": "kimovil",
+      "model": "MIX",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-MIX",
+      "sha256": "6f74426bbd51b1cdb6c6204abf73e60dc33e0f46970490b899675d586af22a81"
+    },
+    {
+      "source": "kimovil",
+      "model": "NOP-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-HUAWEI+Mate+40+Pro%2B",
+      "sha256": "7f597d7df8734837c4586f6a8f4484d747e394702bd8cb35913c9eb14e087ffb"
+    },
+    {
+      "source": "kimovil",
+      "model": "NX679S",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-NX679S",
+      "sha256": "d304d52cdd15933d81220121c4cad72d4e386e3f40248c815d499a319d852141"
+    },
+    {
+      "source": "kimovil",
+      "model": "PEAM00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-PEAM00",
+      "sha256": "8e0e9208d469365623e0ee704cb5100d10ce2186e933dedc518e07e84cc60368"
+    },
+    {
+      "source": "kimovil",
+      "model": "PERM00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-PERM00",
+      "sha256": "d22694446cb43acaa42b51c1200c12d5d518e061a9bc011c21951c6ef56add11"
+    },
+    {
+      "source": "kimovil",
+      "model": "PFGM00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-PFGM00",
+      "sha256": "22458e50acbb9ad44295205c0f3d29bb5befcff91e7a82330bed2221ca5b9704"
+    },
+    {
+      "source": "kimovil",
+      "model": "PGT-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-HONOR+Magic+5",
+      "sha256": "065a4c28ffdff911aebe50f4cd9d08623ba995d5ff0168177f945307e74618d6"
+    },
+    {
+      "source": "kimovil",
+      "model": "PHJ110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-PHJ110",
+      "sha256": "2725b8231d428cbd067d75c07b0712843c69348edb4b6e8158933ed592efff04"
+    },
+    {
+      "source": "kimovil",
+      "model": "PHW110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-OPPO+Reno+10",
+      "sha256": "bf04af01cda03642b2ba31a07510879c0733309bf5db72763519cc884760728a"
+    },
+    {
+      "source": "kimovil",
+      "model": "PJB110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-PJB110",
+      "sha256": "ccb74f39e77c25fc0d91e733b63119273dbaf35a51e112a4b835e43fda9d080b"
+    },
+    {
+      "source": "kimovil",
+      "model": "PJY110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-PJY110",
+      "sha256": "69563870e4ad2d795a32c4d2c01456a1c9a835625d3a9a2614127d5f4b60a79b"
+    },
+    {
+      "source": "kimovil",
+      "model": "PKA110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-PKA110",
+      "sha256": "ba570978d9a0e7e93f985a50345a1889a8b2dc6568144919c592b094976c459b"
+    },
+    {
+      "source": "kimovil",
+      "model": "PKB110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-OPPO+Find+X8",
+      "sha256": "0e5047e3619da5165df5a0ec4ed22d03557fd1e9e0276b620d971819b54d9de5"
+    },
+    {
+      "source": "kimovil",
+      "model": "PNM-AN10",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-PNM-AN10",
+      "sha256": "5b09e0b60c2361877a9378a81d190f9d23adb8236dcdcfb96d078f0892bac3b5"
+    },
+    {
+      "source": "kimovil",
+      "model": "PPA-AL20",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-PPA-AL20",
+      "sha256": "2fce4cfd38d1e823e179e319a07f089dc3cf3f254379ac5b34d1caa482864290"
+    },
+    {
+      "source": "kimovil",
+      "model": "RMX3888",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-RMX3888",
+      "sha256": "1d1c32089c5d6efc4441ca90a8f0e293baa88bc143905c8fb66cae911bca3bc5"
+    },
+    {
+      "source": "kimovil",
+      "model": "RMX5200",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-RMX5200",
+      "sha256": "4c45fcb5d7f0d91438161d3f41f893488d920dfafb584975230f477a0697ed96"
+    },
+    {
+      "source": "kimovil",
+      "model": "Redmi K30 Pro Zoom Edition",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-Redmi+K30+Pro+Zoom+Edition",
+      "sha256": "c9f58d8570422d266b05d2985695fdbc2b2f00785010fb2c57d9b75c17af9143"
+    },
+    {
+      "source": "kimovil",
+      "model": "STG-AL00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-STG-AL00",
+      "sha256": "fb097b22d0ba303f85499f4dcbd2c8845c94fb291e409053a42e654aa25ec3d4"
+    },
+    {
+      "source": "kimovil",
+      "model": "V2001A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-vivo+X50",
+      "sha256": "6c55fbcb133951efefbf35aa3f47e78a4c1a114a080a1aa0ff91df55b61e71c2"
+    },
+    {
+      "source": "kimovil",
+      "model": "V2020CA",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-vivo+S7",
+      "sha256": "eccd48b40614e1caf5192896c06949d7eaedaf763b1dac7fe23eb6bffe269266"
+    },
+    {
+      "source": "kimovil",
+      "model": "V2034A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-V2034A",
+      "sha256": "91125ad142f28ccc0baba7800acc55302b6f9bdcf60b65a6ae31530fdc525aed"
+    },
+    {
+      "source": "kimovil",
+      "model": "V2048A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-vivo+S9e",
+      "sha256": "c8da63fa3634938faec6acf033c5a5ab6bac69487b613a3d5e6112dae50f54cb"
+    },
+    {
+      "source": "kimovil",
+      "model": "V2056A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-vivo+X60+Pro%2B",
+      "sha256": "c02ba8976b59d34c1675982e8efac749206655e86fb367c41cc50642d5f1ed4b"
+    },
+    {
+      "source": "kimovil",
+      "model": "V2123A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-V2123A",
+      "sha256": "ffff49a019302a932f51aca78d817b76027e96d3699d932f6500ded15ad84bea"
+    },
+    {
+      "source": "kimovil",
+      "model": "V2162A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-vivo+S12",
+      "sha256": "3baf3584f8d43f645d58fb62d59479ffc68d76660d914e88c5f707f83c3c82aa"
+    },
+    {
+      "source": "kimovil",
+      "model": "V2230A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-V2230A",
+      "sha256": "85a93a9c0826030456830dd49b1062b05896dbb5a1ce48cab6dbbe8db08e515a"
+    },
+    {
+      "source": "kimovil",
+      "model": "V2245A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-vivo+S16+Pro",
+      "sha256": "47d0a4043c16eef5d22c0aaa35f5f93eeecdbfa11d65b40ec2c200575de7a1a5"
+    },
+    {
+      "source": "kimovil",
+      "model": "V2353DA",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-V2353DA",
+      "sha256": "f87ef56ea76ab32acc7067da784c78fbe655ec2c756d9060bf535b8900479517"
+    },
+    {
+      "source": "kimovil",
+      "model": "V2426A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-iQOO+Neo+10+Pro",
+      "sha256": "be6545f1d56a3bc8cd5b6c797fbbb8c6180f4d3009cd4763b747247d19b35059"
+    },
+    {
+      "source": "kimovil",
+      "model": "V2532A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-iQOO+Z11x",
+      "sha256": "b712d67edc2a60ec51baf5fe834e221112ba4e820a048ea60e279a6d96ef89ef"
+    },
+    {
+      "source": "kimovil",
+      "model": "VER-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "http_403",
+      "ref": "https://www.kimovil.com/en/find-HONOR+Magic+Vs+2",
+      "sha256": "3795a9311da55dc558cfc76eb8ca13ab85d20bd2945a82e7675076b8cba13ec7"
+    },
+    {
+      "source": "wikipedia",
+      "model": "22041211AC",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article_match",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=22041211AC+smartphone&srlimit=1&format=json",
+      "sha256": "d81839978e0e5a86920b78ec29442ad376abcb92fe887fbae9c9549d1163f39c"
+    },
+    {
+      "source": "wikipedia",
+      "model": "23049RAD8C",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article_match",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=23049RAD8C+smartphone&srlimit=1&format=json",
+      "sha256": "91b9dff240da74cbeff15156740de321a9a4229027b1518ed0967e9bd46f906b"
+    },
+    {
+      "source": "wikipedia",
+      "model": "23113RKC6C",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article_match",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=23113RKC6C+smartphone&srlimit=1&format=json",
+      "sha256": "91b9dff240da74cbeff15156740de321a9a4229027b1518ed0967e9bd46f906b"
+    },
+    {
+      "source": "wikipedia",
+      "model": "24069RA21C",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article_match",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=24069RA21C+smartphone&srlimit=1&format=json",
+      "sha256": "d81839978e0e5a86920b78ec29442ad376abcb92fe887fbae9c9549d1163f39c"
+    },
+    {
+      "source": "wikipedia",
+      "model": "24117RK2CC",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article_match",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=24117RK2CC+smartphone&srlimit=1&format=json",
+      "sha256": "d81839978e0e5a86920b78ec29442ad376abcb92fe887fbae9c9549d1163f39c"
+    },
+    {
+      "source": "wikipedia",
+      "model": "25053RT47C",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article_match",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=25053RT47C+smartphone&srlimit=1&format=json",
+      "sha256": "d81839978e0e5a86920b78ec29442ad376abcb92fe887fbae9c9549d1163f39c"
+    },
+    {
+      "source": "wikipedia",
+      "model": "2509FPN0BC",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article_match",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=2509FPN0BC+smartphone&srlimit=1&format=json",
+      "sha256": "25d95808d1567c8181fb6adcdd5814ffd77def5db265ff49f3eaf540c8a97f54"
+    },
+    {
+      "source": "wikipedia",
+      "model": "ADY-AL10",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=ADY-AL10+smartphone&srlimit=1&format=json",
+      "sha256": "82f810b91f8191b612f31f7b0ebf64303c065f86980100347aafc490722570bc"
+    },
+    {
+      "source": "wikipedia",
+      "model": "AMG-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=AMG-AN00+smartphone&srlimit=1&format=json",
+      "sha256": "469e597851348fd76ca19e333792ffd9b6741298e7fc755ae7d378d265fa2641"
+    },
+    {
+      "source": "wikipedia",
+      "model": "CHL-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=CHL-AN00+smartphone&srlimit=1&format=json",
+      "sha256": "f40e163fd553f89574a29eb5d7fa39b31ecba78d9231630e1ac5ecc974edc8d0"
+    },
+    {
+      "source": "wikipedia",
+      "model": "CLK-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=CLK-AN00+smartphone&srlimit=1&format=json",
+      "sha256": "174594e970aac26cec5bfd57776bd0fba4b0e47194ef8748a4fb105f95fe07d8"
+    },
+    {
+      "source": "wikipedia",
+      "model": "CMA-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=CMA-AN00+smartphone&srlimit=1&format=json",
+      "sha256": "19f6a3644434c3f263d339c72cc2324f110a9398e124a0cb6d13379e3cc5b020"
+    },
+    {
+      "source": "wikipedia",
+      "model": "CMA-AN40",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=CMA-AN40+smartphone&srlimit=1&format=json",
+      "sha256": "a4122455b50f47ae4d3dde23d5b57f32e35aea6b0842f76ae9fffacede0c0673"
+    },
+    {
+      "source": "wikipedia",
+      "model": "FNE-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=FNE-AN00+smartphone&srlimit=1&format=json",
+      "sha256": "ed99ca29aae52f8054dec1e145e91447d75044c97e35ba1f9c3a553230b52529"
+    },
+    {
+      "source": "wikipedia",
+      "model": "JLH-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=JLH-AN00+smartphone&srlimit=1&format=json",
+      "sha256": "ffaf106bd05550b3cc31b163ae3c9135d3d818d32124dff1328e09e133f8f4b6"
+    },
+    {
+      "source": "wikipedia",
+      "model": "JUY-AL00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=JUY-AL00+smartphone&srlimit=1&format=json",
+      "sha256": "92aacd2ff132248e8b216faded1ae0cac0a0d0154c244bbcab00882c00618229"
+    },
+    {
+      "source": "wikipedia",
+      "model": "LE2125",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=LE2125+smartphone&srlimit=1&format=json",
+      "sha256": "1279c5f9996b1872a98793f9f52e7f0ff832c5e98a1b3dd1b07caa6a24e3110b"
+    },
+    {
+      "source": "wikipedia",
+      "model": "LSA-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=LSA-AN00+smartphone&srlimit=1&format=json",
+      "sha256": "a8bf53182c6bd97c006a0b1b1478778a60d32a6a60d62d3b78795c22286c5841"
+    },
+    {
+      "source": "wikipedia",
+      "model": "MIX",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article_match",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=MIX+smartphone&srlimit=1&format=json",
+      "sha256": "ef7033726fcdc6443a5f052d6fb9f536e79016cbfbcea3d7fea42cce84b55310"
+    },
+    {
+      "source": "wikipedia",
+      "model": "NOP-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=NOP-AN00+smartphone&srlimit=1&format=json",
+      "sha256": "902be8a72f3d08cb4d1424f22c43d579f95e02ab75bfa4cd288c04c8d31a03a1"
+    },
+    {
+      "source": "wikipedia",
+      "model": "NX679S",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=NX679S+smartphone&srlimit=1&format=json",
+      "sha256": "688d401ed6447a04b61b8b5aea327e975f2f69ec5596d800d49a0b230236ea4b"
+    },
+    {
+      "source": "wikipedia",
+      "model": "PEAM00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=PEAM00+smartphone&srlimit=1&format=json",
+      "sha256": "688d401ed6447a04b61b8b5aea327e975f2f69ec5596d800d49a0b230236ea4b"
+    },
+    {
+      "source": "wikipedia",
+      "model": "PERM00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=PERM00+smartphone&srlimit=1&format=json",
+      "sha256": "d1c580b4a8207469265f895184f099730864636a7e3e180da65514a9acf964d0"
+    },
+    {
+      "source": "wikipedia",
+      "model": "PFGM00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=PFGM00+smartphone&srlimit=1&format=json",
+      "sha256": "688d401ed6447a04b61b8b5aea327e975f2f69ec5596d800d49a0b230236ea4b"
+    },
+    {
+      "source": "wikipedia",
+      "model": "PGT-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=PGT-AN00+smartphone&srlimit=1&format=json",
+      "sha256": "ec67fad9bf2f8b114d781f7cac37ad8b7d93dc3f82a0f67fddaddc8588276d4e"
+    },
+    {
+      "source": "wikipedia",
+      "model": "PHJ110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=PHJ110+smartphone&srlimit=1&format=json",
+      "sha256": "688d401ed6447a04b61b8b5aea327e975f2f69ec5596d800d49a0b230236ea4b"
+    },
+    {
+      "source": "wikipedia",
+      "model": "PHW110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=PHW110+smartphone&srlimit=1&format=json",
+      "sha256": "688d401ed6447a04b61b8b5aea327e975f2f69ec5596d800d49a0b230236ea4b"
+    },
+    {
+      "source": "wikipedia",
+      "model": "PJB110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=PJB110+smartphone&srlimit=1&format=json",
+      "sha256": "688d401ed6447a04b61b8b5aea327e975f2f69ec5596d800d49a0b230236ea4b"
+    },
+    {
+      "source": "wikipedia",
+      "model": "PJY110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=PJY110+smartphone&srlimit=1&format=json",
+      "sha256": "688d401ed6447a04b61b8b5aea327e975f2f69ec5596d800d49a0b230236ea4b"
+    },
+    {
+      "source": "wikipedia",
+      "model": "PKA110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=PKA110+smartphone&srlimit=1&format=json",
+      "sha256": "688d401ed6447a04b61b8b5aea327e975f2f69ec5596d800d49a0b230236ea4b"
+    },
+    {
+      "source": "wikipedia",
+      "model": "PKB110",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article_match",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=PKB110+smartphone&srlimit=1&format=json",
+      "sha256": "95157dc972503979207193ca4a827d1810d54b737cfd6c031aef76850c1c79eb"
+    },
+    {
+      "source": "wikipedia",
+      "model": "PNM-AN10",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=PNM-AN10+smartphone&srlimit=1&format=json",
+      "sha256": "015b86dddfec6ef6eadc892d8d398d7563234c48a6dbca898321ebad146f6e50"
+    },
+    {
+      "source": "wikipedia",
+      "model": "PPA-AL20",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article_match",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=PPA-AL20+smartphone&srlimit=1&format=json",
+      "sha256": "2a71ca1b466423f7aa942396d04821e76c212458b4a51db9c494dbe9b20883bd"
+    },
+    {
+      "source": "wikipedia",
+      "model": "RMX3888",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article_match",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=RMX3888+smartphone&srlimit=1&format=json",
+      "sha256": "073a7ca88be8a1b7a1722de8da7e71e6604ecd37004f0169260dc29c00049b51"
+    },
+    {
+      "source": "wikipedia",
+      "model": "RMX5200",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=RMX5200+smartphone&srlimit=1&format=json",
+      "sha256": "688d401ed6447a04b61b8b5aea327e975f2f69ec5596d800d49a0b230236ea4b"
+    },
+    {
+      "source": "wikipedia",
+      "model": "Redmi K30 Pro Zoom Edition",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article_match",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=Redmi+K30+Pro+Zoom+Edition+smartphone&srlimit=1&format=json",
+      "sha256": "017f4903dce16671da73c26b4b2697703831f9f2d0b78dd93a6f5b7ad196bd0d"
+    },
+    {
+      "source": "wikipedia",
+      "model": "STG-AL00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article_match",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=STG-AL00+smartphone&srlimit=1&format=json",
+      "sha256": "104b86761b0602264d6352922a53e23eada70cc39831237e2e879f9433ddf493"
+    },
+    {
+      "source": "wikipedia",
+      "model": "V2001A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=V2001A+smartphone&srlimit=1&format=json",
+      "sha256": "688d401ed6447a04b61b8b5aea327e975f2f69ec5596d800d49a0b230236ea4b"
+    },
+    {
+      "source": "wikipedia",
+      "model": "V2020CA",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=V2020CA+smartphone&srlimit=1&format=json",
+      "sha256": "688d401ed6447a04b61b8b5aea327e975f2f69ec5596d800d49a0b230236ea4b"
+    },
+    {
+      "source": "wikipedia",
+      "model": "V2034A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=V2034A+smartphone&srlimit=1&format=json",
+      "sha256": "688d401ed6447a04b61b8b5aea327e975f2f69ec5596d800d49a0b230236ea4b"
+    },
+    {
+      "source": "wikipedia",
+      "model": "V2048A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=V2048A+smartphone&srlimit=1&format=json",
+      "sha256": "688d401ed6447a04b61b8b5aea327e975f2f69ec5596d800d49a0b230236ea4b"
+    },
+    {
+      "source": "wikipedia",
+      "model": "V2056A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=V2056A+smartphone&srlimit=1&format=json",
+      "sha256": "688d401ed6447a04b61b8b5aea327e975f2f69ec5596d800d49a0b230236ea4b"
+    },
+    {
+      "source": "wikipedia",
+      "model": "V2123A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=V2123A+smartphone&srlimit=1&format=json",
+      "sha256": "688d401ed6447a04b61b8b5aea327e975f2f69ec5596d800d49a0b230236ea4b"
+    },
+    {
+      "source": "wikipedia",
+      "model": "V2162A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=V2162A+smartphone&srlimit=1&format=json",
+      "sha256": "688d401ed6447a04b61b8b5aea327e975f2f69ec5596d800d49a0b230236ea4b"
+    },
+    {
+      "source": "wikipedia",
+      "model": "V2230A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=V2230A+smartphone&srlimit=1&format=json",
+      "sha256": "688d401ed6447a04b61b8b5aea327e975f2f69ec5596d800d49a0b230236ea4b"
+    },
+    {
+      "source": "wikipedia",
+      "model": "V2245A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=V2245A+smartphone&srlimit=1&format=json",
+      "sha256": "688d401ed6447a04b61b8b5aea327e975f2f69ec5596d800d49a0b230236ea4b"
+    },
+    {
+      "source": "wikipedia",
+      "model": "V2353DA",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=V2353DA+smartphone&srlimit=1&format=json",
+      "sha256": "688d401ed6447a04b61b8b5aea327e975f2f69ec5596d800d49a0b230236ea4b"
+    },
+    {
+      "source": "wikipedia",
+      "model": "V2426A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=V2426A+smartphone&srlimit=1&format=json",
+      "sha256": "688d401ed6447a04b61b8b5aea327e975f2f69ec5596d800d49a0b230236ea4b"
+    },
+    {
+      "source": "wikipedia",
+      "model": "V2532A",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=V2532A+smartphone&srlimit=1&format=json",
+      "sha256": "688d401ed6447a04b61b8b5aea327e975f2f69ec5596d800d49a0b230236ea4b"
+    },
+    {
+      "source": "wikipedia",
+      "model": "VER-AN00",
+      "resolved": false,
+      "spec_fields": [],
+      "identity": false,
+      "note": "no_article",
+      "ref": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=VER-AN00+smartphone&srlimit=1&format=json",
+      "sha256": "ad170b29d06f5442ef000736a6aa72caba92e8ebcb287fc1d65670e45ff06b34"
+    }
+  ],
+  "client": {
+    "requests": 61,
+    "cache_hits": 227,
+    "errors": 52,
+    "bytes": 1012922
+  }
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><defs>
+  <linearGradient id="PG" x1="0.05" y1="0" x2="0.95" y2="1"><stop offset="0" stop-color="#5b96ff"/><stop offset="0.45" stop-color="#2f6fe0"/><stop offset="1" stop-color="#1637a8"/></linearGradient>
+  <linearGradient id="PO" x1="0" y1="0" x2="0.25" y2="0.9"><stop offset="0" stop-color="#ffffff" stop-opacity="0.3"/><stop offset="0.6" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="GL" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dbe7ff"/></linearGradient>
+  <linearGradient id="CO" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe0ff"/></linearGradient>
+</defs>
+<rect x="14" y="14" width="228" height="228" rx="54" fill="url(#PG)"/>
+<rect x="14" y="14" width="228" height="228" rx="54" fill="url(#PO)"/>
+<rect x="14.75" y="14.75" width="226.5" height="226.5" rx="53.25" fill="none" stroke="#ffffff" stroke-opacity="0.26" stroke-width="1.5"/>
+<circle cx="128" cy="128" r="72" fill="none" stroke="#ffffff" stroke-width="10" opacity="0.85"/><path d="M128 128 L128 56 A72 72 0 0 1 190.4 92 Z" fill="#7df0ff" opacity="0.55"/><path d="M128 128 L128 56" stroke="#7df0ff" stroke-width="9" stroke-linecap="round"/><circle cx="166" cy="96" r="9" fill="#ffdb58"/><circle cx="128" cy="128" r="8" fill="#ffffff"/></svg>

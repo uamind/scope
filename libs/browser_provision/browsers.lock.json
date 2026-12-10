@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-27",
+  "generator": "tools/gen_browser_lock.py",
+  "entries": [
+    {
+      "engine": "chromium",
+      "source": "cft",
+      "version": "145.0.7632.6",
+      "browser_version": "145.0.7632.6",
+      "platform": "darwin",
+      "arch": "arm64",
+      "url": "https://cdn.playwright.dev/chrome-for-testing-public/145.0.7632.6/mac-arm64/chrome-mac-arm64.zip",
+      "size_bytes": 170206961,
+      "sha256": "3dbf04e28a02079148e9c7417840a0c1d3903361eceeee7e7eb59ef77021bdb2",
+      "exe_relpath": "chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "strip_top_dir": false
+    },
+    {
+      "engine": "chromium",
+      "source": "cft",
+      "version": "145.0.7632.6",
+      "browser_version": "145.0.7632.6",
+      "platform": "darwin",
+      "arch": "x86_64",
+      "url": "https://cdn.playwright.dev/chrome-for-testing-public/145.0.7632.6/mac-x64/chrome-mac-x64.zip",
+      "size_bytes": 179202457,
+      "sha256": "0de8f876af53a93f8832e54490ff7de41a9b6648211590280cb50289ed45f240",
+      "exe_relpath": "chrome-mac-x64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "strip_top_dir": false
+    },
+    {
+      "engine": "chromium",
+      "source": "cft",
+      "version": "145.0.7632.6",
+      "browser_version": "145.0.7632.6",
+      "platform": "linux",
+      "arch": "x86_64",
+      "url": "https://cdn.playwright.dev/chrome-for-testing-public/145.0.7632.6/linux64/chrome-linux64.zip",
+      "size_bytes": 175440843,
+      "sha256": "b5e3195041af345a668d110f5daf5581961fa3608626ea588c97dd0fe81c4e38",
+      "exe_relpath": "chrome-linux64/chrome",
+      "strip_top_dir": false
+    },
+    {
+      "engine": "chromium",
+      "source": "cft",
+      "version": "145.0.7632.6",
+      "browser_version": "145.0.7632.6",
+      "platform": "win32",
+      "arch": "x86_64",
+      "url": "https://cdn.playwright.dev/chrome-for-testing-public/145.0.7632.6/win64/chrome-win64.zip",
+      "size_bytes": 181196793,
+      "sha256": "08476e6fe550ccbc0d11d1ab030292fc4e32d4987400c77b2d1905a6bd13b4f6",
+      "exe_relpath": "chrome-win64/chrome.exe",
+      "strip_top_dir": false
+    },
+    {
+      "engine": "firefox",
+      "source": "playwright",
+      "version": "1509",
+      "browser_version": "146.0.1",
+      "platform": "darwin",
+      "arch": "arm64",
+      "url": "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1509/firefox-mac-arm64.zip",
+      "size_bytes": 97750431,
+      "sha256": "173770f76c88a367b1deaf103ee8f66062b38390c3b96273c79b5fc3e0b2b910",
+      "exe_relpath": "firefox/Nightly.app/Contents/MacOS/firefox",
+      "strip_top_dir": false
+    },
+    {
+      "engine": "firefox",
+      "source": "playwright",
+      "version": "1509",
+      "browser_version": "146.0.1",
+      "platform": "darwin",
+      "arch": "x86_64",
+      "url": "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1509/firefox-mac.zip",
+      "size_bytes": 105407748,
+      "sha256": "ac59b915eb1d417621e696d440934126b21d2f0b3a637e00d50a69755eb2ff99",
+      "exe_relpath": "firefox/Nightly.app/Contents/MacOS/firefox",
+      "strip_top_dir": false
+    },
+    {
+      "engine": "firefox",
+      "source": "playwright",
+      "version": "1509",
+      "browser_version": "146.0.1",
+      "platform": "linux",
+      "arch": "x86_64",
+      "url": "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1509/firefox-ubuntu-22.04.zip",
+      "size_bytes": 104293553,
+      "sha256": "3c2fad29c819bb82d7ae55ab0b83c9dd1d7f9ee9dd686b50965fed4b97c6aa93",
+      "exe_relpath": "firefox/firefox",
+      "strip_top_dir": false
+    },
+    {
+      "engine": "firefox",
+      "source": "playwright",
+      "version": "1509",
+      "browser_version": "146.0.1",
+      "platform": "win32",
+      "arch": "x86_64",
+      "url": "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1509/firefox-win64.zip",
+      "size_bytes": 115583551,
+      "sha256": "5c05ca8662b624952e4344c4acd70ffaadb326c94755179a6fec7d403d6659e7",
+      "exe_relpath": "firefox/firefox.exe",
+      "strip_top_dir": false
+    }
+  ]
+}

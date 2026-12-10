@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>自动回复聊天测试</title>
+  <style>
+    body { margin: 0; width: 436px; min-height: 930px; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; background: #f1f5f9; }
+    .phone { margin: 70px 18px 0; min-height: 760px; background: #fff; border-radius: 26px; box-shadow: 0 10px 36px rgba(15,23,42,.18); display: flex; flex-direction: column; overflow: hidden; }
+    header { padding: 18px; text-align: center; background: #0f172a; color: white; font-size: 18px; }
+    .messages { flex: 1; padding: 20px 18px; }
+    .bubble { max-width: 310px; padding: 13px 14px; border-radius: 16px; line-height: 1.5; margin-bottom: 14px; }
+    .from-user { background: #e2e8f0; color: #0f172a; }
+    .from-me { background: #dbeafe; color: #1d4ed8; margin-left: auto; }
+    form { padding: 12px; border-top: 1px solid #e2e8f0; display: flex; gap: 8px; align-items: end; }
+    textarea { flex: 1; height: 64px; border: 1px solid #94a3b8; border-radius: 12px; font-size: 16px; padding: 10px; resize: none; }
+    button { width: 78px; height: 44px; border: none; border-radius: 12px; color: white; background: #16a34a; font-size: 16px; }
+    #status { padding: 0 18px 12px; color: #64748b; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <section class="phone">
+    <header>访客咨询</header>
+    <div id="messages" class="messages">
+      <div class="bubble from-user">你好，这个产品价格是多少？今天能发货吗？</div>
+    </div>
+    <form id="replyForm">
+      <textarea id="replyInput" placeholder="请输入回复内容"></textarea>
+      <button id="sendButton" type="submit">发送</button>
+    </form>
+    <div id="status">等待回复</div>
+  </section>
+  <script>
+    document.getElementById('replyForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const text = document.getElementById('replyInput').value.trim();
+      if (!text) return;
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble from-me';
+      bubble.textContent = text;
+      document.getElementById('messages').appendChild(bubble);
+      document.getElementById('status').textContent = '已发送';
+      document.body.dataset.replySent = text;
+    });
+  </script>
+</body>
+</html>

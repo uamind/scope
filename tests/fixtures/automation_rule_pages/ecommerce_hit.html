@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>示例电商下单页</title>
+  <style>
+    body { font-family: -apple-system, sans-serif; margin: 0; padding: 16px; }
+    .cart-button { display: inline-block; padding: 12px 20px; background: #ff5000; color: #fff; border: none; }
+    #checkout { display: block; margin-top: 24px; padding: 14px; width: 100%; background: #e62117; color: #fff; border: none; }
+    .product { margin-bottom: 16px; }
+  </style>
+</head>
+<body data-page="ecommerce-hit">
+  <h1>商品详情</h1>
+  <div class="product">
+    <p>价格：￥99.00</p>
+    <button class="cart-button" id="addCart" type="button">加入购物车</button>
+  </div>
+  <button id="checkout" type="button">立即下单</button>
+</body>
+</html>

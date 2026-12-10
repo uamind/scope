@@ -1,0 +1,265 @@
+/* ============================================================================
+ * KunKun · 方案 A · Ops 控制台 —— Web 设计令牌（自动生成，请勿手改）
+ *
+ * 生成器：uv run python scripts/build_theme.py
+ * 唯一来源：design/tokens.json（version 1.0.0）
+ * 用法：<html data-theme="dark"> / <html data-theme="light">；
+ *       不写 data-theme 时跟随系统 prefers-color-scheme。
+ * 说明：--font-caption / --space-* / --radius-* 为共享令牌；颜色在浅色块内被覆盖；
+ *       --app-bg / --ok / --fail 等为语义别名，底层用 var() 引用，切换主题自动跟随。
+ * ============================================================================ */
+
+:root {
+  color-scheme: dark;
+
+  /* ── 字体 ── */
+  --font-family-sans: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --font-family-mono: "SF Mono", "JetBrains Mono", "Consolas", monospace;
+  --font-caption: 11px;
+  --font-body: 13px;
+  --font-title: 17px;
+  --font-display: 26px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-line-height-caption: 16px;
+  --font-line-height-body: 20px;
+  --font-line-height-title: 26px;
+  --font-line-height-display: 34px;
+  --font-numeric-variant: tabular-nums;
+
+  /* ── 间距 ── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* ── 圆角 ── */
+  --radius-sm: 7px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  /* ── 控件尺寸 ── */
+  --size-control: 30px;
+  --size-control-sm: 26px;
+  --size-control-lg: 34px;
+  --size-icon: 18px;
+  --size-sidebar: 58px;
+  --size-topbar: 52px;
+  --size-drawer: 340px;
+  --size-table-row: 34px;
+  --size-scrollbar: 10px;
+
+  /* ── 背景 ── */
+  --bg-base: #0b0e14;
+  --bg-surface: #0f131b;
+  --bg-elevated: #141a24;
+  --bg-input: #0b1220;
+  --bg-hover: #151b26;
+  --bg-active: #16233c;
+  --bg-overlay: #080a0f;
+
+  /* ── 描边 ── */
+  --border-subtle: #1c2230;
+  --border-strong: #2a3547;
+  --border-focus: #2f6fe0;
+
+  /* ── 文本 ── */
+  --text-primary: #d7dce6;
+  --text-muted: #7f8a9d;
+  --text-subtle: #4d5768;
+  --text-inverse: #0b0e14;
+
+  /* ── 主色 ── */
+  --accent-base: #2f6fe0;
+  --accent-hover: #3b7cf0;
+  --accent-pressed: #255bc0;
+  --accent-soft: #16263f;
+  --accent-on: #ffffff;
+
+  /* ── 状态色 ── */
+  --status-success: #38d39f;
+  --status-warning: #f5b23e;
+  --status-danger: #ff6b6b;
+  --status-info: #5aa2ff;
+  --status-neutral: #6f7a8d;
+
+  /* ── 状态底色（徽章 / 行内提示） ── */
+  --status-soft-success: #0f2019;
+  --status-soft-warning: #22190b;
+  --status-soft-danger: #2a1416;
+  --status-soft-info: #12213a;
+  --status-soft-neutral: #151b26;
+
+  /* ── status_strong ── */
+  --status-strong-success: #38d39f;
+  --status-strong-danger: #ff6b6b;
+
+  /* ── 表格 ── */
+  --table-header: #0d1119;
+  --table-row: #0f131b;
+  --table-row-alt: #0d1119;
+  --table-row-hover: #151b26;
+  --table-row-selected: #16263f;
+  --table-grid: #1c2230;
+
+  /* ── 滚动条 ── */
+  --scrollbar-track: #0b0e14;
+  --scrollbar-thumb: #2a3547;
+  --scrollbar-thumb-hover: #3a4557;
+
+  /* ── 语义别名（var() 引用，切换主题自动跟随） ── */
+  --app-bg: var(--bg-base);
+  --panel-bg: var(--bg-surface);
+  --panel-bg-elevated: var(--bg-elevated);
+  --input-bg: var(--bg-input);
+  --row-hover: var(--bg-hover);
+  --divider: var(--border-subtle);
+  --divider-strong: var(--border-strong);
+  --focus-ring: var(--border-focus);
+  --text-default: var(--text-primary);
+  --text-weak: var(--text-muted);
+  --text-faint: var(--text-subtle);
+  --primary: var(--accent-base);
+  --primary-hover: var(--accent-hover);
+  --primary-pressed: var(--accent-pressed);
+  --primary-soft: var(--accent-soft);
+  --on-primary: var(--accent-on);
+  --ok: var(--status-strong-success);
+  --warn: var(--status-warning);
+  --fail: var(--status-strong-danger);
+  --info: var(--status-info);
+  --badge-run-bg: var(--status-soft-info);
+  --badge-ok-bg: var(--status-soft-success);
+  --badge-fail-bg: var(--status-soft-danger);
+  --badge-wait-bg: var(--status-soft-neutral);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* ── 背景 ── */
+  --bg-base: #f7f8fb;
+  --bg-surface: #ffffff;
+  --bg-elevated: #fbfcff;
+  --bg-input: #ffffff;
+  --bg-hover: #f1f4f9;
+  --bg-active: #e8eef8;
+  --bg-overlay: #eef1f7;
+
+  /* ── 描边 ── */
+  --border-subtle: #e9ecf3;
+  --border-strong: #d8dfeb;
+  --border-focus: #4f46e5;
+
+  /* ── 文本 ── */
+  --text-primary: #1e2433;
+  --text-muted: #666d7a;
+  --text-subtle: #aab2c0;
+  --text-inverse: #ffffff;
+
+  /* ── 主色 ── */
+  --accent-base: #4f46e5;
+  --accent-hover: #6366f1;
+  --accent-pressed: #4338ca;
+  --accent-soft: #eef0ff;
+  --accent-on: #ffffff;
+
+  /* ── 状态色 ── */
+  --status-success: #1f8f5f;
+  --status-warning: #b7791f;
+  --status-danger: #cf3b3b;
+  --status-info: #2563eb;
+  --status-neutral: #8a93a6;
+
+  /* ── 状态底色（徽章 / 行内提示） ── */
+  --status-soft-success: #e8f7ef;
+  --status-soft-warning: #fdf4e3;
+  --status-soft-danger: #fdecec;
+  --status-soft-info: #eaf1fe;
+  --status-soft-neutral: #f1f4f9;
+
+  /* ── status_strong ── */
+  --status-strong-success: #17694a;
+  --status-strong-danger: #b83232;
+
+  /* ── 表格 ── */
+  --table-header: #f1f4f9;
+  --table-row: #ffffff;
+  --table-row-alt: #f8fafc;
+  --table-row-hover: #f1f4f9;
+  --table-row-selected: #e8eefe;
+  --table-grid: #e9ecf3;
+
+  /* ── 滚动条 ── */
+  --scrollbar-track: #f7f8fb;
+  --scrollbar-thumb: #d8dfeb;
+  --scrollbar-thumb-hover: #c3ccdb;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+
+    /* ── 背景 ── */
+    --bg-base: #f7f8fb;
+    --bg-surface: #ffffff;
+    --bg-elevated: #fbfcff;
+    --bg-input: #ffffff;
+    --bg-hover: #f1f4f9;
+    --bg-active: #e8eef8;
+    --bg-overlay: #eef1f7;
+
+    /* ── 描边 ── */
+    --border-subtle: #e9ecf3;
+    --border-strong: #d8dfeb;
+    --border-focus: #4f46e5;
+
+    /* ── 文本 ── */
+    --text-primary: #1e2433;
+    --text-muted: #666d7a;
+    --text-subtle: #aab2c0;
+    --text-inverse: #ffffff;
+
+    /* ── 主色 ── */
+    --accent-base: #4f46e5;
+    --accent-hover: #6366f1;
+    --accent-pressed: #4338ca;
+    --accent-soft: #eef0ff;
+    --accent-on: #ffffff;
+
+    /* ── 状态色 ── */
+    --status-success: #1f8f5f;
+    --status-warning: #b7791f;
+    --status-danger: #cf3b3b;
+    --status-info: #2563eb;
+    --status-neutral: #8a93a6;
+
+    /* ── 状态底色（徽章 / 行内提示） ── */
+    --status-soft-success: #e8f7ef;
+    --status-soft-warning: #fdf4e3;
+    --status-soft-danger: #fdecec;
+    --status-soft-info: #eaf1fe;
+    --status-soft-neutral: #f1f4f9;
+
+    /* ── status_strong ── */
+    --status-strong-success: #17694a;
+    --status-strong-danger: #b83232;
+
+    /* ── 表格 ── */
+    --table-header: #f1f4f9;
+    --table-row: #ffffff;
+    --table-row-alt: #f8fafc;
+    --table-row-hover: #f1f4f9;
+    --table-row-selected: #e8eefe;
+    --table-grid: #e9ecf3;
+
+    /* ── 滚动条 ── */
+    --scrollbar-track: #f7f8fb;
+    --scrollbar-thumb: #d8dfeb;
+    --scrollbar-thumb-hover: #c3ccdb;
+  }
+}

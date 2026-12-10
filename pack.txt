@@ -1,0 +1,3 @@
+
+cython .\main.py --embed		生产main.c
+python setup.py build_ext --inplace  生成pyd文件

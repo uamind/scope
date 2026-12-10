@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "dataset": "scope-device-specs",
+  "kind": "seed",
+  "channel": "stable",
+  "data_version": "seed-2026.11.30.1",
+  "generated_at": "2026-11-30T10:00:22+08:00",
+  "generator": "tools/build_spec_pack.py",
+  "source": {
+    "repo": "SCOPE/kunkun",
+    "commit": "33a8b44e593408dbaba7b239e9833c2ae165ce35"
+  },
+  "format": {
+    "models": "jsonl",
+    "shells": "json",
+    "versions": "json",
+    "compression": "none"
+  },
+  "hash": "sha256-of-raw-bytes",
+  "counts": {
+    "models": 24,
+    "variants": 41,
+    "models_android": 24,
+    "models_ios": 0,
+    "variants_android": 41,
+    "variants_ios": 0,
+    "shells": 9,
+    "version_pools": 5
+  },
+  "shards": {},
+  "min_client": {
+    "android_version_code": 10000,
+    "desktop_version": "3.0.0"
+  },
+  "files": [
+    {
+      "path": "models/android/seed.jsonl",
+      "kind": "models",
+      "bytes": 47745,
+      "sha256": "29ac36f506a5fdb041aa8c5d034c7333ba2bebe45bd1f1d8f2bacc2676ad4efd",
+      "platform": "android",
+      "records": 24
+    },
+    {
+      "path": "schema/model.schema.json",
+      "kind": "schema",
+      "bytes": 11262,
+      "sha256": "22aa43419ab433661db722c28a8d3c940450d9511f2f51fa4970311ad89052f2"
+    },
+    {
+      "path": "schema/shell.schema.json",
+      "kind": "schema",
+      "bytes": 9016,
+      "sha256": "8f3b332450a3f3f97253c2494515f7f0dd2b3b036ce4f8168e8523c6208d310f"
+    },
+    {
+      "path": "schema/version.schema.json",
+      "kind": "schema",
+      "bytes": 7928,
+      "sha256": "e9e438206012e60867940f82d7392d056c4cacc0aa2abeef854a20f226ff8ba5"
+    },
+    {
+      "path": "shells/browser.json",
+      "kind": "shells",
+      "bytes": 5527,
+      "sha256": "0642e62b478bfdb5bf8ef4833b9dadc6a1c7dbd85957c88ef26b9950b891dc6d",
+      "records": 2,
+      "app": "browser"
+    },
+    {
+      "path": "shells/qq.json",
+      "kind": "shells",
+      "bytes": 13284,
+      "sha256": "8184d15da7fdd22e47782347afd8ee883fc90be231fcefa913a2097d95c2fb6d",
+      "records": 2,
+      "app": "qq"
+    },
+    {
+      "path": "shells/soul.json",
+      "kind": "shells",
+      "bytes": 6021,
+      "sha256": "4feb6c85f701f649f0ec8375a6508011bdb62268182186bef668ae4f33ef643b",
+      "records": 2,
+      "app": "soul"
+    },
+    {
+      "path": "shells/webview.json",
+      "kind": "shells",
+      "bytes": 3114,
+      "sha256": "7438b489caf9a6dc1567a8b6a6bc1733d7436684f4fd49dda5da9a6c7676d415",
+      "records": 1,
+      "app": "webview"
+    },
+    {
+      "path": "shells/wechat.json",
+      "kind": "shells",
+      "bytes": 10775,
+      "sha256": "64164baf651e2d4ec7bf1370acef39b0c93546451fea633cd294f477c1e59c28",
+      "records": 2,
+      "app": "wechat"
+    },
+    {
+      "path": "versions/browser.json",
+      "kind": "versions",
+      "bytes": 15627,
+      "sha256": "bf18295b5127fb00fc45792d77c96d2d2ba77e461426c99c79b985e5cb7eca91",
+      "records": 14,
+      "app": "browser"
+    },
+    {
+      "path": "versions/qq.json",
+      "kind": "versions",
+      "bytes": 24249,
+      "sha256": "badba3297fc8c8d5045557c7e073702c321bf7921370b8876f14b9b46757107e",
+      "records": 34,
+      "app": "qq"
+    },
+    {
+      "path": "versions/soul.json",
+      "kind": "versions",
+      "bytes": 15762,
+      "sha256": "91adcc1515488cfc93aa5ba7433e26296361c64403cdaf835444cd96235bb7cd",
+      "records": 38,
+      "app": "soul"
+    },
+    {
+      "path": "versions/webview.json",
+      "kind": "versions",
+      "bytes": 8242,
+      "sha256": "13142d48f691d974db609f0122439ff402a8d20598d3f19ba20d4e1425a4a366",
+      "records": 30,
+      "app": "webview"
+    },
+    {
+      "path": "versions/wechat.json",
+      "kind": "versions",
+      "bytes": 3091,
+      "sha256": "084080ace5d854b1f38a34a7ed4ae517d5a3f429173b964b3783df5397857e47",
+      "records": 4,
+      "app": "wechat"
+    }
+  ]
+}

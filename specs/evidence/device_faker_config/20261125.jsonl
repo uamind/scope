@@ -1,0 +1,911 @@
+{"key":"OnePlus_13","manufacturer":"OnePlus","brand":"OnePlus","model":"PJZ110","device":"OP5D0DL1","product":"PJZ110","marketname":null,"characteristics":null}
+{"key":"OnePlus_15","manufacturer":"OnePlus","brand":"OnePlus","model":"PLK110","device":"OP60FFL1","product":"PLK110","marketname":null,"characteristics":null}
+{"key":"OnePlus_16","manufacturer":"OnePlus","brand":"OnePlus","model":"PYB110","device":"PYB110","product":"PYB110","marketname":"一加 16","characteristics":null}
+{"key":"OnePlus_ACE_5_Pro","manufacturer":"OnePlus","brand":"OnePlus","model":"PKR110","device":"OP60EBL1","product":"PKR110","marketname":null,"characteristics":null}
+{"key":"OnePlus_ACE_6","manufacturer":"OnePlus","brand":"OnePlus","model":"PLQ110","device":"OP6113L1","product":"PLQ110","marketname":null,"characteristics":null}
+{"key":"OnePlus_Pad_2_Pro","manufacturer":"OnePlus","brand":"OnePlus","model":"OPD2413","device":"OP615EL1","product":"OPD2413","marketname":null,"characteristics":"tablet"}
+{"key":"apple_watch_1","manufacturer":"Apple","brand":"Apple","model":"A1554","device":"Watch1,2","product":"Watch1,2","marketname":"Apple Watch 1","characteristics":null}
+{"key":"apple_watch_se","manufacturer":"Apple","brand":"Apple","model":"A2356","device":"Watch5,12","product":"Watch5,12","marketname":"Apple Watch SE","characteristics":null}
+{"key":"apple_watch_se_2","manufacturer":"Apple","brand":"Apple","model":"A2856","device":"Watch6,13","product":"Watch6,13","marketname":"Apple Watch SE 2","characteristics":null}
+{"key":"apple_watch_se_3","manufacturer":"Apple","brand":"Apple","model":"A3329","device":"Watch7,16","product":"Watch7,16","marketname":"Apple Watch SE 3","characteristics":null}
+{"key":"apple_watch_series_1","manufacturer":"Apple","brand":"Apple","model":"A1803","device":"Watch2,7","product":"Watch2,7","marketname":"Apple Watch Series 1","characteristics":null}
+{"key":"apple_watch_series_10","manufacturer":"Apple","brand":"Apple","model":"A3206","device":"Watch7,11","product":"Watch7,11","marketname":"Apple Watch Series 10","characteristics":null}
+{"key":"apple_watch_series_11","manufacturer":"Apple","brand":"Apple","model":"A3453","device":"Watch7,20","product":"Watch7,20","marketname":"Apple Watch Series 11","characteristics":null}
+{"key":"apple_watch_series_12","manufacturer":"Apple","brand":"Apple","model":"A3588","device":"Watch8,5","product":"Watch8,5","marketname":"Apple Watch Series 12","characteristics":null}
+{"key":"apple_watch_series_2","manufacturer":"Apple","brand":"Apple","model":"A1817","device":"Watch2,4","product":"Watch2,4","marketname":"Apple Watch Series 2","characteristics":null}
+{"key":"apple_watch_series_3","manufacturer":"Apple","brand":"Apple","model":"A1892","device":"Watch3,2","product":"Watch3,2","marketname":"Apple Watch Series 3","characteristics":null}
+{"key":"apple_watch_series_4","manufacturer":"Apple","brand":"Apple","model":"A2008","device":"Watch4,4","product":"Watch4,4","marketname":"Apple Watch Series 4","characteristics":null}
+{"key":"apple_watch_series_5","manufacturer":"Apple","brand":"Apple","model":"A2157","device":"Watch5,4","product":"Watch5,4","marketname":"Apple Watch Series 5","characteristics":null}
+{"key":"apple_watch_series_6","manufacturer":"Apple","brand":"Apple","model":"A2376","device":"Watch6,4","product":"Watch6,4","marketname":"Apple Watch Series 6","characteristics":null}
+{"key":"apple_watch_series_7","manufacturer":"Apple","brand":"Apple","model":"A2478","device":"Watch6,9","product":"Watch6,9","marketname":"Apple Watch Series 7","characteristics":null}
+{"key":"apple_watch_series_8","manufacturer":"Apple","brand":"Apple","model":"A2858","device":"Watch6,17","product":"Watch6,17","marketname":"Apple Watch Series 8","characteristics":null}
+{"key":"apple_watch_series_9","manufacturer":"Apple","brand":"Apple","model":"A2985","device":"Watch7,4","product":"Watch7,4","marketname":"Apple Watch Series 9","characteristics":null}
+{"key":"apple_watch_ultra","manufacturer":"Apple","brand":"Apple","model":"A2859","device":"Watch6,18","product":"Watch6,18","marketname":"Apple Watch Ultra","characteristics":null}
+{"key":"apple_watch_ultra_2","manufacturer":"Apple","brand":"Apple","model":"A2987","device":"Watch7,5","product":"Watch7,5","marketname":"Apple Watch Ultra 2","characteristics":null}
+{"key":"apple_watch_ultra_3","manufacturer":"Apple","brand":"Apple","model":"A3282","device":"Watch7,12","product":"Watch7,12","marketname":"Apple Watch Ultra 3","characteristics":null}
+{"key":"apple_watch_ultra_4","manufacturer":"Apple","brand":"Apple","model":"A3580","device":"Watch8,1","product":"Watch8,1","marketname":"Apple Watch Ultra 4","characteristics":null}
+{"key":"homor_robot_phone","manufacturer":"HONOR","brand":"HONOR","model":"APH-AN00","device":"Alpha","product":"Alpha","marketname":"HONOR Robot Phone","characteristics":null}
+{"key":"honor_gt","manufacturer":"HONOR","brand":"HONOR","model":"AMG-AN00","device":"MinaGT","product":"MinaGT","marketname":"HONOR GT","characteristics":null}
+{"key":"honor_gt_pro","manufacturer":"HONOR","brand":"HONOR","model":"PPG-AN00","device":"PhilippeGT","product":"PhilippeGT","marketname":"HONOR GT Pro","characteristics":null}
+{"key":"honor_magic","manufacturer":"HONOR","brand":"HONOR","model":"NTS-AL00","device":"Natasha","product":"Natasha","marketname":"HONOR Magic","characteristics":null}
+{"key":"honor_magic_2","manufacturer":"HONOR","brand":"HONOR","model":"TNY-AL00","device":"Tony","product":"Tony","marketname":"HONOR Magic 2","characteristics":null}
+{"key":"honor_magic_3","manufacturer":"HONOR","brand":"HONOR","model":"ELZ-AN00","device":"Elizabeth","product":"Elizabeth","marketname":"HONOR Magic 3","characteristics":null}
+{"key":"honor_magic_3_pro","manufacturer":"HONOR","brand":"HONOR","model":"ELZ-AN10","device":"Elizabeth","product":"Elizabeth","marketname":"HONOR Magic 3 Pro","characteristics":null}
+{"key":"honor_magic_3_ultimate","manufacturer":"HONOR","brand":"HONOR","model":"ELZ-AN20","device":"Elizabeth","product":"Elizabeth","marketname":"HONOR Magic 3 Ultimate","characteristics":null}
+{"key":"honor_magic_4","manufacturer":"HONOR","brand":"HONOR","model":"LGE-AN00","device":"Lange","product":"Lange","marketname":"HONOR Magic 4","characteristics":null}
+{"key":"honor_magic_4_pro","manufacturer":"HONOR","brand":"HONOR","model":"LGE-AN10","device":"Lange","product":"Lange","marketname":"HONOR Magic 4 Pro","characteristics":null}
+{"key":"honor_magic_4_ultimate","manufacturer":"HONOR","brand":"HONOR","model":"LGE-AN20","device":"Lange","product":"Lange","marketname":"HONOR Magic 4 Ultimate","characteristics":null}
+{"key":"honor_magic_5","manufacturer":"HONOR","brand":"HONOR","model":"PGT-AN00","device":"Piaget","product":"Piaget","marketname":"HONOR Magic 5","characteristics":null}
+{"key":"honor_magic_5_pro","manufacturer":"HONOR","brand":"HONOR","model":"PGT-AN10","device":"Piaget","product":"Piaget","marketname":"HONOR Magic 5 Pro","characteristics":null}
+{"key":"honor_magic_5_ultimate","manufacturer":"HONOR","brand":"HONOR","model":"PGT-AN20","device":"Piaget","product":"Piaget","marketname":"HONOR Magic 5 Ultimate","characteristics":null}
+{"key":"honor_magic_6","manufacturer":"HONOR","brand":"HONOR","model":"BVL-AN00","device":"Bvlgari","product":"Bvlgari","marketname":"HONOR Magic 6","characteristics":null}
+{"key":"honor_magic_6_pro","manufacturer":"HONOR","brand":"HONOR","model":"BVL-AN16","device":"Bvlgari","product":"Bvlgari","marketname":"HONOR Magic 6 Pro","characteristics":null}
+{"key":"honor_magic_6_rsr","manufacturer":"HONOR","brand":"HONOR","model":"BVL-AN20","device":"Bvlgari","product":"Bvlgari","marketname":"HONOR Magic 6 RSR","characteristics":null}
+{"key":"honor_magic_6_ultimate","manufacturer":"HONOR","brand":"HONOR","model":"BVL-AN20","device":"Bvlgari","product":"Bvlgari","marketname":"HONOR Magic 6 Ultimate","characteristics":null}
+{"key":"honor_magic_7","manufacturer":"HONOR","brand":"HONOR","model":"PTP-AN60","device":"Philippe","product":"Philippe","marketname":"HONOR Magic 7","characteristics":null}
+{"key":"honor_magic_7_pro","manufacturer":"HONOR","brand":"HONOR","model":"PTP-AN70","device":"Patek","product":"Patek","marketname":"HONOR Magic 7 Pro","characteristics":null}
+{"key":"honor_magic_7_rsr","manufacturer":"HONOR","brand":"HONOR","model":"PTP-AN20","device":"Patek","product":"Patek","marketname":"HONOR Magic 7 RSR","characteristics":null}
+{"key":"honor_magic_8","manufacturer":"HONOR","brand":"HONOR","model":"BKQ-AN80","device":"Bacchus","product":"Bacchus","marketname":"HONOR Magic 8","characteristics":null}
+{"key":"honor_magic_8_pro","manufacturer":"HONOR","brand":"HONOR","model":"BKQ-AN90","device":"Beryl","product":"Beryl","marketname":"HONOR Magic 8 Pro","characteristics":null}
+{"key":"honor_magic_8_pro_air","manufacturer":"HONOR","brand":"HONOR","model":"LDY-AN00","device":"Lindy","product":"Lindy","marketname":"HONOR Magic 8 Pro Air","characteristics":null}
+{"key":"honor_magic_8_rsr","manufacturer":"HONOR","brand":"HONOR","model":"BKQ-AN20","device":"Kurt Geiger","product":"Kurt Geiger","marketname":"HONOR Magic 8 RSR","characteristics":null}
+{"key":"honor_magic_9","manufacturer":"HONOR","brand":"HONOR","model":"MLY-AN00","device":"Molly","product":"Molly","marketname":"HONOR Magic 9","characteristics":null}
+{"key":"honor_magic_9_pro_max","manufacturer":"HONOR","brand":"HONOR","model":"WKL-AN80","device":"Twinkle","product":"Twinkle","marketname":"HONOR Magic 9 Pro Max","characteristics":null}
+{"key":"honor_magic_9_super_edition","manufacturer":"HONOR","brand":"HONOR","model":"MLM-AN00","device":"MollyM","product":"MollyM","marketname":"Honor Magic 9 Super Edition","characteristics":null}
+{"key":"honor_magic_v","manufacturer":"HONOR","brand":"HONOR","model":"MGI-AN00","device":"Maggie","product":"Maggie","marketname":"HONOR Magic V","characteristics":null}
+{"key":"honor_magic_v2","manufacturer":"HONOR","brand":"HONOR","model":"VER-AN10","device":"Veyron","product":"Veyron","marketname":"HONOR Magic V 2","characteristics":null}
+{"key":"honor_magic_v2_rsr","manufacturer":"HONOR","brand":"HONOR","model":"VER-AN10","device":"Veyron","product":"Veyron","marketname":"HONOR Magic V2 RSR","characteristics":null}
+{"key":"honor_magic_v2_ultimate","manufacturer":"HONOR","brand":"HONOR","model":"VER-AN10","device":"Veyron","product":"Veyron","marketname":"HONOR Magic V2 Ultimate","characteristics":null}
+{"key":"honor_magic_v3","manufacturer":"HONOR","brand":"HONOR","model":"FCP-AN20","device":"FalconP","product":"FalconP","marketname":"HONOR Magic V3","characteristics":null}
+{"key":"honor_magic_v5","manufacturer":"HONOR","brand":"HONOR","model":"MBH-AN10","device":"Maybach","product":"Maybach","marketname":"HONOR Magic V5","characteristics":null}
+{"key":"honor_magic_v6","manufacturer":"HONOR","brand":"HONOR","model":"PNM-AN20","device":"Phenom","product":"Phenom","marketname":"HONOR Magic V6","characteristics":null}
+{"key":"honor_magic_v_flip","manufacturer":"HONOR","brand":"HONOR","model":"LRA-AN00","device":"Lyra","product":"Lyra","marketname":"HONOR Magic V Flip","characteristics":null}
+{"key":"honor_magic_v_flip_2","manufacturer":"HONOR","brand":"HONOR","model":"CLE-AN00","device":"Celine","product":"Celine","marketname":"HONOR Magic V Flip2","characteristics":null}
+{"key":"honor_magic_vs","manufacturer":"HONOR","brand":"HONOR","model":"FRI-AN00","device":"Ferrari","product":"Ferrari","marketname":"HONOR Magic Vs","characteristics":null}
+{"key":"honor_magic_vs_2","manufacturer":"HONOR","brand":"HONOR","model":"VER-AN00","device":"VeyronS","product":"VeyronS","marketname":"HONOR Magic Vs 2","characteristics":null}
+{"key":"honor_magic_vs_3","manufacturer":"HONOR","brand":"HONOR","model":"FLC-AN00","device":"Falcon","product":"Falcon","marketname":"HONOR Magic Vs 3","characteristics":null}
+{"key":"honor_magic_vs_ultimate","manufacturer":"HONOR","brand":"HONOR","model":"FRI-AN10","device":"Ferrari","product":"Ferrari","marketname":"Honor Magic Vs Ultimate","characteristics":null}
+{"key":"honor_magicpad","manufacturer":"HONOR","brand":"HONOR","model":"GDI-W09","device":"Gaudi","product":"Gaudi","marketname":"HONOR MagicPad","characteristics":"tablet"}
+{"key":"honor_magicpad_2","manufacturer":"HONOR","brand":"HONOR","model":"ROD2-W09","device":"Rolland2","product":"Rolland2","marketname":"HONOR MagicPad 2","characteristics":"tablet"}
+{"key":"honor_magicpad_3","manufacturer":"HONOR","brand":"HONOR","model":"CGA-W00","device":"Changan","product":"Changan","marketname":"HONOR MagicPad 3","characteristics":"tablet"}
+{"key":"honor_magicpad_3_12.5","manufacturer":"HONOR","brand":"HONOR","model":"CGL-W00","device":"Changle","product":"Changle","marketname":"HONOR MagicPad 3 12.5","characteristics":"tablet"}
+{"key":"honor_magicpad_3_pro_12.3","manufacturer":"HONOR","brand":"HONOR","model":"YLE-W09","device":"Yongle","product":"Yongle","marketname":"HONOR MagicPad 3 Pro 12.3","characteristics":"tablet"}
+{"key":"honor_magicpad_3_pro_13.3","manufacturer":"HONOR","brand":"HONOR","model":"YLP-W00","device":"YongleP","product":"YongleP","marketname":"HONOR MagicPad 3 Pro 13.3","characteristics":"tablet"}
+{"key":"honor_magicpad_4","manufacturer":"HONOR","brand":"HONOR","model":"MLA-W09","device":"Mulan","product":"Mulan","marketname":"HONOR MagicPad 4","characteristics":"tablet"}
+{"key":"honor_pad_10","manufacturer":"HONOR","brand":"HONOR","model":"HEY3-W10","device":"Hendry3","product":"Hendry3","marketname":"HONOR Pad 10","characteristics":"tablet"}
+{"key":"honor_pad_10_pro","manufacturer":"HONOR","brand":"HONOR","model":"ROL-W10","device":"Rowling","product":"Rowling","marketname":"HONOR Pad 10 Pro","characteristics":"tablet"}
+{"key":"honor_pad_2","manufacturer":"HONOR","brand":"HONOR","model":"JDN-AL00","device":"Jordan","product":"Jordan","marketname":"HONOR Pad 2","characteristics":"tablet"}
+{"key":"honor_pad_20","manufacturer":"HONOR","brand":"HONOR","model":"HEY4-AN00","device":"Hendry4","product":"Hendry4","marketname":"HONOR Pad 20","characteristics":"tablet"}
+{"key":"honor_pad_5_10.1","manufacturer":"HONOR","brand":"HONOR","model":"AGS2-AL00HN","device":"Agassi2","product":"Agassi2","marketname":"HONOR Pad 5 10.1","characteristics":"tablet"}
+{"key":"honor_pad_5_8","manufacturer":"HONOR","brand":"HONOR","model":"JDN2-AL00HN","device":"Jordan2","product":"Jordan2","marketname":"HONOR Pad 5 8","characteristics":"tablet"}
+{"key":"honor_pad_6","manufacturer":"HONOR","brand":"HONOR","model":"AGS3-AL09HN","device":"Agassi3","product":"Agassi3","marketname":"HONOR Pad 6","characteristics":"tablet"}
+{"key":"honor_pad_7","manufacturer":"HONOR","brand":"HONOR","model":"AGM3-AL09HN","device":"Agassi3M","product":"Agassi3M","marketname":"HONOR Pad 7","characteristics":"tablet"}
+{"key":"honor_pad_8","manufacturer":"HONOR","brand":"HONOR","model":"HEY-W09","device":"Hendry","product":"Hendry","marketname":"HONOR Pad 8","characteristics":"tablet"}
+{"key":"honor_pad_9","manufacturer":"HONOR","brand":"HONOR","model":"HEY2-W19","device":"Hendry2","product":"Hendry2","marketname":"HONOR Pad 9","characteristics":"tablet"}
+{"key":"honor_pad_9_pro","manufacturer":"HONOR","brand":"HONOR","model":"ROD-W19","device":"Rolland","product":"Rolland","marketname":"HONOR Pad 9 Pro","characteristics":"tablet"}
+{"key":"honor_pad_gt","manufacturer":"HONOR","brand":"HONOR","model":"ROL-W60","device":"Rowling","product":"Rowling","marketname":"HONOR Pad GT","characteristics":"tablet"}
+{"key":"honor_pad_gt_2_pro","manufacturer":"HONOR","brand":"HONOR","model":"CHG-W60","device":"Changle","product":"Changle","marketname":"HONOR Pad GT2 Pro","characteristics":"tablet"}
+{"key":"honor_pad_gt_pro","manufacturer":"HONOR","brand":"HONOR","model":"ROD2-W69","device":"Rolland2","product":"Rolland2","marketname":"HONOR Pad GT Pro","characteristics":"tablet"}
+{"key":"honor_pad_v6","manufacturer":"HONOR","brand":"HONOR","model":"KJR-W09","device":"KarajanR","product":"KarajanR","marketname":"HONOR Pad V6","characteristics":"tablet"}
+{"key":"honor_pad_v7","manufacturer":"HONOR","brand":"HONOR","model":"KRJ2-AN00","device":"Karajan2","product":"Karajan2","marketname":"HONOR Pad V7","characteristics":"tablet"}
+{"key":"honor_pad_v7_pro","manufacturer":"HONOR","brand":"HONOR","model":"BRT-AN09","device":"Britten","product":"Britten","marketname":"HONOR Pad V7 Pro","characteristics":"tablet"}
+{"key":"honor_pad_v8","manufacturer":"HONOR","brand":"HONOR","model":"RT-W09","device":"Britten","product":"Britten","marketname":"HONOR Pad V8","characteristics":"tablet"}
+{"key":"honor_pad_v8_pro","manufacturer":"HONOR","brand":"HONOR","model":"ROD-W09","device":"Rolland","product":"Rolland","marketname":"HONOR Pad V8 Pro","characteristics":"tablet"}
+{"key":"honor_pad_v9","manufacturer":"HONOR","brand":"HONOR","model":"ROL-W10","device":"Rowling","product":"Rowling","marketname":"HONOR Pad V9","characteristics":"tablet"}
+{"key":"honor_win_2","manufacturer":"HONOR","brand":"HONOR","model":"BRM-AN00","device":"BarrettM","product":"BarrettM","marketname":"HONOR WIN2","characteristics":null}
+{"key":"honor_win_rt_2","manufacturer":"HONOR","brand":"HONOR","model":"BRT-AN00","device":"Barrett","product":"Barrett","marketname":"HONOR WIN RT2","characteristics":null}
+{"key":"honor_win_turbo","manufacturer":"HONOR","brand":"HONOR","model":"SER-AN00","device":"Saber","product":"Saber","marketname":"HONOR WIN Turbo","characteristics":null}
+{"key":"honor_win_turbo_2","manufacturer":"HONOR","brand":"HONOR","model":"BRS-AN00","device":"BarrettS","product":"BarrettS","marketname":"HONOR WIN Turbo2","characteristics":null}
+{"key":"huawei_mate_10","manufacturer":"HUAWEI","brand":"HUAWEI","model":"ALP-AL00","device":"Alps","product":"Alps","marketname":"HUAWEI Mate 10","characteristics":null}
+{"key":"huawei_mate_10_porsche_design","manufacturer":"HUAWEI","brand":"HUAWEI","model":"BLA-AL0","device":"Blanc","product":"Blanc","marketname":"Huawei Mate 10 Porsche Design","characteristics":null}
+{"key":"huawei_mate_10_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"BLA-AL00","device":"Blanc","product":"Blanc","marketname":"HUAWEI Mate 10 Pro","characteristics":null}
+{"key":"huawei_mate_20","manufacturer":"HUAWEI","brand":"HUAWEI","model":"HMA-AL00","device":"Hima","product":"Hima","marketname":"HUAWEI Mate 20","characteristics":null}
+{"key":"huawei_mate_20_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"LYA-AL10","device":"Laya","product":"Laya","marketname":"HUAWEI Mate 20 Pro","characteristics":null}
+{"key":"huawei_mate_20_rs_porsche_design","manufacturer":"HUAWEI","brand":"HUAWEI","model":"LYA-AL00P","device":"Laya","product":"Laya","marketname":"HUAWEI Mate 20 RS Porsche Design","characteristics":null}
+{"key":"huawei_mate_20x","manufacturer":"HUAWEI","brand":"HUAWEI","model":"EVR-AL00","device":"Ever","product":"Ever","marketname":"HUAWEI Mate 20X","characteristics":null}
+{"key":"huawei_mate_30","manufacturer":"HUAWEI","brand":"HUAWEI","model":"TAS-AL00","device":"Taurus","product":"Taurus","marketname":"HUAWEI Mate 30","characteristics":null}
+{"key":"huawei_mate_30_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"LIO-AL00","device":"Lion","product":"Lion","marketname":"HUAWEI Mate 30 Pro","characteristics":null}
+{"key":"huawei_mate_30_rs_porsche_design","manufacturer":"HUAWEI","brand":"HUAWEI","model":"LIO-AN00P","device":"Lion","product":"Lion","marketname":"HUAWEI Mate 30 RS Porsche Design","characteristics":null}
+{"key":"huawei_mate_30e_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"LIO-AN00m","device":"Lion","product":"Lion","marketname":"HUAWEI Mate 30E Pro","characteristics":null}
+{"key":"huawei_mate_40","manufacturer":"HUAWEI","brand":"HUAWEI","model":"OCE-AN10","device":"Ocean","product":"Ocean","marketname":"HUAWEI Mate 40","characteristics":null}
+{"key":"huawei_mate_40_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"NOH-AN01","device":"Noah","product":"Noah","marketname":"HUAWEI Mate 40 Pro","characteristics":null}
+{"key":"huawei_mate_40_pro+","manufacturer":"HUAWEI","brand":"HUAWEI","model":"NOP-AN00","device":"NoahP","product":"NoahP","marketname":"HUAWEI Mate 40 Pro+","characteristics":null}
+{"key":"huawei_mate_40_rs_porsche_design","manufacturer":"HUAWEI","brand":"HUAWEI","model":"NOP-AN00","device":"NoahP","product":"NoahP","marketname":"HUAWEI Mate 40 RS Porsche Design","characteristics":null}
+{"key":"huawei_mate_40e","manufacturer":"HUAWEI","brand":"HUAWEI","model":"OCE-AN50","device":"Ocean","product":"Ocean","marketname":"HUAWEI Mate 40E","characteristics":null}
+{"key":"huawei_mate_40e_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"NOH-AN80","device":"Noah","product":"Noah","marketname":"HUAWEI Mate 40E Pro","characteristics":null}
+{"key":"huawei_mate_50","manufacturer":"HUAWEI","brand":"HUAWEI","model":"CET-AL00","device":"Cetus","product":"Cetus","marketname":"HUAWEI Mate 50","characteristics":null}
+{"key":"huawei_mate_50_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"DCO-AL00","device":"Draco","product":"Draco","marketname":"HUAWEI Mate 50 Pro","characteristics":null}
+{"key":"huawei_mate_50_rs_porsche_design","manufacturer":"HUAWEI","brand":"HUAWEI","model":"DCO-AL00","device":"Draco","product":"Draco","marketname":"HUAWEI Mate 50 RS Porsche Design","characteristics":null}
+{"key":"huawei_mate_50e","manufacturer":"HUAWEI","brand":"HUAWEI","model":"CET-AL60","device":"Cetus-","product":"Cetus-","marketname":"HUAWEI Mate 50E","characteristics":null}
+{"key":"huawei_mate_60","manufacturer":"HUAWEI","brand":"HUAWEI","model":"BRA-AL00","device":"Barry","product":"Barry","marketname":"HUAWEI Mate 60","characteristics":null}
+{"key":"huawei_mate_60_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"ALN-AL80","device":"Allen","product":"Allen","marketname":"HUAWEI Mate 60 Pro","characteristics":null}
+{"key":"huawei_mate_60_pro+","manufacturer":"HUAWEI","brand":"HUAWEI","model":"ALN-AL10","device":"Allen","product":"Allen","marketname":"HUAWEI Mate 60 Pro+","characteristics":null}
+{"key":"huawei_mate_60_rs_ultimate_design","manufacturer":"HUAWEI","brand":"HUAWEI","model":"ALN-AL10","device":"Allen","product":"Allen","marketname":"HUAWEI Mate 60 RS ULTIMATE DESIGN","characteristics":null}
+{"key":"huawei_mate_70","manufacturer":"HUAWEI","brand":"HUAWEI","model":"CLS-AL30","device":"Celestial","product":"Celestial","marketname":"HUAWEI Mate 70","characteristics":null}
+{"key":"huawei_mate_70_air","manufacturer":"HUAWEI","brand":"HUAWEI","model":"SUP-AL90","device":"Superman","product":"Superman","marketname":"HUAWEI Mate 70 Air","characteristics":null}
+{"key":"huawei_mate_70_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"PLR-AL30","device":"Pillar","product":"Pillar","marketname":"HUAWEI Mate 70 Pro","characteristics":null}
+{"key":"huawei_mate_70_pro+","manufacturer":"HUAWEI","brand":"HUAWEI","model":"PLA-AL10","device":"Pillar+","product":"Pillar+","marketname":"HUAWEI Mate 70 Pro+","characteristics":null}
+{"key":"huawei_mate_70_rs_ultimate_design","manufacturer":"HUAWEI","brand":"HUAWEI","model":"PLU-AL10","device":"PillarU","product":"PillarU","marketname":"HUAWEI Mate 70 RS ULTIMATE DESIGN","characteristics":null}
+{"key":"huawei_mate_8","manufacturer":"HUAWEI","brand":"HUAWEI","model":"NXT-AL10","device":"Next","product":"Next","marketname":"HUAWEI Mate 8","characteristics":null}
+{"key":"huawei_mate_80","manufacturer":"HUAWEI","brand":"HUAWEI","model":"VYG-AL30","device":"Voyager","product":"Voyager","marketname":"HUAWEI Mate 80","characteristics":null}
+{"key":"huawei_mate_80_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"SGT-AL00","device":"Sagittarius","product":"Sagittarius","marketname":"HUAWEI Mate 80 Pro","characteristics":null}
+{"key":"huawei_mate_80_pro_max","manufacturer":"HUAWEI","brand":"HUAWEI","model":"SGT-AL10","device":"Sagittarius","product":"Sagittarius","marketname":"HUAWEI Mate 80 Pro Max","characteristics":null}
+{"key":"huawei_mate_80_rs_ultimate_design","manufacturer":"HUAWEI","brand":"HUAWEI","model":"SGU-AL10","device":"SagittariusU","product":"SagittariusU","marketname":"HUAWEI Mate 80 RS ULTIMATE DESIGN","characteristics":null}
+{"key":"huawei_mate_9","manufacturer":"HUAWEI","brand":"HUAWEI","model":"MHA-AL00","device":"Manhattan","product":"Manhattan","marketname":"HUAWEI Mate 9","characteristics":null}
+{"key":"huawei_mate_90","manufacturer":"HUAWEI","brand":"HUAWEI","model":"HLS-AL00","device":"Halos","product":"Halos","marketname":"HUAWEI Mate 90","characteristics":null}
+{"key":"huawei_mate_90_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"CMS-AL20","device":"Cosmos","product":"Cosmos","marketname":"HUAWEI Mate 90 Pro","characteristics":null}
+{"key":"huawei_mate_90_pro_max","manufacturer":"HUAWEI","brand":"HUAWEI","model":"CMM-AL10","device":"CosmosM","product":"CosmosM","marketname":"HUAWEI Mate 90 Pro Max","characteristics":null}
+{"key":"huawei_mate_90_pro_max_collectors_edition","manufacturer":"HUAWEI","brand":"HUAWEI","model":"CMM-AL10","device":"CosmosM","product":"CosmosM","marketname":"HUAWEI Mate 90 Pro Max Collectors Edition","characteristics":null}
+{"key":"huawei_mate_90_rs_ultimate_design","manufacturer":"HUAWEI","brand":"HUAWEI","model":"CMU-AL10","device":"CosmosU","product":"CosmosU","marketname":"HUAWEI Mate 90 RS ULTIMATE DESIGN","characteristics":null}
+{"key":"huawei_mate_9_porsche_design","manufacturer":"HUAWEI","brand":"HUAWEI","model":"LON-AL00","device":"Longland","product":"Longland","marketname":"Huawei Mate 9 Porsche Design","characteristics":null}
+{"key":"huawei_mate_9_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"LON-AL00","device":"Longland","product":"Longland","marketname":"HUAWEI Mate 9 Pro","characteristics":null}
+{"key":"huawei_mate_rs_porsche_design","manufacturer":"HUAWEI","brand":"HUAWEI","model":"NEO-AL00","device":"Neo","product":"Neo","marketname":"HUAWEI Mate RS Porsche Design","characteristics":null}
+{"key":"huawei_mate_x","manufacturer":"HUAWEI","brand":"HUAWEI","model":"TAH-AN00","device":"Tahiti","product":"Tahiti","marketname":"HUAWEI Mate X","characteristics":null}
+{"key":"huawei_mate_x2","manufacturer":"HUAWEI","brand":"HUAWEI","model":"TET-AN50","device":"Teton","product":"Teton","marketname":"HUAWEI Mate X2","characteristics":null}
+{"key":"huawei_mate_x3","manufacturer":"HUAWEI","brand":"HUAWEI","model":"ALT-AL00","device":"Alta","product":"Alta","marketname":"HUAWEI Mate X3","characteristics":null}
+{"key":"huawei_mate_x5","manufacturer":"HUAWEI","brand":"HUAWEI","model":"ALT-AL10","device":"Alta","product":"Alta","marketname":"HUAWEI Mate X5","characteristics":null}
+{"key":"huawei_mate_x6","manufacturer":"HUAWEI","brand":"HUAWEI","model":"ICL-AL20","device":"Icelan","product":"Icelan","marketname":"HUAWEI Mate X6","characteristics":null}
+{"key":"huawei_mate_x7","manufacturer":"HUAWEI","brand":"HUAWEI","model":"DEL-AL20","device":"Delphi","product":"Delphi","marketname":"HUAWEI Mate X7","characteristics":null}
+{"key":"huawei_mate_xs","manufacturer":"HUAWEI","brand":"HUAWEI","model":"TAH-AN00m","device":"Tahiti","product":"Tahiti","marketname":"HUAWEI Mate Xs","characteristics":null}
+{"key":"huawei_mate_xs_2","manufacturer":"HUAWEI","brand":"HUAWEI","model":"PAL-AL10","device":"Palau","product":"Palau","marketname":"HUAWEI Mate Xs 2","characteristics":null}
+{"key":"huawei_mate_xt_2_ultimate_design","manufacturer":"HUAWEI","brand":"HUAWEI","model":"LAP-AL10","device":"Laptua","product":"Laptua","marketname":"HUAWEI Mate XT 2 ULTIMATE DESIGN","characteristics":null}
+{"key":"huawei_mate_xt_ultimate_design","manufacturer":"HUAWEI","brand":"HUAWEI","model":"GRL-AL10","device":"Greenlan","product":"Greenlan","marketname":"HUAWEI Mate XT ULTIMATE DESIGN","characteristics":null}
+{"key":"huawei_mate_xts_ultimate_design","manufacturer":"HUAWEI","brand":"HUAWEI","model":"GRL-AL20","device":"Greenlan","product":"Greenlan","marketname":"HUAWEI Mate XTs ULTIMATE DESIGN","characteristics":null}
+{"key":"huawei_matepad","manufacturer":"HUAWEI","brand":"HUAWEI","model":"BAH3-AN10","device":"Bach3","product":"Bach3","marketname":"HUAWEI MatePad","characteristics":"tablet"}
+{"key":"huawei_matepad_10.8英寸","manufacturer":"HUAWEI","brand":"HUAWEI","model":"SCMR-AL09","device":"SchumannR","product":"SchumannR","marketname":"HUAWEI MatePad 10.8 英寸","characteristics":"tablet"}
+{"key":"huawei_matepad_11.5","manufacturer":"HUAWEI","brand":"HUAWEI","model":"TXZ-AL10","device":"Taoxingzhi","product":"Taoxingzhi","marketname":"HUAWEI MatePad 11.5","characteristics":"tablet"}
+{"key":"huawei_matepad_11.5_2024","manufacturer":"HUAWEI","brand":"HUAWEI","model":"BTKR-W00","device":"BartokR","product":"BartokR","marketname":"HUAWEI MatePad 11.5 2024","characteristics":"tablet"}
+{"key":"huawei_matepad_11.5s","manufacturer":"HUAWEI","brand":"HUAWEI","model":"TGR-W10","device":"Tagore","product":"Tagore","marketname":"HUAWEI MatePad 11.5 S","characteristics":"tablet"}
+{"key":"huawei_matepad_11.5s_2025","manufacturer":"HUAWEI","brand":"HUAWEI","model":"SLG-W50","device":"Salinger","product":"Salinger","marketname":"HUAWEI MatePad 11.5 S 2025","characteristics":"tablet"}
+{"key":"huawei_matepad_11.5s_灵动款","manufacturer":"HUAWEI","brand":"HUAWEI","model":"DMG-W00","device":"Domingo","product":"Domingo","marketname":"HUAWEI MatePad 11.5 S 灵动款","characteristics":"tablet"}
+{"key":"huawei_matepad_11英寸","manufacturer":"HUAWEI","brand":"HUAWEI","model":"DBY-W09","device":"Debussy","product":"Debussy","marketname":"HUAWEI MatePad 11 英寸","characteristics":"tablet"}
+{"key":"huawei_matepad_11英寸_2023","manufacturer":"HUAWEI","brand":"HUAWEI","model":"DBR-W10","device":"DebussyR","product":"DebussyR","marketname":"HUAWEI MatePad 11 英寸 2023","characteristics":"tablet"}
+{"key":"huawei_matepad_2022","manufacturer":"HUAWEI","brand":"HUAWEI","model":"BAH4-AL10","device":"Bach4","product":"Bach4","marketname":"HUAWEI MatePad 2022","characteristics":"tablet"}
+{"key":"huawei_matepad_2023","manufacturer":"HUAWEI","brand":"HUAWEI","model":"BTK-AL00","device":"Bartok","product":"Bartok","marketname":"HUAWEI MatePad 2023","characteristics":"tablet"}
+{"key":"huawei_matepad_air_11.5英寸","manufacturer":"HUAWEI","brand":"HUAWEI","model":"DBY2-AL00","device":"Debussy2","product":"Debussy2","marketname":"HUAWEI MatePad Air 11.5 英寸","characteristics":"tablet"}
+{"key":"huawei_matepad_air_12英寸","manufacturer":"HUAWEI","brand":"HUAWEI","model":"BKY-W21","device":"Banksy","product":"Banksy","marketname":"HUAWEI MatePad Air 12 英寸","characteristics":"tablet"}
+{"key":"huawei_matepad_air_12英寸_2025","manufacturer":"HUAWEI","brand":"HUAWEI","model":"LRT-W30","device":"Laurent","product":"Laurent","marketname":"HUAWEI MatePad Air 12 英寸 2025","characteristics":"tablet"}
+{"key":"huawei_matepad_mini","manufacturer":"HUAWEI","brand":"HUAWEI","model":"MLR-AL10","device":"Mclaren","product":"Mclaren","marketname":"HUAWEI MatePad Mini","characteristics":"tablet"}
+{"key":"huawei_matepad_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"MRX-AN19","device":"Marx","product":"Marx","marketname":"HUAWEI MatePad Pro","characteristics":"tablet"}
+{"key":"huawei_matepad_pro_10.8英寸_2021","manufacturer":"HUAWEI","brand":"HUAWEI","model":"MRR-W39","device":"MarxR","product":"MarxR","marketname":"HUAWEI MatePad Pro 10.8 英寸 2021","characteristics":"tablet"}
+{"key":"huawei_matepad_pro_11英寸","manufacturer":"HUAWEI","brand":"HUAWEI","model":"GOT-AL19","device":"Goethe","product":"Goethe","marketname":"HUAWEI MatePad Pro 11 英寸","characteristics":"tablet"}
+{"key":"huawei_matepad_pro_11英寸_2024","manufacturer":"HUAWEI","brand":"HUAWEI","model":"XYAO-W00","device":"Xiaoyao","product":"Xiaoyao","marketname":"HUAWEI MatePad Pro 11 英寸 2024","characteristics":"tablet"}
+{"key":"huawei_matepad_pro_12.2英寸","manufacturer":"HUAWEI","brand":"HUAWEI","model":"MRO-AL10","device":"Miro","product":"Miro","marketname":"HUAWEI MatePad Pro 12.2 英寸","characteristics":"tablet"}
+{"key":"huawei_matepad_pro_12.2英寸_2025","manufacturer":"HUAWEI","brand":"HUAWEI","model":"MRDI-W20","device":"Morandi","product":"Morandi","marketname":"HUAWEI MatePad Pro 12.2 英寸 2025","characteristics":"tablet"}
+{"key":"huawei_matepad_pro_12.6英寸_2021","manufacturer":"HUAWEI","brand":"HUAWEI","model":"WGR-AN19","device":"Wagner","product":"Wagner","marketname":"HUAWEI MatePad Pro 12.6 英寸 2021","characteristics":"tablet"}
+{"key":"huawei_matepad_pro_12.6英寸_2022","manufacturer":"HUAWEI","brand":"HUAWEI","model":"WGRR-W19","device":"WagnerR","product":"WagnerR","marketname":"HUAWEI MatePad Pro 12.6 英寸 2022","characteristics":"tablet"}
+{"key":"huawei_matepad_pro_12英寸","manufacturer":"HUAWEI","brand":"HUAWEI","model":"DAL-W00","device":"Dali","product":"Dali","marketname":"HUAWEI MatePad Pro 12 英寸","characteristics":"tablet"}
+{"key":"huawei_matepad_pro_13.2英寸","manufacturer":"HUAWEI","brand":"HUAWEI","model":"PCE-AL40","device":"Poincare","product":"Poincare","marketname":"HUAWEI MatePad Pro 13.2 英寸","characteristics":"tablet"}
+{"key":"huawei_matepad_pro_13.2英寸_2025","manufacturer":"HUAWEI","brand":"HUAWEI","model":"WEB-AL00","device":"Weber","product":"Weber","marketname":"HUAWEI MatePad Pro 13.2 英寸 2025","characteristics":"tablet"}
+{"key":"huawei_matepad_pro_max","manufacturer":"HUAWEI","brand":"HUAWEI","model":"GEM-W10","device":"Gellman","product":"Gellman","marketname":"HUAWEI MatePad Pro Max","characteristics":"tablet"}
+{"key":"huawei_matepad_pro_tablet","manufacturer":"HUAWEI","brand":"HUAWEI","model":"HUAWEI MatePad Pro","device":null,"product":null,"marketname":"HUAWEI MatePad Pro","characteristics":"tablet,nosdcard"}
+{"key":"huawei_nova","manufacturer":"HUAWEI","brand":"HUAWEI","model":"CAZ-AL10","device":"Cannes","product":"Cannes","marketname":"HUAWEI nova","characteristics":null}
+{"key":"huawei_nova_10","manufacturer":"HUAWEI","brand":"HUAWEI","model":"NCO-AL00","device":"Nicole","product":"Nicole","marketname":"HUAWEI nova 10","characteristics":null}
+{"key":"huawei_nova_10_lite","manufacturer":"HUAWEI","brand":"HUAWEI","model":"JLN-AL00","device":"JuliaQN","product":"JuliaQN","marketname":"HUAWEI nova 10 lite","characteristics":null}
+{"key":"huawei_nova_10_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"GLA-AL00","device":"Gloria","product":"Gloria","marketname":"HUAWEI nova 10 Pro","characteristics":null}
+{"key":"huawei_nova_10_se","manufacturer":"HUAWEI","brand":"HUAWEI","model":"BNE-AL00","device":"Bonnie","product":"Bonnie","marketname":"HUAWEI nova 10 SE","characteristics":null}
+{"key":"huawei_nova_10z","manufacturer":"HUAWEI","brand":"HUAWEI","model":"CHA-AL80","device":"Chanel","product":"Chanel","marketname":"HUAWEI nova 10z","characteristics":null}
+{"key":"huawei_nova_11","manufacturer":"HUAWEI","brand":"HUAWEI","model":"FOA-AL00","device":"Fiona","product":"Fiona","marketname":"HUAWEI nova 11","characteristics":null}
+{"key":"huawei_nova_11_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"GOA-AL80","device":"Gloria","product":"Gloria","marketname":"HUAWEI nova 11 Pro","characteristics":null}
+{"key":"huawei_nova_11_se","manufacturer":"HUAWEI","brand":"HUAWEI","model":"BON-AL00","device":"Bonnie","product":"Bonnie","marketname":"HUAWEI nova 11 SE","characteristics":null}
+{"key":"huawei_nova_11_ultra","manufacturer":"HUAWEI","brand":"HUAWEI","model":"GOA-AL80U","device":"Gloria","product":"Gloria","marketname":"HUAWEI nova 11 Ultra","characteristics":null}
+{"key":"huawei_nova_12","manufacturer":"HUAWEI","brand":"HUAWEI","model":"BLK-AL00","device":"Blake","product":"Blake","marketname":"HUAWEI nova 12","characteristics":null}
+{"key":"huawei_nova_12_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"ADA-AL00","device":"Adela","product":"Adela","marketname":"HUAWEI nova 12 Pro","characteristics":null}
+{"key":"huawei_nova_12_ultra","manufacturer":"HUAWEI","brand":"HUAWEI","model":"ADA-AL10U","device":"Adela","product":"Adela","marketname":"HUAWEI nova 12 Ultra","characteristics":null}
+{"key":"huawei_nova_12_活力版","manufacturer":"HUAWEI","brand":"HUAWEI","model":"FIN-AL60a","device":"Fiona","product":"Fiona","marketname":"HUAWEI nova 12 活力版","characteristics":null}
+{"key":"huawei_nova_13","manufacturer":"HUAWEI","brand":"HUAWEI","model":"BLK-AL80","device":"Blake","product":"Blake","marketname":"HUAWEI nova 13","characteristics":null}
+{"key":"huawei_nova_13_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"MIS-AL00","device":"MillaS","product":"MillaS","marketname":"HUAWEI nova 13 Pro","characteristics":null}
+{"key":"huawei_nova_14","manufacturer":"HUAWEI","brand":"HUAWEI","model":"TLR-AL00","device":"Taylor","product":"Taylor","marketname":"HUAWEI nova 14","characteristics":null}
+{"key":"huawei_nova_14_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"MIA-AL00","device":"Milla","product":"Milla","marketname":"HUAWEI nova 14 Pro","characteristics":null}
+{"key":"huawei_nova_14_ultra","manufacturer":"HUAWEI","brand":"HUAWEI","model":"MRT-AL10","device":"Margaret","product":"Margaret","marketname":"HUAWEI nova 14 Ultra","characteristics":null}
+{"key":"huawei_nova_14_活力版","manufacturer":"HUAWEI","brand":"HUAWEI","model":"TYR-AL00","device":"Taylor","product":"Taylor","marketname":"HUAWEI nova 14 活力版","characteristics":null}
+{"key":"huawei_nova_15","manufacturer":"HUAWEI","brand":"HUAWEI","model":"PSN-AL00","device":"Pushkin","product":"Pushkin","marketname":"HUAWEI nova 15","characteristics":null}
+{"key":"huawei_nova_15_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"KLE-AL00U","device":"Klee","product":"Klee","marketname":"HUAWEI nova 15 Pro","characteristics":null}
+{"key":"huawei_nova_15_ultra","manufacturer":"HUAWEI","brand":"HUAWEI","model":"SLY-AL00","device":"Shelley","product":"Shelley","marketname":"HUAWEI nova 15 Ultra","characteristics":null}
+{"key":"huawei_nova_16","manufacturer":"HUAWEI","brand":"HUAWEI","model":"EMA-AL00U","device":"Emilia","product":"Emilia","marketname":"HUAWEI nova 16","characteristics":null}
+{"key":"huawei_nova_16_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"CRS-AL00","device":"Chris","product":"Chris","marketname":"HUAWEI nova 16 Pro","characteristics":null}
+{"key":"huawei_nova_16_se","manufacturer":"HUAWEI","brand":"HUAWEI","model":"CAS-AL50","device":"Cangshan","product":"Cangshan","marketname":"HUAWEI nova 16 SE","characteristics":null}
+{"key":"huawei_nova_16_ultra","manufacturer":"HUAWEI","brand":"HUAWEI","model":"HIP-AL00","device":"ChrisP","product":"ChrisP","marketname":"HUAWEI nova 16 Ultra","characteristics":null}
+{"key":"huawei_nova_16z","manufacturer":"HUAWEI","brand":"HUAWEI","model":"PKN-AL00","device":"Pushkin","product":"Pushkin","marketname":"HUAWEI nova 16z","characteristics":null}
+{"key":"huawei_nova_2","manufacturer":"HUAWEI","brand":"HUAWEI","model":"PIC-AL00","device":"Picasso","product":"Picasso","marketname":"HUAWEI nova 2","characteristics":null}
+{"key":"huawei_nova_2_plus","manufacturer":"HUAWEI","brand":"HUAWEI","model":"BAC-AL00","device":"Barca","product":"Barca","marketname":"HUAWEI nova 2 Plus","characteristics":null}
+{"key":"huawei_nova_2s","manufacturer":"HUAWEI","brand":"HUAWEI","model":"HWI-AL00","device":"Hawaii","product":"Hawaii","marketname":"HUAWEI nova 2s","characteristics":null}
+{"key":"huawei_nova_3","manufacturer":"HUAWEI","brand":"HUAWEI","model":"PAR-AL00","device":"Paris","product":"Paris","marketname":"HUAWEI nova 3","characteristics":null}
+{"key":"huawei_nova_3e","manufacturer":"HUAWEI","brand":"HUAWEI","model":"ANE-AL00","device":"Anne","product":"Anne","marketname":"HUAWEI nova 3e","characteristics":null}
+{"key":"huawei_nova_3i","manufacturer":"HUAWEI","brand":"HUAWEI","model":"INE-AL00","device":"Sydneyi","product":"Sydneyi","marketname":"HUAWEI nova 3i","characteristics":null}
+{"key":"huawei_nova_4","manufacturer":"HUAWEI","brand":"HUAWEI","model":"VCE-AL00","device":"Venice","product":"Venice","marketname":"HUAWEI nova 4","characteristics":null}
+{"key":"huawei_nova_4e","manufacturer":"HUAWEI","brand":"HUAWEI","model":"MAR-AL00","device":"Marie","product":"Marie","marketname":"HUAWEI nova 4e","characteristics":null}
+{"key":"huawei_nova_5","manufacturer":"HUAWEI","brand":"HUAWEI","model":"SEA-AL00","device":"Seattle","product":"Seattle","marketname":"HUAWEI nova 5","characteristics":null}
+{"key":"huawei_nova_5_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"SEA-AL10","device":"Seattle","product":"Seattle","marketname":"HUAWEI nova 5 Pro","characteristics":null}
+{"key":"huawei_nova_5i","manufacturer":"HUAWEI","brand":"HUAWEI","model":"GLK-AL00","device":"Gelk","product":"Gelk","marketname":"HUAWEI nova 5i","characteristics":null}
+{"key":"huawei_nova_5i_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"SPN-AL00","device":"Saipan","product":"Saipan","marketname":"HUAWEI nova 5i Pro","characteristics":null}
+{"key":"huawei_nova_5z","manufacturer":"HUAWEI","brand":"HUAWEI","model":"SPN-AL00","device":"Saipan","product":"Saipan","marketname":"HUAWEI nova 5z","characteristics":null}
+{"key":"huawei_nova_6","manufacturer":"HUAWEI","brand":"HUAWEI","model":"WLZ-AN00","device":"WaltzS","product":"WaltzS","marketname":"HUAWEI nova 6","characteristics":null}
+{"key":"huawei_nova_6_se","manufacturer":"HUAWEI","brand":"HUAWEI","model":"JNY-AL10","device":"Jenny","product":"Jenny","marketname":"HUAWEI nova 6 SE","characteristics":null}
+{"key":"huawei_nova_7","manufacturer":"HUAWEI","brand":"HUAWEI","model":"JEF-AN20","device":"Jennifer","product":"Jennifer","marketname":"HUAWEI nova 7","characteristics":null}
+{"key":"huawei_nova_7_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"JER-AN20","device":"JenniferR","product":"JenniferR","marketname":"HUAWEI nova 7 Pro","characteristics":null}
+{"key":"huawei_nova_7_se","manufacturer":"HUAWEI","brand":"HUAWEI","model":"CDY-AN20","device":"CindyN","product":"CindyN","marketname":"HUAWEI nova 7 SE","characteristics":null}
+{"key":"huawei_nova_7_se_5g_乐活版","manufacturer":"HUAWEI","brand":"HUAWEI","model":"CDL-AN50","device":"CindyL","product":"CindyL","marketname":"HUAWEI nova 7 SE 5G 乐活版","characteristics":null}
+{"key":"huawei_nova_7_se_5g_活力版","manufacturer":"HUAWEI","brand":"HUAWEI","model":"CND-AN00","device":"CindyMN","product":"CindyMN","marketname":"HUAWEI nova 7 SE 5G 活力版","characteristics":null}
+{"key":"huawei_nova_8","manufacturer":"HUAWEI","brand":"HUAWEI","model":"ANG-AN00","device":"Angela","product":"Angela","marketname":"HUAWEI nova 8","characteristics":null}
+{"key":"huawei_nova_8_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"BRQ-AN00","device":"Barbie","product":"Barbie","marketname":"HUAWEI nova 8 Pro","characteristics":null}
+{"key":"huawei_nova_8_se","manufacturer":"HUAWEI","brand":"HUAWEI","model":"JSC-AN00","device":"Jessica","product":"Jessica","marketname":"HUAWEI nova 8 SE","characteristics":null}
+{"key":"huawei_nova_8_se_活力版","manufacturer":"HUAWEI","brand":"HUAWEI","model":"CHL-AL60","device":"Chanel","product":"Chanel","marketname":"HUAWEI nova 8 SE 活力版","characteristics":null}
+{"key":"huawei_nova_9","manufacturer":"HUAWEI","brand":"HUAWEI","model":"NAM-AL00","device":"NottinghamN","product":"NottinghamN","marketname":"HUAWEI nova 9","characteristics":null}
+{"key":"huawei_nova_9_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"RTE-AL00","device":"Rena","product":"Rena","marketname":"HUAWEI nova 9 Pro","characteristics":null}
+{"key":"huawei_nova_9_se","manufacturer":"HUAWEI","brand":"HUAWEI","model":"JLN-AL00","device":"JuliaQN","product":"JuliaQN","marketname":"HUAWEI nova 9 SE","characteristics":null}
+{"key":"huawei_nova_flip","manufacturer":"HUAWEI","brand":"HUAWEI","model":"PSD-AL00","device":"Poseidon","product":"Poseidon","marketname":"HUAWEI nova Flip","characteristics":null}
+{"key":"huawei_nova_flip_s","manufacturer":"HUAWEI","brand":"HUAWEI","model":"PSD-AL80","device":"Poseidon","product":"Poseidon","marketname":"HUAWEI nova Flip S","characteristics":null}
+{"key":"huawei_nova_lite","manufacturer":"HUAWEI","brand":"HUAWEI","model":"WAS-AL00","device":"Warsaw","product":"Warsaw","marketname":"HUAWEI nova lite","characteristics":null}
+{"key":"huawei_p10","manufacturer":"HUAWEI","brand":"HUAWEI","model":"VTR-AL00","device":"Victoria","product":"Victoria","marketname":"HUAWEI P10","characteristics":null}
+{"key":"huawei_p10_plus","manufacturer":"HUAWEI","brand":"HUAWEI","model":"VKY-AL00","device":"Vicky","product":"Vicky","marketname":"HUAWEI P10 Plus","characteristics":null}
+{"key":"huawei_p20","manufacturer":"HUAWEI","brand":"HUAWEI","model":"EML-AL00","device":"Emily","product":"Emily","marketname":"HUAWEI P20","characteristics":null}
+{"key":"huawei_p20_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"CLT-AL01","device":"Charlotte","product":"Charlotte","marketname":"HUAWEI P20 Pro","characteristics":null}
+{"key":"huawei_p30","manufacturer":"HUAWEI","brand":"HUAWEI","model":"ELE-AL00","device":"Elle","product":"Elle","marketname":"HUAWEI P30","characteristics":null}
+{"key":"huawei_p30_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"VOG-AL10","device":"Vogue","product":"Vogue","marketname":"HUAWEI P30 Pro","characteristics":null}
+{"key":"huawei_p40","manufacturer":"HUAWEI","brand":"HUAWEI","model":"ANA-AN00","device":"Anna","product":"Anna","marketname":"HUAWEI P40","characteristics":null}
+{"key":"huawei_p40_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"ELS-AN00","device":"Elsa","product":"Elsa","marketname":"HUAWEI P40 Pro","characteristics":null}
+{"key":"huawei_p40_pro+","manufacturer":"HUAWEI","brand":"HUAWEI","model":"ELS-AN10","device":"ElsaP","product":"ElsaP","marketname":"HUAWEI P40 Pro+","characteristics":null}
+{"key":"huawei_p50","manufacturer":"HUAWEI","brand":"HUAWEI","model":"ABR-AL80","device":"Amber","product":"Amber","marketname":"HUAWEI P50","characteristics":null}
+{"key":"huawei_p50_pocket","manufacturer":"HUAWEI","brand":"HUAWEI","model":"BAL-AL80","device":"Bali","product":"Bali","marketname":"HUAWEI P50 Pocket","characteristics":null}
+{"key":"huawei_p50_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"JAD-AL60","device":"Jade","product":"Jade","marketname":"HUAWEI P50 Pro","characteristics":null}
+{"key":"huawei_p50e","manufacturer":"HUAWEI","brand":"HUAWEI","model":"ABR-AL90","device":"Amber","product":"Amber","marketname":"HUAWEI P50E","characteristics":null}
+{"key":"huawei_p60","manufacturer":"HUAWEI","brand":"HUAWEI","model":"LNA-AL00","device":"Leona","product":"Leona","marketname":"HUAWEI P60","characteristics":null}
+{"key":"huawei_p60_art","manufacturer":"HUAWEI","brand":"HUAWEI","model":"MNA-AL00","device":"Mona","product":"Mona","marketname":"HUAWEI P60 Art","characteristics":null}
+{"key":"huawei_p60_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"MNA-AL00","device":"Mona","product":"Mona","marketname":"HUAWEI P60 Pro","characteristics":null}
+{"key":"huawei_p9","manufacturer":"HUAWEI","brand":"HUAWEI","model":"EVA-AL10","device":"Eva","product":"Eva","marketname":"HUAWEI P9","characteristics":null}
+{"key":"huawei_p9_plus","manufacturer":"HUAWEI","brand":"HUAWEI","model":"VIE-AL10","device":"Vienna","product":"Vienna","marketname":"HUAWEI P9 Plus","characteristics":null}
+{"key":"huawei_pocket_2","manufacturer":"HUAWEI","brand":"HUAWEI","model":"LEM-AL00","device":"Lem","product":"Lem","marketname":"HUAWEI Pocket 2","characteristics":null}
+{"key":"huawei_pocket_s","manufacturer":"HUAWEI","brand":"HUAWEI","model":"BAL-AL60","device":"Bali","product":"Bali","marketname":"HUAWEI Pocket S","characteristics":null}
+{"key":"huawei_pura_70","manufacturer":"HUAWEI","brand":"HUAWEI","model":"ADY-AL10","device":"Audrey","product":"Audrey","marketname":"HUAWEI Pura 70","characteristics":null}
+{"key":"huawei_pura_70_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"HBN-AL00","device":"Hepburn","product":"Hepburn","marketname":"HUAWEI Pura 70 Pro","characteristics":null}
+{"key":"huawei_pura_70_pro+","manufacturer":"HUAWEI","brand":"HUAWEI","model":"HBN-AL80","device":"Hepburn","product":"Hepburn","marketname":"HUAWEI Pura 70 Pro+","characteristics":null}
+{"key":"huawei_pura_70_ultra","manufacturer":"HUAWEI","brand":"HUAWEI","model":"HBP-AL00","device":"HepburnP","product":"HepburnP","marketname":"HUAWEI Pura 70 Ultra","characteristics":null}
+{"key":"huawei_pura_80","manufacturer":"HUAWEI","brand":"HUAWEI","model":"HED-AL00","device":"Hedy","product":"Hedy","marketname":"HUAWEI Pura 80","characteristics":null}
+{"key":"huawei_pura_80_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"LMR-AL00","device":"Lamarr","product":"Lamarr","marketname":"HUAWEI Pura 80 Pro","characteristics":null}
+{"key":"huawei_pura_80_pro+","manufacturer":"HUAWEI","brand":"HUAWEI","model":"LMR-AL10","device":"Lamarr","product":"Lamarr","marketname":"HUAWEI Pura 80 Pro+","characteristics":null}
+{"key":"huawei_pura_80_ultra","manufacturer":"HUAWEI","brand":"HUAWEI","model":"LMR-AL10","device":"LamarrU","product":"LamarrU","marketname":"HUAWEI Pura 80 Ultra","characteristics":null}
+{"key":"huawei_pura_90","manufacturer":"HUAWEI","brand":"HUAWEI","model":"KEE-AL00","device":"Klee","product":"Klee","marketname":"HUAWEI Pura 90","characteristics":null}
+{"key":"huawei_pura_90_plus","manufacturer":"HUAWEI","brand":"HUAWEI","model":"LCI-AL00","device":"Lucia","product":"Lucia","marketname":"HUAWEI Pura 90 Plus","characteristics":null}
+{"key":"huawei_pura_90_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"MLN-AL00","device":"Malena","product":"Malena","marketname":"HUAWEI Pura 90 Pro","characteristics":null}
+{"key":"huawei_pura_90_pro_max","manufacturer":"HUAWEI","brand":"HUAWEI","model":"SCA-AL00","device":"Sicilia","product":"Sicilia","marketname":"HUAWEI Pura 90 Pro Max","characteristics":null}
+{"key":"huawei_pura_x","manufacturer":"HUAWEI","brand":"HUAWEI","model":"VDE-AL10","device":"Verde","product":"Verde","marketname":"HUAWEI Pura X","characteristics":null}
+{"key":"huawei_pura_x_max","manufacturer":"HUAWEI","brand":"HUAWEI","model":"HOP-AL10","device":"Hope","product":"Hope","marketname":"HUAWEI Pura X Max","characteristics":null}
+{"key":"huawei_pura_x_view","manufacturer":"HUAWEI","brand":"HUAWEI","model":"VOL-AL00","device":"Volcano","product":"Volcano","marketname":"HUAWEI Pura X View","characteristics":null}
+{"key":"huawei_watch_2","manufacturer":"HUAWEI","brand":"HUAWEI","model":"Leo-L09S","device":"Leo","product":"Leo","marketname":"HUAWEI WATCH 2","characteristics":null}
+{"key":"huawei_watch_2_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"Leo-L19E","device":"Leo","product":"Leo","marketname":"HUAWEI WATCH 2 Pro","characteristics":null}
+{"key":"huawei_watch_3","manufacturer":"HUAWEI","brand":"HUAWEI","model":"GLL-AL30","device":"Galileo","product":"Galileo","marketname":"HUAWEI WATCH 3","characteristics":null}
+{"key":"huawei_watch_3_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"GLL-AL01","device":"GalileoPro","product":"GalileoPro","marketname":"HUAWEI WATCH 3 Pro","characteristics":null}
+{"key":"huawei_watch_3_pro_new","manufacturer":"HUAWEI","brand":"HUAWEI","model":"GLL-AL09","device":"GalileoPro","product":"GalileoPro","marketname":"HUAWEI WATCH 3 Pro New","characteristics":null}
+{"key":"huawei_watch_4","manufacturer":"HUAWEI","brand":"HUAWEI","model":"ARC-AL00","device":"Archi","product":"Archi","marketname":"HUAWEI WATCH 4","characteristics":null}
+{"key":"huawei_watch_4_pro","manufacturer":"HUAWEI","brand":"HUAWEI","model":"MDS-AL10","device":"Medes","product":"Medes","marketname":"HUAWEI WATCH 4 Pro","characteristics":null}
+{"key":"huawei_watch_5","manufacturer":"HUAWEI","brand":"HUAWEI","model":"SOC-AL00","device":"Socrates","product":"Socrates","marketname":"HUAWEI WATCH 5","characteristics":null}
+{"key":"huawei_watch_ultimate","manufacturer":"HUAWEI","brand":"HUAWEI","model":"WDS-B19","device":"Woods","product":"Woods","marketname":"HUAWEI WATCH Ultimate","characteristics":null}
+{"key":"ipad","manufacturer":"Apple","brand":"Apple","model":"A1337","device":"iPad1,1","product":"iPad1,1","marketname":"iPad","characteristics":"tablet"}
+{"key":"ipad_10","manufacturer":"Apple","brand":"Apple","model":"A3162","device":"iPad13,19","product":"iPad13,19","marketname":"iPad 10","characteristics":"tablet"}
+{"key":"ipad_2","manufacturer":"Apple","brand":"Apple","model":"A1397","device":"iPad2,3","product":"iPad2,3","marketname":"iPad 2","characteristics":"tablet"}
+{"key":"ipad_3","manufacturer":"Apple","brand":"Apple","model":"A1430","device":"iPad3,3","product":"iPad3,3","marketname":"iPad 3","characteristics":"tablet"}
+{"key":"ipad_4","manufacturer":"Apple","brand":"Apple","model":"A1460","device":"iPad3,6","product":"iPad3,6","marketname":"iPad 4","characteristics":"tablet"}
+{"key":"ipad_5","manufacturer":"Apple","brand":"Apple","model":"A1823","device":"iPad6,12","product":"iPad6,12","marketname":"iPad 5","characteristics":"tablet"}
+{"key":"ipad_6","manufacturer":"Apple","brand":"Apple","model":"A1954","device":"iPad7,6","product":"iPad7,6","marketname":"iPad 6","characteristics":"tablet"}
+{"key":"ipad_7","manufacturer":"Apple","brand":"Apple","model":"A2199","device":"iPad7,12","product":"iPad7,12","marketname":"iPad 7","characteristics":"tablet"}
+{"key":"ipad_8","manufacturer":"Apple","brand":"Apple","model":"A2430","device":"iPad11,7","product":"iPad11,7","marketname":"iPad 8","characteristics":"tablet"}
+{"key":"ipad_9","manufacturer":"Apple","brand":"Apple","model":"A2605","device":"iPad12,2","product":"iPad12,2","marketname":"iPad 9","characteristics":"tablet"}
+{"key":"ipad_a16","manufacturer":"Apple","brand":"Apple","model":"A3356","device":"iPad15,8","product":"iPad15,8","marketname":"iPad (A16)","characteristics":"tablet"}
+{"key":"ipad_air","manufacturer":"Apple","brand":"Apple","model":"A1475","device":"iPad4,2","product":"iPad4,2","marketname":"iPad Air","characteristics":"tablet"}
+{"key":"ipad_air_11英寸_m2","manufacturer":"Apple","brand":"Apple","model":"A2904","device":"iPad14,9","product":"iPad14,9","marketname":"iPad Air 11英寸 M2","characteristics":"tablet"}
+{"key":"ipad_air_11英寸_m3","manufacturer":"Apple","brand":"Apple","model":"A3270","device":"iPad15,4","product":"iPad15,4","marketname":"iPad Air 11英寸 M3","characteristics":"tablet"}
+{"key":"ipad_air_11英寸_m4","manufacturer":"Apple","brand":"Apple","model":"A3463","device":"iPad16,9","product":"iPad16,9","marketname":"iPad Air 11英寸 M4","characteristics":"tablet"}
+{"key":"ipad_air_13英寸_m2","manufacturer":"Apple","brand":"Apple","model":"A2900","device":"iPad14,11","product":"iPad14,11","marketname":"iPad Air 13英寸 M2","characteristics":"tablet"}
+{"key":"ipad_air_13英寸_m3","manufacturer":"Apple","brand":"Apple","model":"A3271","device":"iPad15,6","product":"iPad15,6","marketname":"iPad Air 13英寸 M3","characteristics":"tablet"}
+{"key":"ipad_air_13英寸_m4","manufacturer":"Apple","brand":"Apple","model":"A3464","device":"iPad16,11","product":"iPad16,11","marketname":"iPad Air 13英寸 M4","characteristics":"tablet"}
+{"key":"ipad_air_2","manufacturer":"Apple","brand":"Apple","model":"A1567","device":"iPad5,4","product":"iPad5,4","marketname":"iPad Air 2","characteristics":"tablet"}
+{"key":"ipad_air_3","manufacturer":"Apple","brand":"Apple","model":"A2154","device":"iPad11,4","product":"iPad11,4","marketname":"iPad Air 3","characteristics":"tablet"}
+{"key":"ipad_air_4","manufacturer":"Apple","brand":"Apple","model":"A2325","device":"iPad13,2","product":"iPad13,2","marketname":"iPad Air 4","characteristics":"tablet"}
+{"key":"ipad_air_5","manufacturer":"Apple","brand":"Apple","model":"A2591","device":"iPad13,17","product":"iPad13,17","marketname":"iPad Air 5","characteristics":"tablet"}
+{"key":"ipad_mini","manufacturer":"Apple","brand":"Apple","model":"A1455","device":"iPad2,7","product":"iPad2,7","marketname":"iPad mini","characteristics":"tablet"}
+{"key":"ipad_mini_2","manufacturer":"Apple","brand":"Apple","model":"A1490","device":"iPad4,5","product":"iPad4,5","marketname":"iPad mini 2","characteristics":"tablet"}
+{"key":"ipad_mini_3","manufacturer":"Apple","brand":"Apple","model":"A1600","device":"iPad4,8","product":"iPad4,8","marketname":"iPad mini 3","characteristics":"tablet"}
+{"key":"ipad_mini_4","manufacturer":"Apple","brand":"Apple","model":"A1550","device":"iPad5,2","product":"iPad5,2","marketname":"iPad mini 4","characteristics":"tablet"}
+{"key":"ipad_mini_5","manufacturer":"Apple","brand":"Apple","model":"A2125","device":"iPad11,2","product":"iPad11,2","marketname":"iPad mini 5","characteristics":"tablet"}
+{"key":"ipad_mini_6","manufacturer":"Apple","brand":"Apple","model":"A2569","device":"iPad14,2","product":"iPad14,2","marketname":"iPad mini 6","characteristics":"tablet"}
+{"key":"ipad_mini_a17_pro","manufacturer":"Apple","brand":"Apple","model":"A2996","device":"iPad16,2","product":"iPad16,2","marketname":"iPad mini(A17 Pro)","characteristics":"tablet"}
+{"key":"ipad_pro_10.5英寸_2017","manufacturer":"Apple","brand":"Apple","model":"A1852","device":"iPad7,4","product":"iPad7,4","marketname":"iPad Pro 10.5英寸 2017","characteristics":"tablet"}
+{"key":"ipad_pro_11英寸_2018","manufacturer":"Apple","brand":"Apple","model":"A1979","device":"iPad8,4","product":"iPad8,4","marketname":"iPad Pro 11英寸 2018","characteristics":"tablet"}
+{"key":"ipad_pro_11英寸_2_2020","manufacturer":"Apple","brand":"Apple","model":"A2231","device":"iPad8,10","product":"iPad8,10","marketname":"iPad Pro 11英寸 2 2020","characteristics":"tablet"}
+{"key":"ipad_pro_11英寸_3_2021","manufacturer":"Apple","brand":"Apple","model":"A2460","device":"iPad13,7","product":"iPad13,7","marketname":"iPad Pro 11英寸 3 2021","characteristics":"tablet"}
+{"key":"ipad_pro_11英寸_4_2022","manufacturer":"Apple","brand":"Apple","model":"A2762","device":"iPad14,4","product":"iPad14,4","marketname":"iPad Pro 11英寸 4 2022","characteristics":"tablet"}
+{"key":"ipad_pro_11英寸_m4_2024","manufacturer":"Apple","brand":"Apple","model":"A3006","device":"iPad16,4","product":"iPad16,4","marketname":"iPad Pro 11英寸 M4 2024","characteristics":"tablet"}
+{"key":"ipad_pro_11英寸_m5_2025","manufacturer":"Apple","brand":"Apple","model":"A3359","device":"iPad17,2","product":"iPad17,2","marketname":"iPad Pro 11英寸 M5 2025","characteristics":"tablet"}
+{"key":"ipad_pro_12.9英寸_2015","manufacturer":"Apple","brand":"Apple","model":"A1652","device":"iPad6,8","product":"iPad6,8","marketname":"iPad Pro 12.9英寸 2015","characteristics":"tablet"}
+{"key":"ipad_pro_12.9英寸_2_2017","manufacturer":"Apple","brand":"Apple","model":"A1821","device":"iPad7,2","product":"iPad7,2","marketname":"iPad Pro 12.9英寸 2 2017","characteristics":"tablet"}
+{"key":"ipad_pro_12.9英寸_3_2018","manufacturer":"Apple","brand":"Apple","model":"A1983","device":"iPad8,8","product":"iPad8,8","marketname":"iPad Pro 12.9英寸 3 2018","characteristics":"tablet"}
+{"key":"ipad_pro_12.9英寸_4_2020","manufacturer":"Apple","brand":"Apple","model":"A2233","device":"iPad8,12","product":"iPad8,12","marketname":"iPad Pro 12.9英寸 4 2020","characteristics":"tablet"}
+{"key":"ipad_pro_12.9英寸_5_2021","manufacturer":"Apple","brand":"Apple","model":"A2462","device":"iPad13,11","product":"iPad13,11","marketname":"iPad Pro 12.9英寸 5 2021","characteristics":"tablet"}
+{"key":"ipad_pro_12.9英寸_6_2022","manufacturer":"Apple","brand":"Apple","model":"A2766","device":"iPad14,6","product":"iPad14,6","marketname":"iPad Pro 12.9英寸 6 2022","characteristics":"tablet"}
+{"key":"ipad_pro_13英寸_m4_2024","manufacturer":"Apple","brand":"Apple","model":"A3007","device":"iPad16,6","product":"iPad16,6","marketname":"iPad Pro 13英寸 M4 2024","characteristics":"tablet"}
+{"key":"ipad_pro_13英寸_m5_2025","manufacturer":"Apple","brand":"Apple","model":"A3362","device":"iPad18,2","product":"iPad18,2","marketname":"iPad Pro 13英寸 M5 2025","characteristics":"tablet"}
+{"key":"ipad_pro_9.7英寸_2016","manufacturer":"Apple","brand":"Apple","model":"A1675","device":"iPad6,4","product":"iPad6,4","marketname":"iPad Pro 9.7英寸 2016","characteristics":"tablet"}
+{"key":"iphone_11","manufacturer":"Apple","brand":"Apple","model":"A2223","device":"iPhone12,1","product":"iPhone12,1","marketname":"iPhone 11","characteristics":null}
+{"key":"iphone_11_pro","manufacturer":"Apple","brand":"Apple","model":"A2217","device":"iPhone12,3","product":"iPhone12,3","marketname":"iPhone 11 Pro","characteristics":null}
+{"key":"iphone_11_pro_max","manufacturer":"Apple","brand":"Apple","model":"A2220","device":"iPhone12,5","product":"iPhone12,5","marketname":"iPhone 11 Pro Max","characteristics":null}
+{"key":"iphone_12","manufacturer":"Apple","brand":"Apple","model":"A2404","device":"iPhone13,2","product":"iPhone13,2","marketname":"iPhone 12","characteristics":null}
+{"key":"iphone_12_mini","manufacturer":"Apple","brand":"Apple","model":"A2400","device":"iPhone13,1","product":"iPhone13,1","marketname":"iPhone 12 mini","characteristics":null}
+{"key":"iphone_12_pro","manufacturer":"Apple","brand":"Apple","model":"A2408","device":"iPhone13,3","product":"iPhone13,3","marketname":"iPhone 12 Pro","characteristics":null}
+{"key":"iphone_12_pro_max","manufacturer":"Apple","brand":"Apple","model":"A2412","device":"iPhone13,4","product":"iPhone13,4","marketname":"iPhone 12 Pro Max","characteristics":null}
+{"key":"iphone_13","manufacturer":"Apple","brand":"Apple","model":"A2634","device":"iPhone14,5","product":"iPhone14,5","marketname":"iPhone 13","characteristics":null}
+{"key":"iphone_13_mini","manufacturer":"Apple","brand":"Apple","model":"A2629","device":"iPhone14,4","product":"iPhone14,4","marketname":"iPhone 13 mini","characteristics":null}
+{"key":"iphone_13_pro","manufacturer":"Apple","brand":"Apple","model":"A2639","device":"iPhone14,2","product":"iPhone14,2","marketname":"iPhone 13 Pro","characteristics":null}
+{"key":"iphone_13_pro_max","manufacturer":"Apple","brand":"Apple","model":"A2644","device":"iPhone14,3","product":"iPhone14,3","marketname":"iPhone 13 Pro Max","characteristics":null}
+{"key":"iphone_14","manufacturer":"Apple","brand":"Apple","model":"A2884","device":"iPhone14,7","product":"iPhone14,7","marketname":"iPhone 14","characteristics":null}
+{"key":"iphone_14_plus","manufacturer":"Apple","brand":"Apple","model":"A2888","device":"iPhone14,8","product":"iPhone14,8","marketname":"iPhone 14 Plus","characteristics":null}
+{"key":"iphone_14_pro","manufacturer":"Apple","brand":"Apple","model":"A2892","device":"iPhone15,2","product":"iPhone15,2","marketname":"iPhone 14 Pro","characteristics":null}
+{"key":"iphone_14_pro_max","manufacturer":"Apple","brand":"Apple","model":"A2896","device":"iPhone15,3","product":"iPhone15,3","marketname":"iPhone 14 Pro Max","characteristics":null}
+{"key":"iphone_15","manufacturer":"Apple","brand":"Apple","model":"A3092","device":"iPhone15,4","product":"iPhone15,4","marketname":"iPhone 15","characteristics":null}
+{"key":"iphone_15_plus","manufacturer":"Apple","brand":"Apple","model":"A3096","device":"iPhone15,5","product":"iPhone15,5","marketname":"iPhone 15 Plus","characteristics":null}
+{"key":"iphone_15_pro","manufacturer":"Apple","brand":"Apple","model":"A3104","device":"iPhone16,1","product":"iPhone16,1","marketname":"iPhone 15 Pro","characteristics":null}
+{"key":"iphone_15_pro_max","manufacturer":"Apple","brand":"Apple","model":"A3108","device":"iPhone16,2","product":"iPhone16,2","marketname":"iPhone 15 Pro Max","characteristics":null}
+{"key":"iphone_16","manufacturer":"Apple","brand":"Apple","model":"A3288","device":"iPhone17,3","product":"iPhone17,3","marketname":"iPhone 16","characteristics":null}
+{"key":"iphone_16_plus","manufacturer":"Apple","brand":"Apple","model":"A3291","device":"iPhone17,4","product":"iPhone17,4","marketname":"iPhone 16 Plus","characteristics":null}
+{"key":"iphone_16_pro","manufacturer":"Apple","brand":"Apple","model":"A3294","device":"iPhone17,1","product":"iPhone17,1","marketname":"iPhone 16 Pro","characteristics":null}
+{"key":"iphone_16_pro_max","manufacturer":"Apple","brand":"Apple","model":"A3297","device":"iPhone17,2","product":"iPhone17,2","marketname":"iPhone 16 Pro Max","characteristics":null}
+{"key":"iphone_16e","manufacturer":"Apple","brand":"Apple","model":"A3410","device":"iPhone17,5","product":"iPhone17,5","marketname":"iPhone 16e","characteristics":null}
+{"key":"iphone_17","manufacturer":"Apple","brand":"Apple","model":"A3521","device":"iPhone18,3","product":"iPhone18,3","marketname":"iPhone 17","characteristics":null}
+{"key":"iphone_17_pro","manufacturer":"Apple","brand":"Apple","model":"A3524","device":"iPhone18,1","product":"iPhone18,1","marketname":"iPhone 17 Pro","characteristics":null}
+{"key":"iphone_17_pro_max","manufacturer":"Apple","brand":"Apple","model":"A3527","device":"iPhone18,2","product":"iPhone18,2","marketname":"iPhone 17 Pro Max","characteristics":null}
+{"key":"iphone_17e","manufacturer":"Apple","brand":"Apple","model":"A3635","device":"iPhone18,5","product":"iPhone18,5","marketname":"iPhone 17e","characteristics":null}
+{"key":"iphone_18_pro","manufacturer":"Apple","brand":"Apple","model":"A3715","device":"iPhone19,2","product":"iPhone19,2","marketname":"iPhone 18 Pro","characteristics":null}
+{"key":"iphone_18_pro_max","manufacturer":"Apple","brand":"Apple","model":"A3718","device":"iPhone19,7","product":"iPhone19,7","marketname":"iPhone 18 Pro Max","characteristics":null}
+{"key":"iphone_3g","manufacturer":"Apple","brand":"Apple","model":"A1324","device":"iPhone1,2","product":"iPhone1,2","marketname":"iPhone 3G","characteristics":null}
+{"key":"iphone_3gs","manufacturer":"Apple","brand":"Apple","model":"A1324","device":"iPhone1,2","product":"iPhone1,2","marketname":"iPhone 3G","characteristics":null}
+{"key":"iphone_4","manufacturer":"Apple","brand":"Apple","model":"A1332","device":"iPhone3,2","product":"iPhone3,2","marketname":"iPhone 4","characteristics":null}
+{"key":"iphone_4s","manufacturer":"Apple","brand":"Apple","model":"A1387","device":"iPhone4,1","product":"iPhone4,1","marketname":"iPhone 4S","characteristics":null}
+{"key":"iphone_5","manufacturer":"Apple","brand":"Apple","model":"A1442","device":"iPhone5,2","product":"iPhone5,2","marketname":"iPhone 5","characteristics":null}
+{"key":"iphone_5c","manufacturer":"Apple","brand":"Apple","model":"A1532","device":"iPhone5,3","product":"iPhone5,3","marketname":"iPhone 5c","characteristics":null}
+{"key":"iphone_5s","manufacturer":"Apple","brand":"Apple","model":"A1533","device":"iPhone6,1","product":"iPhone6,1","marketname":"iPhone 5s","characteristics":null}
+{"key":"iphone_6","manufacturer":"Apple","brand":"Apple","model":"A1586","device":"iPhone7,2","product":"iPhone7,2","marketname":"iPhone 6","characteristics":null}
+{"key":"iphone_6_plus","manufacturer":"Apple","brand":"Apple","model":"A1524","device":"iPhone7,1","product":"iPhone7,1","marketname":"iPhone 6 Plus","characteristics":null}
+{"key":"iphone_6s","manufacturer":"Apple","brand":"Apple","model":"A1700","device":"iPhone8,1","product":"iPhone8,1","marketname":"iPhone 6s","characteristics":null}
+{"key":"iphone_6s_plus","manufacturer":"Apple","brand":"Apple","model":"A1699","device":"iPhone8,2","product":"iPhone8,2","marketname":"iPhone 6s Plus","characteristics":null}
+{"key":"iphone_7","manufacturer":"Apple","brand":"Apple","model":"A1660","device":"iPhone9,1","product":"iPhone9,1","marketname":"iPhone 7","characteristics":null}
+{"key":"iphone_7_plus","manufacturer":"Apple","brand":"Apple","model":"A1661","device":"iPhone9,2","product":"iPhone9,2","marketname":"iPhone 7 Plus","characteristics":null}
+{"key":"iphone_8","manufacturer":"Apple","brand":"Apple","model":"A1863","device":"iPhone10,1","product":"iPhone10,1","marketname":"iPhone 8","characteristics":null}
+{"key":"iphone_8_plus","manufacturer":"Apple","brand":"Apple","model":"A1864","device":"iPhone10,2","product":"iPhone10,2","marketname":"iPhone 8 Plus","characteristics":null}
+{"key":"iphone_air","manufacturer":"Apple","brand":"Apple","model":"A3518","device":"iPhone18,4","product":"iPhone18,4","marketname":"iPhone Air","characteristics":null}
+{"key":"iphone_duo","manufacturer":"Apple","brand":"Apple","model":"A3721","device":"iPhone19,4","product":"iPhone19,4","marketname":"iPhone Duo","characteristics":null}
+{"key":"iphone_se","manufacturer":"Apple","brand":"Apple","model":"A1723","device":"iPhone8,4","product":"iPhone8,4","marketname":"iPhone SE","characteristics":null}
+{"key":"iphone_se_2","manufacturer":"Apple","brand":"Apple","model":"A2298","device":"iPhone12,8","product":"iPhone12,8","marketname":"iPhone SE (第 2 代)","characteristics":null}
+{"key":"iphone_se_3","manufacturer":"Apple","brand":"Apple","model":"A2785","device":"iPhone14,6","product":"iPhone14,6","marketname":"iPhone SE (第 3 代)","characteristics":null}
+{"key":"iphone_x","manufacturer":"Apple","brand":"Apple","model":"A1865","device":"iPhone10,3","product":"iPhone10,3","marketname":"iPhone X","characteristics":null}
+{"key":"iphone_xr","manufacturer":"Apple","brand":"Apple","model":"A2108","device":"iPhone11,8","product":"iPhone11,8","marketname":"iPhone XR","characteristics":null}
+{"key":"iphone_xs","manufacturer":"Apple","brand":"Apple","model":"A2100","device":"iPhone11,2","product":"iPhone11,2","marketname":"iPhone XS","characteristics":null}
+{"key":"iphone_xs_max","manufacturer":"Apple","brand":"Apple","model":"A2104","device":"iPhone11,6","product":"iPhone11,6","marketname":"iPhone XS Max","characteristics":null}
+{"key":"ipod_touch","manufacturer":"Apple","brand":"Apple","model":"A1213","device":"iPod1,1","product":"iPod1,1","marketname":"iPod touch","characteristics":null}
+{"key":"ipod_touch_2","manufacturer":"Apple","brand":"Apple","model":"A1319","device":"iPod2,1","product":"iPod2,1","marketname":"iPod touch 2","characteristics":null}
+{"key":"ipod_touch_3","manufacturer":"Apple","brand":"Apple","model":"A1318","device":"iPod3,1","product":"iPod3,1","marketname":"iPod touch 3","characteristics":null}
+{"key":"ipod_touch_4","manufacturer":"Apple","brand":"Apple","model":"A1367","device":"iPod4,1","product":"iPod4,1","marketname":"iPod touch 4","characteristics":null}
+{"key":"ipod_touch_5","manufacturer":"Apple","brand":"Apple","model":"A1509","device":"iPod5,1","product":"iPod5,1","marketname":"iPod touch 5","characteristics":null}
+{"key":"ipod_touch_6","manufacturer":"Apple","brand":"Apple","model":"A1574","device":"iPod7,1","product":"iPod7,1","marketname":"iPod touch 6","characteristics":null}
+{"key":"ipod_touch_7","manufacturer":"Apple","brand":"Apple","model":"A2178","device":"iPod9,1","product":"iPod9,1","marketname":"iPod touch 7","characteristics":null}
+{"key":"iqoo","manufacturer":"vivo","brand":"iQOO","model":"V1824A","device":"PD1824","product":"PD1824","marketname":"iQOO","characteristics":null}
+{"key":"iqoo_10","manufacturer":"vivo","brand":"iQOO","model":"V2217A","device":"PD2217","product":"PD2217","marketname":"iQOO 10","characteristics":null}
+{"key":"iqoo_10_pro","manufacturer":"vivo","brand":"iQOO","model":"V2218A","device":"PD2218","product":"PD2218","marketname":"iQOO 10 Pro","characteristics":null}
+{"key":"iqoo_11","manufacturer":"vivo","brand":"iQOO","model":"V2243A","device":"PD2243","product":"PD2243","marketname":"iQOO 11","characteristics":null}
+{"key":"iqoo_11_pro","manufacturer":"vivo","brand":"iQOO","model":"V2254A","device":"PD2254","product":"PD2254","marketname":"iQOO 11 Pro","characteristics":null}
+{"key":"iqoo_11s","manufacturer":"vivo","brand":"vivo","model":"V2304A","device":"V2304A","product":"V2304A","marketname":"VIVO IQOO 11s","characteristics":null}
+{"key":"iqoo_12","manufacturer":"vivo","brand":"iQOO","model":"V2307A","device":"PD2307","product":"PD2307","marketname":"iQOO 12","characteristics":null}
+{"key":"iqoo_12_pro","manufacturer":"vivo","brand":"vivo","model":"V2329A","device":"V2329A","product":"V2329A","marketname":"VIVO IQOO 12 PRO","characteristics":null}
+{"key":"iqoo_13","manufacturer":"vivo","brand":"vivo","model":"V2408A","device":"V2408A","product":"V2408A","marketname":"VIVO IQOO 13","characteristics":null}
+{"key":"iqoo_15","manufacturer":"vivo","brand":"iQOO","model":"V2505A","device":"PD2505","product":"PD2505","marketname":"iQOO 15","characteristics":null}
+{"key":"iqoo_15_ultra","manufacturer":"vivo","brand":"vivo","model":"V2546A","device":"V2546A","product":"V2546A","marketname":"VIVO iQOO 15 Ultra","characteristics":null}
+{"key":"iqoo_15t","manufacturer":"vivo","brand":"iQOO","model":"V2564A","device":"PD2564","product":"PD2564","marketname":"iQOO 15T","characteristics":null}
+{"key":"iqoo_16","manufacturer":"vivo","brand":"iQOO","model":"V2606A","device":"PD2606","product":"PD2606","marketname":"iQOO 16","characteristics":null}
+{"key":"iqoo_3","manufacturer":"vivo","brand":"iQOO","model":"V1955A","device":"PD1955","product":"PD1955","marketname":"iQOO 3","characteristics":null}
+{"key":"iqoo_5","manufacturer":"vivo","brand":"iQOO","model":"V2024A","device":"PD2024","product":"PD2024","marketname":"iQOO 5","characteristics":null}
+{"key":"iqoo_5_pro","manufacturer":"vivo","brand":"iQOO","model":"V2025A","device":"PD2025","product":"PD2025","marketname":"iQOO 5 Pro","characteristics":null}
+{"key":"iqoo_7","manufacturer":"vivo","brand":"iQOO","model":"V2049A","device":"PD2049","product":"PD2049","marketname":"iQOO 7","characteristics":null}
+{"key":"iqoo_8","manufacturer":"vivo","brand":"iQOO","model":"V2136A","device":"PD2136","product":"PD2136","marketname":"iQOO 8","characteristics":null}
+{"key":"iqoo_8_pro","manufacturer":"vivo","brand":"iQOO","model":"V2141A","device":"PD2141","product":"PD2141","marketname":"iQOO 8 Pro","characteristics":null}
+{"key":"iqoo_9","manufacturer":"vivo","brand":"iQOO","model":"V2171A","device":"PD2171","product":"PD2171","marketname":"iQOO 9","characteristics":null}
+{"key":"iqoo_9_pro","manufacturer":"vivo","brand":"iQOO","model":"V2172A","device":"PD2172","product":"PD2172","marketname":"iQOO 9 Pro","characteristics":null}
+{"key":"iqoo_neo","manufacturer":"vivo","brand":"iQOO","model":"V1914A","device":"PD1914","product":"PD1914","marketname":"iQOO Neo","characteristics":null}
+{"key":"iqoo_neo_10","manufacturer":"vivo","brand":"iQOO","model":"V2425A","device":"PD2425","product":"PD2425","marketname":"iQOO Neo 10","characteristics":null}
+{"key":"iqoo_neo_10_pro","manufacturer":"vivo","brand":"iQOO","model":"V2426A","device":"PD2426","product":"PD2426","marketname":"iQOO Neo 10 Pro","characteristics":null}
+{"key":"iqoo_neo_10_pro+","manufacturer":"vivo","brand":"iQOO","model":"V2463A","device":"PD2463","product":"PD2463","marketname":"iQOO Neo 10 Pro+","characteristics":null}
+{"key":"iqoo_neo_11","manufacturer":"vivo","brand":"iQOO","model":"V2520A","device":"PD2520","product":"PD2520","marketname":"iQOO Neo 11","characteristics":null}
+{"key":"iqoo_neo_11_ultra","manufacturer":"vivo","brand":"iQOO","model":"V2573A","device":"PD2573","product":"PD2573","marketname":"iQOO Neo 11 Ultra","characteristics":null}
+{"key":"iqoo_neo_12","manufacturer":"vivo","brand":"iQOO","model":"V2618A","device":"PD2618","product":"PD2618","marketname":"iQOO Neo 12","characteristics":null}
+{"key":"iqoo_neo_3","manufacturer":"vivo","brand":"iQOO","model":"V1981A","device":"PD1981","product":"PD1981","marketname":"iQOO Neo 3","characteristics":null}
+{"key":"iqoo_neo_5","manufacturer":"vivo","brand":"iQOO","model":"V2055A","device":"PD2055","product":"PD2055","marketname":"iQOO Neo 5","characteristics":null}
+{"key":"iqoo_neo_5_se","manufacturer":"vivo","brand":"iQOO","model":"V2157A","device":"PD2157","product":"PD2157","marketname":"iQOO Neo 5 SE","characteristics":null}
+{"key":"iqoo_neo_5_活力版","manufacturer":"vivo","brand":"iQOO","model":"V2118A","device":"PD2118","product":"PD2118","marketname":"iQOO Neo 5 活力版","characteristics":null}
+{"key":"iqoo_neo_5s","manufacturer":"vivo","brand":"iQOO","model":"V2154A","device":"PD2154","product":"PD2154","marketname":"iQOO Neo 5S","characteristics":null}
+{"key":"iqoo_neo_6","manufacturer":"vivo","brand":"iQOO","model":"V2196A","device":"PD2196","product":"PD2196","marketname":"iQOO Neo 6","characteristics":null}
+{"key":"iqoo_neo_6_se","manufacturer":"vivo","brand":"iQOO","model":"V2199A","device":"PD2199","product":"PD2199","marketname":"iQOO Neo 6 SE","characteristics":null}
+{"key":"iqoo_neo_7","manufacturer":"vivo","brand":"iQOO","model":"V2231A","device":"PD2231","product":"PD2231","marketname":"iQOO Neo 7","characteristics":null}
+{"key":"iqoo_neo_7_racing_edition","manufacturer":"vivo","brand":"iQOO","model":"V2232A","device":"PD2232","product":"PD2232","marketname":"iQOO Neo 7 Racing Edition","characteristics":null}
+{"key":"iqoo_neo_7_se","manufacturer":"vivo","brand":"iQOO","model":"V2238A","device":"PD2238","product":"PD2238","marketname":"iQOO Neo 7 SE","characteristics":null}
+{"key":"iqoo_neo_8","manufacturer":"vivo","brand":"iQOO","model":"V2301A","device":"PD2301","product":"PD2301","marketname":"iQOO Neo 8","characteristics":null}
+{"key":"iqoo_neo_855","manufacturer":"vivo","brand":"iQOO","model":"V1936A","device":"PD1936","product":"PD1936","marketname":"iQOO Neo 855 版","characteristics":null}
+{"key":"iqoo_neo_855_racing_edition","manufacturer":"vivo","brand":"iQOO","model":"V1936AL","device":"PD1936","product":"PD1936","marketname":"iQOO Neo 855 Racing Edition","characteristics":null}
+{"key":"iqoo_neo_8_pro","manufacturer":"vivo","brand":"iQOO","model":"V2302A","device":"PD2302","product":"PD2302","marketname":"iQOO Neo 8 Pro","characteristics":null}
+{"key":"iqoo_neo_9","manufacturer":"vivo","brand":"iQOO","model":"V2338A","device":"PD2338","product":"PD2338","marketname":"iQOO Neo 9","characteristics":null}
+{"key":"iqoo_neo_9_pro","manufacturer":"vivo","brand":"iQOO","model":"V2339A","device":"PD2339","product":"PD2339","marketname":"iQOO Neo 9 Pro","characteristics":null}
+{"key":"iqoo_neo_9s_pro","manufacturer":"vivo","brand":"iQOO","model":"V2339FA","device":"PD2339","product":"PD2339","marketname":"iQOO Neo 9S Pro","characteristics":null}
+{"key":"iqoo_neo_9s_pro+","manufacturer":"vivo","brand":"iQOO","model":"V2403A","device":"PD2403","product":"PD2403","marketname":"iQOO Neo 9S Pro+","characteristics":null}
+{"key":"iqoo_pad","manufacturer":"vivo","brand":"iQOO","model":"iPA2375","device":"DPD2307","product":"DPD2307","marketname":"iQOO Pad","characteristics":"tablet"}
+{"key":"iqoo_pad_2","manufacturer":"vivo","brand":"iQOO","model":"iPA2453","device":"DPD2345","product":"DPD2345","marketname":"iQOO Pad 2","characteristics":"tablet"}
+{"key":"iqoo_pad_2_pro","manufacturer":"vivo","brand":"iQOO","model":"iPA2475","device":"DPD2329","product":"DPD2329","marketname":"iQOO Pad 2 Pro","characteristics":"tablet"}
+{"key":"iqoo_pad_5","manufacturer":"vivo","brand":"iQOO","model":"iPA2556","device":"DPD2437","product":"DPD2437","marketname":"iQOO Pad 5","characteristics":"tablet"}
+{"key":"iqoo_pad_5_pro","manufacturer":"vivo","brand":"iQOO","model":"iPA2575","device":"DPD2438","product":"DPD2438","marketname":"iQOO Pad 5 Pro","characteristics":"tablet"}
+{"key":"iqoo_pad_5e","manufacturer":"vivo","brand":"iQOO","model":"iPA2537","device":"DPD2345","product":"DPD2345","marketname":"iQOO Pad 5e","characteristics":"tablet"}
+{"key":"iqoo_pad_6_pro","manufacturer":"vivo","brand":"iQOO","model":"iPA2673","device":"DPD2540","product":"DPD2540","marketname":"iQOO Pad 6 Pro","characteristics":"tablet"}
+{"key":"iqoo_pad_air","manufacturer":"vivo","brand":"iQOO","model":"iPA2451","device":"DPD2305","product":"DPD2305","marketname":"iQOO Pad Air","characteristics":"tablet"}
+{"key":"iqoo_pad_ultra","manufacturer":"vivo","brand":"iQOO","model":"iPA2691","device":"DPD2605","product":"DPD2605","marketname":"iQOO Pad Ultra","characteristics":"tablet"}
+{"key":"iqoo_pro","manufacturer":"vivo","brand":"iQOO","model":"V1922A","device":"PD1922","product":"PD1922","marketname":"iQOO Pro","characteristics":null}
+{"key":"iqoo_pro_5g","manufacturer":"vivo","brand":"iQOO","model":"V1916A","device":"PD1916","product":"PD1916","marketname":"iQOO Pro 5G","characteristics":null}
+{"key":"iqoo_z1","manufacturer":"vivo","brand":"iQOO","model":"V1986A","device":"PD1986","product":"PD1986","marketname":"iQOO Z1","characteristics":null}
+{"key":"iqoo_z10_turbo","manufacturer":"vivo","brand":"iQOO","model":"V2452A","device":"PD2452","product":"PD2452","marketname":"iQOO Z10 Turbo","characteristics":null}
+{"key":"iqoo_z10_turbo+","manufacturer":"vivo","brand":"iQOO","model":"V2507A","device":"PD2507","product":"PD2507","marketname":"iQOO Z10 Turbo+","characteristics":null}
+{"key":"iqoo_z10_turbo_pro","manufacturer":"vivo","brand":"iQOO","model":"V2453A","device":"PD2453","product":"PD2453","marketname":"iQOO Z10 Turbo Pro","characteristics":null}
+{"key":"iqoo_z10x","manufacturer":"vivo","brand":"iQOO","model":"V2445A","device":"PD2445","product":"PD2445","marketname":"iQOO Z10x","characteristics":null}
+{"key":"iqoo_z11","manufacturer":"vivo","brand":"iQOO","model":"V2551A","device":"PD2551","product":"PD2551","marketname":"iQOO Z11","characteristics":null}
+{"key":"iqoo_z11_turbo","manufacturer":"vivo","brand":"iQOO","model":"V2536A","device":"PD2536","product":"PD2536","marketname":"iQOO Z11 Turbo","characteristics":null}
+{"key":"iqoo_z11i","manufacturer":"vivo","brand":"iQOO","model":"V2559UA","device":"PD2559","product":"PD2559","marketname":"iQOO Z11i","characteristics":null}
+{"key":"iqoo_z11s","manufacturer":"vivo","brand":"iQOO","model":"V2603A","device":"PD2603","product":"PD2603","marketname":"iQOO Z11S","characteristics":null}
+{"key":"iqoo_z11x","manufacturer":"vivo","brand":"iQOO","model":"V2532A","device":"PD2532","product":"PD2532","marketname":"iQOO Z11x","characteristics":null}
+{"key":"iqoo_z1x","manufacturer":"vivo","brand":"iQOO","model":"V2012A","device":"PD2012","product":"PD2012","marketname":"iQOO Z1x","characteristics":null}
+{"key":"iqoo_z3","manufacturer":"vivo","brand":"iQOO","model":"V2073A","device":"PD2073","product":"PD2073","marketname":"iQOO Z3","characteristics":null}
+{"key":"iqoo_z5","manufacturer":"vivo","brand":"iQOO","model":"V2148A","device":"PD2148","product":"PD2148","marketname":"iQOO Z5","characteristics":null}
+{"key":"iqoo_z5x","manufacturer":"vivo","brand":"iQOO","model":"V2131A","device":"PD2131","product":"PD2131","marketname":"iQOO Z5x","characteristics":null}
+{"key":"iqoo_z6","manufacturer":"vivo","brand":"iQOO","model":"V2220A","device":"PD2220","product":"PD2220","marketname":"iQOO Z6","characteristics":null}
+{"key":"iqoo_z6x","manufacturer":"vivo","brand":"iQOO","model":"V2164KA","device":"PD2164U","product":"PD2164U","marketname":"iQOO Z6x","characteristics":null}
+{"key":"iqoo_z7","manufacturer":"vivo","brand":"iQOO","model":"V2270A","device":"PD2270","product":"PD2270","marketname":"iQOO Z7","characteristics":null}
+{"key":"iqoo_z7i","manufacturer":"vivo","brand":"iQOO","model":"V2230EA","device":"PD2230","product":"PD2230","marketname":"iQOO Z7i","characteristics":null}
+{"key":"iqoo_z7x","manufacturer":"vivo","brand":"iQOO","model":"V2272A","device":"PD2272","product":"PD2272","marketname":"iQOO Z7x","characteristics":null}
+{"key":"iqoo_z8","manufacturer":"vivo","brand":"iQOO","model":"V2314A","device":"PD2314","product":"PD2314","marketname":"iQOO Z8","characteristics":null}
+{"key":"iqoo_z8x","manufacturer":"vivo","brand":"iQOO","model":"V2312A","device":"PD2312","product":"PD2312","marketname":"iQOO Z8x","characteristics":null}
+{"key":"iqoo_z9","manufacturer":"vivo","brand":"iQOO","model":"V2361A","device":"PD2361","product":"PD2361","marketname":"iQOO Z9","characteristics":null}
+{"key":"iqoo_z9_turbo","manufacturer":"vivo","brand":"iQOO","model":"V2352A","device":"PD2352","product":"PD2352","marketname":"iQOO Z9 Turbo","characteristics":null}
+{"key":"iqoo_z9_turbo+","manufacturer":"vivo","brand":"iQOO","model":"V2417A","device":"PD2417","product":"PD2417","marketname":"iQOO Z9 Turbo+","characteristics":null}
+{"key":"iqoo_z9_turbo_长续航版","manufacturer":"vivo","brand":"iQOO","model":"V2352GA","device":"PD2352G","product":"PD2352G","marketname":"iQOO Z9 Turbo 长续航版","characteristics":null}
+{"key":"iqoo_z9x","manufacturer":"vivo","brand":"iQOO","model":"V2353A","device":"PD2353","product":"PD2353","marketname":"iQOO Z9x","characteristics":null}
+{"key":"meizu_18","manufacturer":"meizu","brand":"meizu","model":"MEIZU 18","device":"meizu18","product":"meizu_18_CN","marketname":null,"characteristics":null}
+{"key":"meizu_18_pro","manufacturer":"meizu","brand":"meizu","model":"MEIZU 18 Pro","device":"meizu18Pro","product":"meizu_18Pro_CN","marketname":null,"characteristics":null}
+{"key":"meizu_20Pro","manufacturer":"meizu","brand":"meizu","model":"MEIZU 20 Pro","device":"meizu20Pro","product":null,"marketname":null,"characteristics":"nosdcard"}
+{"key":"oneplus","manufacturer":"OnePlus","brand":"OnePlus","model":"ONE A0001","device":"bacon","product":"bacon","marketname":"OnePlus","characteristics":null}
+{"key":"oneplus_10_pro","manufacturer":"OnePlus","brand":"OnePlus","model":"NE2210","device":"negroni","product":"negroni","marketname":"OnePlus 10 Pro","characteristics":null}
+{"key":"oneplus_11","manufacturer":"OnePlus","brand":"OnePlus","model":"PHB110","device":"salami","product":"salami","marketname":"OnePlus 11","characteristics":null}
+{"key":"oneplus_12","manufacturer":"OnePlus","brand":"OnePlus","model":"PJD110","device":"waffle","product":"waffle","marketname":"OnePlus 12","characteristics":null}
+{"key":"oneplus_13t","manufacturer":"OnePlus","brand":"OnePlus","model":"PKX110","device":"pagani","product":"pagani","marketname":"OnePlus 13T","characteristics":null}
+{"key":"oneplus_15t","manufacturer":"OnePlus","brand":"OnePlus","model":"PLZ110","device":"fairlady","product":"fairlady","marketname":"OnePlus 15T","characteristics":null}
+{"key":"oneplus_16","manufacturer":"OPPO","brand":"OnePlus","model":"PYB110","device":"pokemon","product":"pokemon","marketname":"OnePlus 16","characteristics":null}
+{"key":"oneplus_2","manufacturer":"OnePlus","brand":"OnePlus","model":"ONE A2001","device":"oneplus2","product":"oneplus2","marketname":"OnePlus 2","characteristics":null}
+{"key":"oneplus_3","manufacturer":"OnePlus","brand":"OnePlus","model":"ONEPLUS A3000","device":"oneplus3","product":"oneplus3","marketname":"OnePlus 3","characteristics":null}
+{"key":"oneplus_3t","manufacturer":"OnePlus","brand":"OnePlus","model":"ONEPLUS A3010","device":"oneplus3t","product":"oneplus3t","marketname":"OnePlus 3T","characteristics":null}
+{"key":"oneplus_5","manufacturer":"OnePlus","brand":"OnePlus","model":"ONEPLUS A5000","device":"cheeseburger","product":"cheeseburger","marketname":"OnePlus 5","characteristics":null}
+{"key":"oneplus_5t","manufacturer":"OnePlus","brand":"OnePlus","model":"ONEPLUS A5010","device":"dumpling","product":"dumpling","marketname":"OnePlus 5T","characteristics":null}
+{"key":"oneplus_6","manufacturer":"OnePlus","brand":"OnePlus","model":"ONEPLUS A6000","device":"enchilada","product":"enchilada","marketname":"OnePlus 6","characteristics":null}
+{"key":"oneplus_6t","manufacturer":"OnePlus","brand":"OnePlus","model":"ONEPLUS A6010","device":"fajita","product":"fajita","marketname":"OnePlus 6T","characteristics":null}
+{"key":"oneplus_7","manufacturer":"OnePlus","brand":"OnePlus","model":"GM1900","device":"guacamoleb","product":"guacamoleb","marketname":"OnePlus 7","characteristics":null}
+{"key":"oneplus_7_pro","manufacturer":"OnePlus","brand":"OnePlus","model":"GM1910","device":"guacamole","product":"guacamole","marketname":"OnePlus 7 Pro","characteristics":null}
+{"key":"oneplus_7t","manufacturer":"OnePlus","brand":"OnePlus","model":"HD1900","device":"hotdogb","product":"hotdogb","marketname":"OnePlus 7T","characteristics":null}
+{"key":"oneplus_7t_pro","manufacturer":"OnePlus","brand":"OnePlus","model":"HD1910","device":"hotdog","product":"hotdog","marketname":"OnePlus 7T Pro","characteristics":null}
+{"key":"oneplus_8","manufacturer":"OnePlus","brand":"OnePlus","model":"IN2010","device":"instantnoodle","product":"instantnoodle","marketname":"OnePlus 8","characteristics":null}
+{"key":"oneplus_8_pro","manufacturer":"OnePlus","brand":"OnePlus","model":"IN2020","device":"instantnoodlep","product":"instantnoodlep","marketname":"OnePlus 8 Pro","characteristics":null}
+{"key":"oneplus_8t","manufacturer":"OnePlus","brand":"OnePlus","model":"KB2000","device":"kebab","product":"kebab","marketname":"OnePlus 8T","characteristics":null}
+{"key":"oneplus_9","manufacturer":"OnePlus","brand":"OnePlus","model":"LE2110","device":"lemonade","product":"lemonade","marketname":"OnePlus 9","characteristics":null}
+{"key":"oneplus_9_pro","manufacturer":"OnePlus","brand":"OnePlus","model":"LE2120","device":"lemonadep","product":"lemonadep","marketname":"OnePlus 9 Pro","characteristics":null}
+{"key":"oneplus_9r","manufacturer":"OnePlus","brand":"OnePlus","model":"LE2100","device":"lemonades","product":"lemonades","marketname":"OnePlus 9R","characteristics":null}
+{"key":"oneplus_9rt","manufacturer":"OnePlus","brand":"OnePlus","model":"MT2110","device":"martini","product":"martini","marketname":"OnePlus 9RT","characteristics":null}
+{"key":"oneplus_ace","manufacturer":"OnePlus","brand":"OnePlus","model":"PGKM10","device":"pickle","product":"pickle","marketname":"OnePlus Ace","characteristics":null}
+{"key":"oneplus_ace_2","manufacturer":"OnePlus","brand":"OnePlus","model":"PHK110","device":"udon","product":"udon","marketname":"OnePlus Ace 2","characteristics":null}
+{"key":"oneplus_ace_2_pro","manufacturer":"OnePlus","brand":"OnePlus","model":"PJA110","device":"xiyou","product":"xiyou","marketname":"OnePlus Ace 2 Pro","characteristics":null}
+{"key":"oneplus_ace_2v","manufacturer":"OnePlus","brand":"OnePlus","model":"PHP110","device":"vitamin","product":"vitamin","marketname":"OnePlus Ace 2V","characteristics":null}
+{"key":"oneplus_ace_3","manufacturer":"OnePlus","brand":"OnePlus","model":"PJE110","device":"martin","product":"martin","marketname":"OnePlus Ace 3","characteristics":null}
+{"key":"oneplus_ace_3_pro","manufacturer":"OnePlus","brand":"OnePlus","model":"PJX110","device":"corvette","product":"corvette","marketname":"OnePlus Ace 3 Pro","characteristics":null}
+{"key":"oneplus_ace_3v","manufacturer":"OnePlus","brand":"OnePlus","model":"PJF110","device":"audi","product":"audi","marketname":"OnePlus Ace 3V","characteristics":null}
+{"key":"oneplus_ace_5","manufacturer":"OnePlus","brand":"OnePlus","model":"PKG110","device":"giulia","product":"giulia","marketname":"OnePlus Ace 5","characteristics":null}
+{"key":"oneplus_ace_5_pro","manufacturer":"OnePlus","brand":"OnePlus","model":"PKR110","device":"hummer","product":"hummer","marketname":"OnePlus Ace 5 Pro","characteristics":null}
+{"key":"oneplus_ace_5_racing_edition","manufacturer":"OnePlus","brand":"OnePlus","model":"PLF110","device":"subaru","product":"subaru","marketname":"OnePlus Ace 5 Racing Edition","characteristics":null}
+{"key":"oneplus_ace_5_ultra","manufacturer":"OnePlus","brand":"OnePlus","model":"PLC110","device":"emira","product":"emira","marketname":"OnePlus Ace 5 Ultra","characteristics":null}
+{"key":"oneplus_ace_6","manufacturer":"OnePlus","brand":"OnePlus","model":"PLQ110","device":"ktm","product":"ktm","marketname":"OnePlus Ace 6","characteristics":null}
+{"key":"oneplus_ace_6_ultra","manufacturer":"OnePlus","brand":"OnePlus","model":"PMB110","device":"roadster","product":"roadster","marketname":"OnePlus Ace 6 Ultra","characteristics":null}
+{"key":"oneplus_ace_6t","manufacturer":"OnePlus","brand":"OnePlus","model":"PLR110","device":"macan","product":"macan","marketname":"OnePlus Ace 6T","characteristics":null}
+{"key":"oneplus_ace_7","manufacturer":"OnePlus","brand":"OnePlus","model":"PYF110","device":"mario","product":"mario","marketname":"OnePlus Ace 7","characteristics":null}
+{"key":"oneplus_ace_7_pro","manufacturer":"OnePlus","brand":"OnePlus","model":"PMS110","device":"redalert","product":"redalert","marketname":"OnePlus Ace 7 Pro","characteristics":null}
+{"key":"oneplus_ace_pro","manufacturer":"OnePlus","brand":"OnePlus","model":"PGP110","device":"ovaltine","product":"ovaltine","marketname":"OnePlus Ace Pro","characteristics":null}
+{"key":"oneplus_ace_racing_edition","manufacturer":"OnePlus","brand":"OnePlus","model":"PGZ110","device":"qqcandy","product":"qqcandy","marketname":"OnePlus Ace Racing Edition","characteristics":null}
+{"key":"oneplus_pad_2024","manufacturer":"OnePlus","brand":"OnePlus","model":"OPD2407","device":"dunhuang-o","product":"dunhuang-o","marketname":"OnePlus Pad 2024","characteristics":"tablet"}
+{"key":"oneplus_pad_2_2025","manufacturer":"OnePlus","brand":"OnePlus","model":"OPD2508","device":"himalayan-o","product":"himalayan-o","marketname":"OnePlus Pad 2 2025","characteristics":"tablet"}
+{"key":"oneplus_pad_3_pro","manufacturer":"OnePlus","brand":"OnePlus","model":"OPD2513","device":"iceland-o","product":"iceland-o","marketname":"OnePlus Pad 3 Pro","characteristics":"tablet"}
+{"key":"oneplus_pad_pro","manufacturer":"OnePlus","brand":"OnePlus","model":"OPD2404","device":"caihong-o","product":"caihong-o","marketname":"OnePlus Pad Pro","characteristics":"tablet"}
+{"key":"oneplus_turbo_6","manufacturer":"OnePlus","brand":"OnePlus","model":"PLU110","device":"volkswagen","product":"volkswagen","marketname":"OnePlus Turbo 6","characteristics":null}
+{"key":"oneplus_turbo_6v","manufacturer":"OnePlus","brand":"OnePlus","model":"PLY110","device":"prado","product":"prado","marketname":"OnePlus Turbo 6V","characteristics":null}
+{"key":"oneplus_turbo_6x","manufacturer":"OnePlus","brand":"OnePlus","model":"PYS110","device":"kof","product":"kof","marketname":"OnePlus Turbo 6X","characteristics":null}
+{"key":"oneplus_turbo_6x_pro","manufacturer":"OnePlus","brand":"OnePlus","model":"PYR110","device":"lol","product":"lol","marketname":"OnePlus Turbo 6X Pro","characteristics":null}
+{"key":"oneplus_x","manufacturer":"OnePlus","brand":"OnePlus","model":"ONE E1000","device":"onyx","product":"onyx","marketname":"OnePlus X","characteristics":null}
+{"key":"oppo_find_n","manufacturer":"OPPO","brand":"OPPO","model":"PEUM00","device":"peacock","product":"peacock","marketname":"OPPO Find N","characteristics":null}
+{"key":"oppo_find_n2","manufacturer":"OPPO","brand":"OPPO","model":"PGU110","device":"whiteswan","product":"whiteswan","marketname":"OPPO Find N2","characteristics":null}
+{"key":"oppo_find_n2_flip","manufacturer":"OPPO","brand":"OPPO","model":"PGT110","device":"dragonfly","product":"dragonfly","marketname":"OPPO Find N2 Flip","characteristics":null}
+{"key":"oppo_find_n3","manufacturer":"OPPO","brand":"OPPO","model":"PHN110","device":"xueying","product":"xueying","marketname":"OPPO Find N3","characteristics":null}
+{"key":"oppo_find_n3_flip","manufacturer":"OPPO","brand":"OPPO","model":"PHT110","device":"flamingo","product":"flamingo","marketname":"OPPO Find N3 Flip","characteristics":null}
+{"key":"oppo_find_n5","manufacturer":"OPPO","brand":"OPPO","model":"PKH120","device":"petrel","product":"petrel","marketname":"OPPO Find N5","characteristics":null}
+{"key":"oppo_find_n6","manufacturer":"OPPO","brand":"OPPO","model":"PLP120","device":"swangoose","product":"swangoose","marketname":"OPPO Find N6","characteristics":null}
+{"key":"oppo_find_x10","manufacturer":"OPPO","brand":"OPPO","model":"PMW110","device":"uranus","product":"uranus","marketname":"OPPO Find X10","characteristics":null}
+{"key":"oppo_find_x10_pro_max","manufacturer":"OPPO","brand":"OPPO","model":"PMX110","device":"mars","product":"mars","marketname":"OPPO Find X10 Pro Max","characteristics":null}
+{"key":"oppo_find_x10e","manufacturer":"OPPO","brand":"OPPO","model":"PNA110","device":"neptune","product":"neptune","marketname":"OPPO Find X10E","characteristics":null}
+{"key":"oppo_find_x3","manufacturer":"OPPO","brand":"OPPO","model":"PEDM00","device":"horee","product":"horee","marketname":"OPPO Find X3","characteristics":null}
+{"key":"oppo_find_x3_pro","manufacturer":"OPPO","brand":"OPPO","model":"PEEM00","device":"fussi","product":"fussi","marketname":"OPPO Find X3 Pro","characteristics":null}
+{"key":"oppo_find_x3_pro_摄影师版","manufacturer":"OPPO","brand":"OPPO","model":"PEEM00","device":"fluorite","product":"fluorite","marketname":"OPPO Find X3 Pro 摄影师版","characteristics":null}
+{"key":"oppo_find_x5","manufacturer":"OPPO","brand":"OPPO","model":"PFFM10","device":"luwu","product":"luwu","marketname":"OPPO Find X5","characteristics":null}
+{"key":"oppo_find_x5_pro","manufacturer":"OPPO","brand":"OPPO","model":"PFEM10","device":"baize","product":"baize","marketname":"OPPO Find X5 Pro","characteristics":null}
+{"key":"oppo_find_x5_pro_天玑版","manufacturer":"OPPO","brand":"OPPO","model":"PFFM20","device":"diting","product":"diting","marketname":"OPPO Find X5 Pro 天玑版","characteristics":null}
+{"key":"oppo_find_x6","manufacturer":"OPPO","brand":"OPPO","model":"PGFM10","device":"luna","product":"luna","marketname":"OPPO Find X6","characteristics":null}
+{"key":"oppo_find_x6_pro","manufacturer":"OPPO","brand":"OPPO","model":"PGEM10","device":"wukong","product":"wukong","marketname":"OPPO Find X6 Pro","characteristics":null}
+{"key":"oppo_find_x7","manufacturer":"OPPO","brand":"OPPO","model":"PHZ110","device":"nvwa-v","product":"nvwa-v","marketname":"OPPO Find X7","characteristics":null}
+{"key":"oppo_find_x7_ultra","manufacturer":"OPPO","brand":"OPPO","model":"PHY120","device":"pangu","product":"pangu","marketname":"OPPO Find X7 Ultra","characteristics":null}
+{"key":"oppo_find_x8","manufacturer":"OPPO","brand":"OPPO","model":"PKB110","device":"yala","product":"yala","marketname":"OPPO Find X8","characteristics":null}
+{"key":"oppo_find_x8_pro","manufacturer":"OPPO","brand":"OPPO","model":"PKC130","device":"konka","product":"konka","marketname":"OPPO Find X8 Pro","characteristics":null}
+{"key":"oppo_find_x8_ultra","manufacturer":"OPPO","brand":"OPPO","model":"PKJ110","device":"PKJ110","product":"PKJ110","marketname":"Find X8 Ultra","characteristics":null}
+{"key":"oppo_find_x8s","manufacturer":"OPPO","brand":"OPPO","model":"PKT110","device":"koktokay","product":"koktokay","marketname":"OPPO Find X8s","characteristics":null}
+{"key":"oppo_find_x8s+","manufacturer":"OPPO","brand":"OPPO","model":"PLB110","device":"slmh","product":"slmh","marketname":"OPPO Find X8s+","characteristics":null}
+{"key":"oppo_find_x9","manufacturer":"OPPO","brand":"OPPO","model":"PLJ110","device":"zhujiang","product":"zhujiang","marketname":"OPPO Find X9","characteristics":null}
+{"key":"oppo_find_x9_pro","manufacturer":"OPPO","brand":"OPPO","model":"PLG120","device":"changjiang","product":"changjiang","marketname":"OPPO Find X9 Pro","characteristics":null}
+{"key":"oppo_find_x9_ultra","manufacturer":"OPPO","brand":"OPPO","model":"PMA120","device":"lighthouse","product":"lighthouse","marketname":"OPPO Find X9 Ultra","characteristics":null}
+{"key":"oppo_find_x9s_pro","manufacturer":"OPPO","brand":"OPPO","model":"PME110","device":"venus","product":"venus","marketname":"OPPO Find X9s Pro","characteristics":null}
+{"key":"oppo_pad","manufacturer":"OPPO","brand":"OPPO","model":"OPD2101","device":"oslo","product":"oslo","marketname":"OPPO Pad","characteristics":"tablet"}
+{"key":"oppo_pad_2","manufacturer":"OPPO","brand":"OPPO","model":"OPD2201","device":"aries","product":"aries","marketname":"OPPO Pad 2","characteristics":"tablet"}
+{"key":"oppo_pad_3","manufacturer":"OPPO","brand":"OPPO","model":"OPD2405","device":"dunhuang","product":"dunhuang","marketname":"OPPO Pad 3","characteristics":"tablet"}
+{"key":"oppo_pad_3_pro","manufacturer":"OPPO","brand":"OPPO","model":"OPD2401","device":"caihong","product":"caihong","marketname":"OPPO Pad 3 Pro","characteristics":"tablet"}
+{"key":"oppo_pad_4_pro","manufacturer":"OPPO","brand":"OPPO","model":"OPD2409","device":"erhai","product":"erhai","marketname":"OPPO Pad 4 Pro","characteristics":"tablet"}
+{"key":"oppo_pad_5","manufacturer":"OPPO","brand":"OPPO","model":"OPD2506","device":"himalayan","product":"himalayan","marketname":"OPPO Pad 5","characteristics":"tablet"}
+{"key":"oppo_pad_5_pro","manufacturer":"OPPO","brand":"OPPO","model":"OPD2511","device":"iceland","product":"iceland","marketname":"OPPO Pad 5 Pro","characteristics":"tablet"}
+{"key":"oppo_pad_6","manufacturer":"OPPO","brand":"OPPO","model":"OPD2601","device":"jinggangshan","product":"jinggangshan","marketname":"OPPO Pad 6","characteristics":"tablet"}
+{"key":"oppo_pad_air","manufacturer":"OPPO","brand":"OPPO","model":"OPD2102","device":"reeves","product":"reeves","marketname":"OPPO Pad Air","characteristics":"tablet"}
+{"key":"oppo_pad_air_2","manufacturer":"OPPO","brand":"OPPO","model":"OPD2301","device":"bluey","product":"bluey","marketname":"OPPO Pad Air 2","characteristics":"tablet"}
+{"key":"oppo_pad_air_5","manufacturer":"OPPO","brand":"OPPO","model":"OPD2501","device":"greenland","product":"greenland","marketname":"OPPO Pad Air 5","characteristics":"tablet"}
+{"key":"oppo_pad_mini","manufacturer":"OPPO","brand":"OPPO","model":"OPD2515","device":"ivy","product":"ivy","marketname":"OPPO Pad Mini","characteristics":"tablet"}
+{"key":"oppo_pad_se","manufacturer":"OPPO","brand":"OPPO","model":"OPD2417","device":"fiji","product":"fiji","marketname":"OPPO Pad SE","characteristics":"tablet"}
+{"key":"oppo_reno_10","manufacturer":"OPPO","brand":"OPPO","model":"PHW110","device":"taylor","product":"taylor","marketname":"OPPO Reno 10","characteristics":null}
+{"key":"oppo_reno_10_pro","manufacturer":"OPPO","brand":"OPPO","model":"PHV110","device":"viven","product":"viven","marketname":"OPPO Reno 10 Pro","characteristics":null}
+{"key":"oppo_reno_10_pro+","manufacturer":"OPPO","brand":"OPPO","model":"PHU110","device":"monroe","product":"monroe","marketname":"OPPO Reno 10 Pro+","characteristics":null}
+{"key":"oppo_reno_11","manufacturer":"OPPO","brand":"OPPO","model":"PJH110","device":"huahai","product":"huahai","marketname":"OPPO Reno 11","characteristics":null}
+{"key":"oppo_reno_11_pro","manufacturer":"OPPO","brand":"OPPO","model":"PJJ110","device":"daoxiang","product":"daoxiang","marketname":"OPPO Reno 11 Pro","characteristics":null}
+{"key":"oppo_reno_12","manufacturer":"OPPO","brand":"OPPO","model":"PJV110","device":"omega-c2","product":"omega-c2","marketname":"OPPO Reno 12","characteristics":null}
+{"key":"oppo_reno_12_pro","manufacturer":"OPPO","brand":"OPPO","model":"PJW110","device":"omega-c1","product":"omega-c1","marketname":"OPPO Reno 12 Pro","characteristics":null}
+{"key":"oppo_reno_13","manufacturer":"OPPO","brand":"OPPO","model":"PKM110","device":"milkyway-c2","product":"milkyway-c2","marketname":"OPPO Reno 13","characteristics":null}
+{"key":"oppo_reno_13_pro","manufacturer":"OPPO","brand":"OPPO","model":"PKK110","device":"milkyway-c1","product":"milkyway-c1","marketname":"OPPO Reno 13 Pro","characteristics":null}
+{"key":"oppo_reno_14","manufacturer":"OPPO","brand":"OPPO","model":"PLA110","device":"zhuque-c2","product":"zhuque-c2","marketname":"OPPO Reno 14","characteristics":null}
+{"key":"oppo_reno_14_pro","manufacturer":"OPPO","brand":"OPPO","model":"PKZ110","device":"zhuque-c1","product":"zhuque-c1","marketname":"OPPO Reno 14 Pro","characteristics":null}
+{"key":"oppo_reno_15","manufacturer":"OPPO","brand":"OPPO","model":"PLW110","device":"whoopass-c2","product":"whoopass-c2","marketname":"OPPO Reno 15","characteristics":null}
+{"key":"oppo_reno_15_pro","manufacturer":"OPPO","brand":"OPPO","model":"PLV110","device":"whoopass-c1","product":"whoopass-c1","marketname":"OPPO Reno 15 Pro","characteristics":null}
+{"key":"oppo_reno_15c","manufacturer":"OPPO","brand":"OPPO","model":"PMD110","device":"whoopass-c3","product":"whoopass-c3","marketname":"OPPO Reno 15c","characteristics":null}
+{"key":"oppo_reno_16","manufacturer":"OPPO","brand":"OPPO","model":"PMM110","device":"lychee-c2","product":"lychee-c2","marketname":"OPPO Reno 16","characteristics":null}
+{"key":"oppo_reno_16_pro","manufacturer":"OPPO","brand":"OPPO","model":"PMK110","device":"lychee-c1","product":"lychee-c1","marketname":"OPPO Reno 16 Pro","characteristics":null}
+{"key":"oppo_reno_5","manufacturer":"OPPO","brand":"OPPO","model":"PEGM00","device":"kunlun","product":"kunlun","marketname":"OPPO Reno 5","characteristics":null}
+{"key":"oppo_reno_5_pro","manufacturer":"OPPO","brand":"OPPO","model":"PDSM00","device":"chaka","product":"chaka","marketname":"OPPO Reno 5 Pro","characteristics":null}
+{"key":"oppo_reno_5_pro+","manufacturer":"OPPO","brand":"OPPO","model":"PDRM00","device":"hima","product":"hima","marketname":"OPPO Reno 5 Pro+","characteristics":null}
+{"key":"oppo_reno_5k","manufacturer":"OPPO","brand":"OPPO","model":"PEGM10","device":"wudang","product":"wudang","marketname":"OPPO Reno 5K","characteristics":null}
+{"key":"oppo_reno_6","manufacturer":"OPPO","brand":"OPPO","model":"PEQM00","device":"garen","product":"garen","marketname":"OPPO Reno 6","characteristics":null}
+{"key":"oppo_reno_6_pro","manufacturer":"OPPO","brand":"OPPO","model":"PEPM00","device":"yasuo","product":"yasuo","marketname":"OPPO Reno 6 Pro","characteristics":null}
+{"key":"oppo_reno_6_pro+","manufacturer":"OPPO","brand":"OPPO","model":"PENM00","device":"jin","product":"jin","marketname":"OPPO Reno 6 Pro+","characteristics":null}
+{"key":"oppo_reno_7","manufacturer":"OPPO","brand":"OPPO","model":"PFJM10","device":"libai","product":"libai","marketname":"OPPO Reno 7","characteristics":null}
+{"key":"oppo_reno_7_pro","manufacturer":"OPPO","brand":"OPPO","model":"PFDM00","device":"mozi","product":"mozi","marketname":"OPPO Reno 7 Pro","characteristics":null}
+{"key":"oppo_reno_7_se","manufacturer":"OPPO","brand":"OPPO","model":"PFCM00","device":"dufu","product":"dufu","marketname":"OPPO Reno 7 SE","characteristics":null}
+{"key":"oppo_reno_8","manufacturer":"OPPO","brand":"OPPO","model":"PGBM10","device":"ali","product":"ali","marketname":"OPPO Reno 8","characteristics":null}
+{"key":"oppo_reno_8_pro","manufacturer":"OPPO","brand":"OPPO","model":"PGAM10","device":"wuyi","product":"wuyi","marketname":"OPPO Reno 8 Pro","characteristics":null}
+{"key":"oppo_reno_8_pro+","manufacturer":"OPPO","brand":"OPPO","model":"PFZM10","device":"taibai","product":"taibai","marketname":"OPPO Reno 8 Pro+","characteristics":null}
+{"key":"oppo_reno_9","manufacturer":"OPPO","brand":"OPPO","model":"PHM110","device":"lantian","product":"lantian","marketname":"OPPO Reno 9","characteristics":null}
+{"key":"oppo_reno_9_pro","manufacturer":"OPPO","brand":"OPPO","model":"PGX110","device":"linhai","product":"linhai","marketname":"OPPO Reno 9 Pro","characteristics":null}
+{"key":"oppo_reno_9_pro+","manufacturer":"OPPO","brand":"OPPO","model":"PGW110","device":"lvzhou","product":"lvzhou","marketname":"OPPO Reno 9 Pro+","characteristics":null}
+{"key":"oppo_watch_2","manufacturer":"OPPO","brand":"OPPO","model":"OW20W3","device":"maxwell","product":"maxwell","marketname":"OPPO Watch 2","characteristics":null}
+{"key":"oppo_watch_3_pro","manufacturer":"OPPO","brand":"OPPO","model":"OWW211","device":"oersted","product":"oersted","marketname":"OPPO Watch 3 Pro","characteristics":null}
+{"key":"oppo_watch_4_pro","manufacturer":"OPPO","brand":"OPPO","model":"OWW221","device":"comet","product":"comet","marketname":"OPPO Watch 4 Pro","characteristics":null}
+{"key":"oppo_watch_x","manufacturer":"OPPO","brand":"OPPO","model":"OWW231","device":"star","product":"star","marketname":"OPPO Watch X","characteristics":null}
+{"key":"oppo_watch_x2","manufacturer":"OPPO","brand":"OPPO","model":"OWW251","device":"starriver","product":"starriver","marketname":"OPPO Watch X2","characteristics":null}
+{"key":"oppo_watch_x2_mini","manufacturer":"OPPO","brand":"OPPO","model":"OWW242","device":"xingchen","product":"xingchen","marketname":"OPPO Watch X2 Mini","characteristics":null}
+{"key":"oppo_watch_x3","manufacturer":"OPPO","brand":"OPPO","model":"OWW261","device":"taycan","product":"taycan","marketname":"OPPO Watch X3","characteristics":null}
+{"key":"pixel_6a_pif","manufacturer":"Google","brand":"google","model":"Pixel 6a","device":null,"product":null,"marketname":null,"characteristics":null}
+{"key":"pixel_9a","manufacturer":"Google","brand":"Google","model":"GXQ96","device":"tegu","product":"tegu","marketname":"Pixel 9a","characteristics":null}
+{"key":"redmi_1","manufacturer":"Xiaomi","brand":"Redmi","model":"2013023","device":"wt98007","product":"wt98007","marketname":"Redmi 1","characteristics":null}
+{"key":"redmi_1s","manufacturer":"Xiaomi","brand":"Redmi","model":"2014501","device":"wt96007","product":"wt96007","marketname":"Redmi 1S","characteristics":null}
+{"key":"redmi_2","manufacturer":"Xiaomi","brand":"Redmi","model":"2014812","device":"wt88047","product":"wt88047","marketname":"Redmi 2","characteristics":null}
+{"key":"redmi_2a","manufacturer":"Xiaomi","brand":"Redmi","model":"2014816","device":"wt86047","product":"wt86047","marketname":"Redmi 2A","characteristics":null}
+{"key":"redmi_a7_pro_5g","manufacturer":"Xiaomi","brand":"Redmi","model":"26020RN1AC","device":"somalia","product":"somalia","marketname":"REDMI A7 Pro 5G","characteristics":null}
+{"key":"redmi_k100_pro","manufacturer":"Xiaomi","brand":"Redmi","model":"M511CD","device":"athens","product":"athens","marketname":"REDMI K100 Pro","characteristics":null}
+{"key":"redmi_k100_pro_max","manufacturer":"Xiaomi","brand":"Redmi","model":"M098FE","device":"songyuan","product":"songyuan","marketname":"REDMI K100 Pro Max","characteristics":null}
+{"key":"redmi_k20","manufacturer":"Xiaomi","brand":"Redmi","model":"M1903F10A","device":"davinci","product":"davinci","marketname":"Redmi K20","characteristics":null}
+{"key":"redmi_k20_pro","manufacturer":"Xiaomi","brand":"Redmi","model":"M1903F11A","device":"raphael","product":"raphael","marketname":"Redmi K20 Pro","characteristics":null}
+{"key":"redmi_k30","manufacturer":"Xiaomi","brand":"Redmi","model":"M2001G7AE","device":"picasso","product":"picasso","marketname":"Redmi K30 5G","characteristics":null}
+{"key":"redmi_k30_4g","manufacturer":"Xiaomi","brand":"Redmi","model":"M1912G7BE","device":"phoenix","product":"phoenix","marketname":"Redmi K30 4G","characteristics":null}
+{"key":"redmi_k30_pro","manufacturer":"Xiaomi","brand":"Redmi","model":"M2001J11C","device":"lmi","product":"lmi","marketname":"Redmi K30 Pro","characteristics":null}
+{"key":"redmi_k30_ultra","manufacturer":"Xiaomi","brand":"Redmi","model":"M2006J10C","device":"cezanne","product":"cezanne","marketname":"Redmi K30 Ultra","characteristics":null}
+{"key":"redmi_k30i_5g","manufacturer":"Xiaomi","brand":"Redmi","model":"M2001G7AC","device":"picasso","product":"picasso","marketname":"Redmi K30i 5G","characteristics":null}
+{"key":"redmi_k30s_ultra","manufacturer":"Xiaomi","brand":"Redmi","model":"M2007J3SC","device":"apollo","product":"apollo","marketname":"Redmi K30S Ultra","characteristics":null}
+{"key":"redmi_k40","manufacturer":"Xiaomi","brand":"Redmi","model":"M2012K11AC","device":"alioth","product":"alioth","marketname":"Redmi K40","characteristics":null}
+{"key":"redmi_k40_gaming","manufacturer":"Xiaomi","brand":"Redmi","model":"M2012K10C","device":"ares","product":"ares","marketname":"Redmi K40 Gaming","characteristics":null}
+{"key":"redmi_k40_pro","manufacturer":"Xiaomi","brand":"Redmi","model":"M2012K11C","device":"haydn","product":"haydn","marketname":"Redmi K40 Pro","characteristics":null}
+{"key":"redmi_k40_pro+","manufacturer":"Xiaomi","brand":"Redmi","model":"M2012K11C","device":"haydn","product":"haydn","marketname":"Redmi K40 Pro+","characteristics":null}
+{"key":"redmi_k40s","manufacturer":"Xiaomi","brand":"Redmi","model":"22021211RC","device":"munch","product":"munch","marketname":"Redmi K40S","characteristics":null}
+{"key":"redmi_k50","manufacturer":"Xiaomi","brand":"Redmi","model":"22041211AC","device":"rubens","product":"rubens","marketname":"Redmi K50","characteristics":null}
+{"key":"redmi_k50_gaming","manufacturer":"Xiaomi","brand":"Redmi","model":"21121210C","device":"ingres","product":"ingres","marketname":"Redmi K50 Gaming","characteristics":null}
+{"key":"redmi_k50_pro","manufacturer":"Xiaomi","brand":"Redmi","model":"22011211C","device":"matisse","product":"matisse","marketname":"Redmi K50 Pro","characteristics":null}
+{"key":"redmi_k50_ultra","manufacturer":"Xiaomi","brand":"Redmi","model":"22081212C","device":"diting","product":"diting","marketname":"Redmi K50 Ultra","characteristics":null}
+{"key":"redmi_k60","manufacturer":"Xiaomi","brand":"Redmi","model":"23013RK75C","device":"mondrian","product":"mondrian","marketname":"Redmi K60","characteristics":null}
+{"key":"redmi_k60_pro","manufacturer":"Xiaomi","brand":"Redmi","model":"22127RK46C","device":"socrates","product":"socrates","marketname":"Redmi K60 Pro","characteristics":null}
+{"key":"redmi_k60_ultra","manufacturer":"Xiaomi","brand":"Redmi","model":"23078RKD5C","device":"corot","product":"corot","marketname":"Redmi K60 Ultra","characteristics":null}
+{"key":"redmi_k60e","manufacturer":"Xiaomi","brand":"Redmi","model":"22122RK93C","device":"rembrandt","product":"rembrandt","marketname":"Redmi K60E","characteristics":null}
+{"key":"redmi_k70","manufacturer":"Xiaomi","brand":"Redmi","model":"23113RKC6C","device":"vermeer","product":"vermeer","marketname":"Redmi K70","characteristics":null}
+{"key":"redmi_k70_pro","manufacturer":"Xiaomi","brand":"Redmi","model":"23117RK66C","device":"manet","product":"manet","marketname":"Redmi K70 Pro","characteristics":null}
+{"key":"redmi_k70_ultra","manufacturer":"Xiaomi","brand":"Redmi","model":"2407FRK8EC","device":"rothko","product":"rothko","marketname":"Redmi K70 Ultra","characteristics":null}
+{"key":"redmi_k70e","manufacturer":"Xiaomi","brand":"Redmi","model":"2311DRK48C","device":"duchamp","product":"duchamp","marketname":"Redmi K70E","characteristics":null}
+{"key":"redmi_k80","manufacturer":"Xiaomi","brand":"Redmi","model":"24117RK2CC","device":"zorn","product":"zorn","marketname":"REDMI K80","characteristics":null}
+{"key":"redmi_k80_pro","manufacturer":"Xiaomi","brand":"Redmi","model":"24122RKC7C","device":"miro","product":"miro","marketname":"REDMI K80 Pro","characteristics":null}
+{"key":"redmi_k80_ultra","manufacturer":"Xiaomi","brand":"Redmi","model":"25060RK16C","device":"dali","product":"dali","marketname":"REDMI K80 Ultra","characteristics":null}
+{"key":"redmi_k90","manufacturer":"Xiaomi","brand":"Redmi","model":"2510DRK44C","device":"annibale","product":"annibale","marketname":"REDMI K90","characteristics":null}
+{"key":"redmi_k90_max","manufacturer":"Xiaomi","brand":"Redmi","model":"2604FRK1EC","device":"prague","product":"prague","marketname":"REDMI K90 Max","characteristics":null}
+{"key":"redmi_k90_pro_max","manufacturer":"Xiaomi","brand":"Redmi","model":"25102RKBEC","device":"myron","product":"myron","marketname":"REDMI K90 Pro Max","characteristics":null}
+{"key":"redmi_k90_ultra","manufacturer":"Xiaomi","brand":"Redmi","model":"M332BF","device":"warsaw","product":"warsaw","marketname":"REDMI K90 Ultra","characteristics":null}
+{"key":"redmi_k_pad","manufacturer":"Xiaomi","brand":"Redmi","model":"25079RPDCC","device":"turner","product":"turner","marketname":"REDMI K Pad","characteristics":"tablet"}
+{"key":"redmi_k_pad_2","manufacturer":"Xiaomi","brand":"Redmi","model":"26048RP6AC","device":"yili","product":"yili","marketname":"REDMI K Pad 2","characteristics":"tablet"}
+{"key":"redmi_m100","manufacturer":"Xiaomi","brand":"Redmi","model":"26062RN92C","device":"steppe","product":"steppe","marketname":"REDMI M100","characteristics":null}
+{"key":"redmi_note_1","manufacturer":"Xiaomi","brand":"Redmi","model":"2014022","device":"dior","product":"dior","marketname":"Redmi Note 1","characteristics":null}
+{"key":"redmi_note_10","manufacturer":"Xiaomi","brand":"Redmi","model":"M2101K7AG","device":"mojito","product":"mojito","marketname":"Redmi Note 10","characteristics":null}
+{"key":"redmi_note_10_pro","manufacturer":"Xiaomi","brand":"Redmi","model":"M2104K10AC","device":"chopin","product":"chopin","marketname":"Redmi Note 10 Pro","characteristics":null}
+{"key":"redmi_note_11_4g","manufacturer":"Xiaomi","brand":"Redmi","model":"21121119SC","device":"selene","product":"selene","marketname":"Redmi Note 11 4G","characteristics":null}
+{"key":"redmi_note_11_5g","manufacturer":"Xiaomi","brand":"Redmi","model":"21091116AC","device":"evergo","product":"evergo","marketname":"Redmi Note 11 5G","characteristics":null}
+{"key":"redmi_note_11_pro","manufacturer":"Xiaomi","brand":"Redmi","model":"21091116C","device":"pissarro","product":"pissarro","marketname":"Redmi Note 11 Pro","characteristics":null}
+{"key":"redmi_note_11_pro+","manufacturer":"Xiaomi","brand":"Redmi","model":"21091116UC","device":"pissarro","product":"pissarro","marketname":"Redmi Note 11 Pro+","characteristics":null}
+{"key":"redmi_note_11e_5g","manufacturer":"Xiaomi","brand":"Redmi","model":"22041219C","device":"light","product":"light","marketname":"Redmi Note 11E 5G","characteristics":null}
+{"key":"redmi_note_11e_pro","manufacturer":"Xiaomi","brand":"Redmi","model":"2201116SC","device":"veux","product":"veux","marketname":"Redmi Note 11E Pro","characteristics":null}
+{"key":"redmi_note_11r","manufacturer":"Xiaomi","brand":"Redmi","model":"22095RA98C","device":"lightcm","product":"lightcm","marketname":"Redmi Note 11R","characteristics":null}
+{"key":"redmi_note_11t_pro","manufacturer":"Xiaomi","brand":"Redmi","model":"22041216C","device":"xaga","product":"xaga","marketname":"Redmi Note 11T Pro","characteristics":null}
+{"key":"redmi_note_11t_pro+","manufacturer":"Xiaomi","brand":"Redmi","model":"22041216UC","device":"xaga","product":"xaga","marketname":"Redmi Note 11T Pro+","characteristics":null}
+{"key":"redmi_note_12_5g","manufacturer":"Xiaomi","brand":"Redmi","model":"22101317","device":"sunstone","product":"sunstone","marketname":"Redmi Note 12 5G","characteristics":null}
+{"key":"redmi_note_12_pro","manufacturer":"Xiaomi","brand":"Redmi","model":"22101316C","device":"ruby","product":"ruby","marketname":"Redmi Note 12 Pro","characteristics":null}
+{"key":"redmi_note_12_pro+","manufacturer":"Xiaomi","brand":"Redmi","model":"22101316UCP","device":"rubypro","product":"rubypro","marketname":"Redmi Note 12 Pro+","characteristics":null}
+{"key":"redmi_note_12_pro_极速版","manufacturer":"Xiaomi","brand":"Redmi","model":"22101320C","device":"redwood","product":"redwood","marketname":"Redmi Note 12 Pro 极速版","characteristics":null}
+{"key":"redmi_note_12_turbo","manufacturer":"Xiaomi","brand":"Redmi","model":"23049RAD8C","device":"marble","product":"marble","marketname":"Redmi Note 12 Turbo","characteristics":null}
+{"key":"redmi_note_12_探索版","manufacturer":"Xiaomi","brand":"Redmi","model":"22101316UC","device":"rubyplus","product":"rubyplus","marketname":"Redmi Note 12 探索版","characteristics":null}
+{"key":"redmi_note_12r","manufacturer":"Xiaomi","brand":"Redmi","model":"23076RA4BC","device":"sky","product":"sky","marketname":"Redmi Note 12R","characteristics":null}
+{"key":"redmi_note_12t_pro","manufacturer":"Xiaomi","brand":"Redmi","model":"23054RA19C","device":"pearl","product":"pearl","marketname":"Redmi Note 12T Pro","characteristics":null}
+{"key":"redmi_note_13_5g","manufacturer":"Xiaomi","brand":"Redmi","model":"2312DRAABC","device":"gold","product":"gold","marketname":"Redmi Note 13 5G","characteristics":null}
+{"key":"redmi_note_13_pro","manufacturer":"Xiaomi","brand":"Redmi","model":"2312CRAD3C","device":"garnet","product":"garnet","marketname":"Redmi Note 13 Pro","characteristics":null}
+{"key":"redmi_note_13_pro+","manufacturer":"Xiaomi","brand":"Redmi","model":"23090RA98C","device":"zircon","product":"zircon","marketname":"Redmi Note 13 Pro+","characteristics":null}
+{"key":"redmi_note_14_5g","manufacturer":"Xiaomi","brand":"Redmi","model":"24094RAD4C","device":"beryl","product":"beryl","marketname":"Redmi Note 14 5G","characteristics":null}
+{"key":"redmi_note_14_pro","manufacturer":"Xiaomi","brand":"Redmi","model":"24090RA29C","device":"malachite","product":"malachite","marketname":"Redmi Note 14 Pro","characteristics":null}
+{"key":"redmi_note_14_pro+","manufacturer":"Xiaomi","brand":"Redmi","model":"24115RA8EC","device":"amethyst","product":"amethyst","marketname":"Redmi Note 14 Pro+","characteristics":null}
+{"key":"redmi_note_15","manufacturer":"Xiaomi","brand":"Redmi","model":"25098RA98C","device":"kunzite","product":"kunzite","marketname":"REDMI Note 15","characteristics":null}
+{"key":"redmi_note_15_pro","manufacturer":"Xiaomi","brand":"Redmi","model":"25080RABDC","device":"lapis","product":"lapis","marketname":"REDMI Note 15 Pro","characteristics":null}
+{"key":"redmi_note_15_pro+","manufacturer":"Xiaomi","brand":"Redmi","model":"2510ERA8BC","device":"flourite","product":"flourite","marketname":"REDMI Note 15 Pro+","characteristics":null}
+{"key":"redmi_note_17","manufacturer":"Xiaomi","brand":"Redmi","model":"26021RN18C","device":"mist","product":"mist","marketname":"REDMI Note 17","characteristics":null}
+{"key":"redmi_note_17_pro","manufacturer":"Xiaomi","brand":"Redmi","model":"2607DRA18C","device":"iolite","product":"iolite","marketname":"REDMI Note 17 Pro","characteristics":null}
+{"key":"redmi_note_1s","manufacturer":"Xiaomi","brand":"Redmi","model":"2014915","device":"gucci","product":"gucci","marketname":"Redmi Note 1S","characteristics":null}
+{"key":"redmi_note_2","manufacturer":"Xiaomi","brand":"Redmi","model":"2015052","device":"hermes","product":"hermes","marketname":"Redmi Note 2","characteristics":null}
+{"key":"redmi_note_3","manufacturer":"Xiaomi","brand":"Redmi","model":"2015115","device":"kenzo","product":"kenzo","marketname":"Redmi Note 3","characteristics":null}
+{"key":"redmi_note_4","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2016050","device":"nikel","product":"nikel","marketname":"Redmi Note 4","characteristics":null}
+{"key":"redmi_note_4x","manufacturer":"Xiaomi","brand":"Redmi","model":"MBE6A5","device":"nikel","product":"nikel","marketname":"Redmi Note 4X","characteristics":null}
+{"key":"redmi_note_5","manufacturer":"Xiaomi","brand":"Redmi","model":"MEE7S","device":"whyred","product":"whyred","marketname":"Redmi Note 5","characteristics":null}
+{"key":"redmi_note_5a","manufacturer":"Xiaomi","brand":"Redmi","model":"MDE6S","device":"ugg","product":"ugg","marketname":"Redmi Note 5A","characteristics":null}
+{"key":"redmi_note_7","manufacturer":"Xiaomi","brand":"Redmi","model":"M1901F7E","device":"lavender","product":"lavender","marketname":"Redmi Note 7","characteristics":null}
+{"key":"redmi_note_7_pro","manufacturer":"Xiaomi","brand":"Redmi","model":"M1901F7BE","device":"violet","product":"violet","marketname":"Redmi Note 7 Pro","characteristics":null}
+{"key":"redmi_note_8","manufacturer":"Xiaomi","brand":"Redmi","model":"M1908C3JE","device":"ginkgo","product":"ginkgo","marketname":"Redmi Note 8","characteristics":null}
+{"key":"redmi_note_8_pro","manufacturer":"Xiaomi","brand":"Redmi","model":"M1906G7E","device":"begonia","product":"begonia","marketname":"Redmi Note 8 Pro","characteristics":null}
+{"key":"redmi_note_9_4g","manufacturer":"Xiaomi","brand":"Redmi","model":"M2010J19SC","device":"lime","product":"lime","marketname":"Redmi Note 9 4G","characteristics":null}
+{"key":"redmi_note_9_5g","manufacturer":"Xiaomi","brand":"Redmi","model":"M2007J22C","device":"cannon","product":"cannon","marketname":"Redmi Note 9 5G","characteristics":null}
+{"key":"redmi_note_9_pro","manufacturer":"Xiaomi","brand":"Redmi","model":"M2007J17C","device":"gauguin","product":"gauguin","marketname":"Redmi Note 9 Pro","characteristics":null}
+{"key":"redmi_pad_2_pro","manufacturer":"Xiaomi","brand":"Redmi","model":"25099RP13C","device":"flute","product":"flute","marketname":"REDMI Pad 2 Pro","characteristics":"tablet"}
+{"key":"redmi_pad_pro","manufacturer":"Xiaomi","brand":"Redmi","model":"2405CRPFDC","device":"dizi","product":"dizi","marketname":"Redmi Pad Pro","characteristics":"tablet"}
+{"key":"redmi_pad_se","manufacturer":"Xiaomi","brand":"Redmi","model":"23073RPBFC","device":"xun","product":"xun","marketname":"Redmi Pad SE","characteristics":"tablet"}
+{"key":"redmi_r70","manufacturer":"Xiaomi","brand":"Redmi","model":"26020RN1AC","device":"somalia","product":"somalia","marketname":"REDMI R70 5G","characteristics":null}
+{"key":"redmi_r70m","manufacturer":"Xiaomi","brand":"Redmi","model":"26020RN1AC","device":"somalia","product":"somalia","marketname":"REDMI R70m 5G","characteristics":null}
+{"key":"redmi_turbo_3","manufacturer":"Xiaomi","brand":"Redmi","model":"24069RA21C","device":"peridot","product":"peridot","marketname":"Redmi Turbo 3","characteristics":null}
+{"key":"redmi_turbo_4","manufacturer":"Xiaomi","brand":"Redmi","model":"24129RT7CC","device":"rodin","product":"rodin","marketname":"REDMI Turbo 4","characteristics":null}
+{"key":"redmi_turbo_4_pro","manufacturer":"Xiaomi","brand":"Redmi","model":"25053RT47C","device":"onyx","product":"onyx","marketname":"REDMI Turbo 4 Pro","characteristics":null}
+{"key":"redmi_turbo_5","manufacturer":"Xiaomi","brand":"Redmi","model":"2511FRT34C","device":"klee","product":"klee","marketname":"REDMI Turbo 5","characteristics":null}
+{"key":"redmi_turbo_5_max","manufacturer":"Xiaomi","brand":"Redmi","model":"2602BRT18C","device":"dash","product":"dash","marketname":"REDMI Turbo 5 Max","characteristics":null}
+{"key":"samsung_z_fold6","manufacturer":"samsung","brand":"samsung","model":"SM-F9560","device":null,"product":null,"marketname":null,"characteristics":null}
+{"key":"vivo_nex_3","manufacturer":"vivo","brand":"vivo","model":"V1923A","device":"PD1923","product":"PD1923","marketname":"vivo NEX 3","characteristics":null}
+{"key":"vivo_nex_3_5g","manufacturer":"vivo","brand":"vivo","model":"V1924A","device":"PD1924","product":"PD1924","marketname":"vivo NEX 3 5G","characteristics":null}
+{"key":"vivo_nex_3s_5g","manufacturer":"vivo","brand":"vivo","model":"V1950A","device":"PD1950","product":"PD1950","marketname":"vivo NEX 3S 5G","characteristics":null}
+{"key":"vivo_nex_双屏版","manufacturer":"vivo","brand":"vivo","model":"V1821A","device":"PD1821","product":"PD1821","marketname":"vivo NEX 双屏版","characteristics":null}
+{"key":"vivo_pad","manufacturer":"vivo","brand":"vivo","model":"PA2170","device":"DPD2106","product":"DPD2106","marketname":"vivo Pad","characteristics":"tablet"}
+{"key":"vivo_pad_2","manufacturer":"vivo","brand":"vivo","model":"PA2373","device":"DPD2221","product":"DPD2221","marketname":"vivo Pad 2","characteristics":"tablet"}
+{"key":"vivo_pad_3","manufacturer":"vivo","brand":"vivo","model":"PA2455","device":"DPD2345","product":"DPD2345","marketname":"vivo Pad 3","characteristics":"tablet"}
+{"key":"vivo_pad_3_pro","manufacturer":"vivo","brand":"vivo","model":"PA2473","device":"DPD2329","product":"DPD2329","marketname":"vivo Pad 3 Pro","characteristics":"tablet"}
+{"key":"vivo_pad_5","manufacturer":"vivo","brand":"vivo","model":"PA2553","device":"DPD2437","product":"DPD2437","marketname":"vivo Pad 5","characteristics":"tablet"}
+{"key":"vivo_pad_5_pro","manufacturer":"vivo","brand":"vivo","model":"PA2573","device":"DPD2429","product":"DPD2429","marketname":"vivo Pad 5 Pro","characteristics":"tablet"}
+{"key":"vivo_pad_5e","manufacturer":"vivo","brand":"vivo","model":"PA2535","device":"DPD2345","product":"DPD2345","marketname":"vivo Pad 5e","characteristics":"tablet"}
+{"key":"vivo_pad_6_pro","manufacturer":"vivo","brand":"vivo","model":"PA2671","device":"DPD2540","product":"DPD2540","marketname":"vivo Pad 6 Pro","characteristics":"tablet"}
+{"key":"vivo_pad_air","manufacturer":"vivo","brand":"vivo","model":"PA2353","device":"DPD2305","product":"DPD2305","marketname":"vivo Pad Air","characteristics":"tablet"}
+{"key":"vivo_pad_se","manufacturer":"vivo","brand":"vivo","model":"PA2511","device":"DPD2424","product":"DPD2424","marketname":"vivo Pad SE","characteristics":"tablet"}
+{"key":"vivo_s1","manufacturer":"vivo","brand":"vivo","model":"V1831A","device":"PD1831","product":"PD1831","marketname":"vivo S1","characteristics":null}
+{"key":"vivo_s10","manufacturer":"vivo","brand":"vivo","model":"V2121A","device":"PD2121","product":"PD2121","marketname":"vivo S10","characteristics":null}
+{"key":"vivo_s10_pro","manufacturer":"vivo","brand":"vivo","model":"V2121A","device":"PD2121","product":"PD2121","marketname":"vivo S10 Pro","characteristics":null}
+{"key":"vivo_s10e","manufacturer":"vivo","brand":"vivo","model":"V2130A","device":"PD2130","product":"PD2130","marketname":"vivo S10e","characteristics":null}
+{"key":"vivo_s12","manufacturer":"vivo","brand":"vivo","model":"V2162A","device":"PD2162","product":"PD2162","marketname":"vivo S12","characteristics":null}
+{"key":"vivo_s12_pro","manufacturer":"vivo","brand":"vivo","model":"V2163A","device":"PD2163","product":"PD2163","marketname":"vivo S12 Pro","characteristics":null}
+{"key":"vivo_s15","manufacturer":"vivo","brand":"vivo","model":"V2203A","device":"PD2203","product":"PD2203","marketname":"vivo S15","characteristics":null}
+{"key":"vivo_s15_pro","manufacturer":"vivo","brand":"vivo","model":"V2207A","device":"PD2207","product":"PD2207","marketname":"vivo S15 Pro","characteristics":null}
+{"key":"vivo_s15e","manufacturer":"vivo","brand":"vivo","model":"V2190A","device":"PD2190","product":"PD2190","marketname":"vivo S15e","characteristics":null}
+{"key":"vivo_s16","manufacturer":"vivo","brand":"vivo","model":"V2244A","device":"PD2244","product":"PD2244","marketname":"vivo S16","characteristics":null}
+{"key":"vivo_s16_pro","manufacturer":"vivo","brand":"vivo","model":"V2245A","device":"PD2245","product":"PD2245","marketname":"vivo S16 Pro","characteristics":null}
+{"key":"vivo_s16e","manufacturer":"vivo","brand":"vivo","model":"V2239A","device":"PD2239","product":"PD2239","marketname":"vivo S16e","characteristics":null}
+{"key":"vivo_s17","manufacturer":"vivo","brand":"vivo","model":"V2283A","device":"PD2283","product":"PD2283","marketname":"vivo S17","characteristics":null}
+{"key":"vivo_s17_pro","manufacturer":"vivo","brand":"vivo","model":"V2284A","device":"PD2284","product":"PD2284","marketname":"vivo S17 Pro","characteristics":null}
+{"key":"vivo_s17e","manufacturer":"vivo","brand":"vivo","model":"V2285A","device":"PD2285","product":"PD2285","marketname":"vivo S17e","characteristics":null}
+{"key":"vivo_s17t","manufacturer":"vivo","brand":"vivo","model":"V2282A","device":"PD2282","product":"PD2282","marketname":"vivo S17t","characteristics":null}
+{"key":"vivo_s18","manufacturer":"vivo","brand":"vivo","model":"V2323A","device":"PD2323","product":"PD2323","marketname":"vivo S18","characteristics":null}
+{"key":"vivo_s18_pro","manufacturer":"vivo","brand":"vivo","model":"V2344A","device":"PD2344","product":"PD2344","marketname":"vivo S18 Pro","characteristics":null}
+{"key":"vivo_s18e","manufacturer":"vivo","brand":"vivo","model":"V2334A","device":"PD2334","product":"PD2334","marketname":"vivo S18e","characteristics":null}
+{"key":"vivo_s19","manufacturer":"vivo","brand":"vivo","model":"V2364A","device":"PD2364","product":"PD2364","marketname":"vivo S19","characteristics":null}
+{"key":"vivo_s19_pro","manufacturer":"vivo","brand":"vivo","model":"V2362A","device":"PD2362","product":"PD2362","marketname":"vivo S19 Pro","characteristics":null}
+{"key":"vivo_s1_pro","manufacturer":"vivo","brand":"vivo","model":"V1832A","device":"PD1832","product":"PD1832","marketname":"vivo S1 Pro","characteristics":null}
+{"key":"vivo_s20","manufacturer":"vivo","brand":"vivo","model":"V2429A","device":"PD2429","product":"PD2429","marketname":"vivo S20","characteristics":null}
+{"key":"vivo_s20_pro","manufacturer":"vivo","brand":"vivo","model":"V2430A","device":"PD2430","product":"PD2430","marketname":"vivo S20 Pro","characteristics":null}
+{"key":"vivo_s30","manufacturer":"vivo","brand":"vivo","model":"V2464A","device":"PD2464","product":"PD2464","marketname":"vivo S30","characteristics":null}
+{"key":"vivo_s30_pro_mini","manufacturer":"vivo","brand":"vivo","model":"V2465A","device":"PD2465","product":"PD2465","marketname":"vivo S30 Pro mini","characteristics":null}
+{"key":"vivo_s5","manufacturer":"vivo","brand":"vivo","model":"V1932A","device":"PD1932","product":"PD1932","marketname":"vivo S5","characteristics":null}
+{"key":"vivo_s50","manufacturer":"vivo","brand":"vivo","model":"V2528A","device":"PD2528","product":"PD2528","marketname":"vivo S50","characteristics":null}
+{"key":"vivo_s50_pro_mini","manufacturer":"vivo","brand":"vivo","model":"V2527A","device":"PD2527","product":"PD2527","marketname":"vivo S50 Pro mini","characteristics":null}
+{"key":"vivo_s6","manufacturer":"vivo","brand":"vivo","model":"V1962A","device":"PD1962","product":"PD1962","marketname":"vivo S6","characteristics":null}
+{"key":"vivo_s60","manufacturer":"vivo","brand":"vivo","model":"V2571A","device":"PD2571","product":"PD2571","marketname":"vivo S60","characteristics":null}
+{"key":"vivo_s60_元气版","manufacturer":"vivo","brand":"vivo","model":"V2572A","device":"PD2572","product":"PD2572","marketname":"vivo S60 元气版","characteristics":null}
+{"key":"vivo_s60t","manufacturer":"vivo","brand":"vivo","model":"V2620A","device":"PD2620","product":"PD2620","marketname":"vivo S60t","characteristics":null}
+{"key":"vivo_s7","manufacturer":"vivo","brand":"vivo","model":"V2020CA","device":"PD2020","product":"PD2020","marketname":"vivo S7","characteristics":null}
+{"key":"vivo_s7e","manufacturer":"vivo","brand":"vivo","model":"V2031A","device":"PD2031","product":"PD2031","marketname":"vivo S7e","characteristics":null}
+{"key":"vivo_s7e_活力版","manufacturer":"vivo","brand":"vivo","model":"V2031EA","device":"PD2031EA","product":"PD2031EA","marketname":"vivo S7e 活力版","characteristics":null}
+{"key":"vivo_s7t","manufacturer":"vivo","brand":"vivo","model":"V2080A","device":"PD2080","product":"PD2080","marketname":"vivo S7t","characteristics":null}
+{"key":"vivo_s9","manufacturer":"vivo","brand":"vivo","model":"V2072A","device":"PD2072","product":"PD2072","marketname":"vivo S9","characteristics":null}
+{"key":"vivo_s9e","manufacturer":"vivo","brand":"vivo","model":"V2048A","device":"PD2048","product":"PD2048","marketname":"vivo S9e","characteristics":null}
+{"key":"vivo_x100","manufacturer":"vivo","brand":"vivo","model":"V2309A","device":"PD2309","product":"PD2309","marketname":"vivo X100","characteristics":null}
+{"key":"vivo_x100_pro","manufacturer":"vivo","brand":"vivo","model":"V2324A","device":"PD2324","product":"PD2324","marketname":"vivo X100 Pro","characteristics":null}
+{"key":"vivo_x100_ultra","manufacturer":"vivo","brand":"vivo","model":"V2366HA","device":"PD2366","product":"PD2366","marketname":"vivo X100 Ultra","characteristics":null}
+{"key":"vivo_x100s","manufacturer":"vivo","brand":"vivo","model":"V2359A","device":"PD2359","product":"PD2359","marketname":"vivo X100s","characteristics":null}
+{"key":"vivo_x100s_pro","manufacturer":"vivo","brand":"vivo","model":"V2324HA","device":"PD2324","product":"PD2324","marketname":"vivo X100s Pro","characteristics":null}
+{"key":"vivo_x200","manufacturer":"vivo","brand":"vivo","model":"V2415A","device":"PD2415","product":"PD2415","marketname":"vivo X200","characteristics":null}
+{"key":"vivo_x200_pro","manufacturer":"vivo","brand":"vivo","model":"V2405DA","device":"PD2405","product":"PD2405","marketname":"vivo X200 Pro","characteristics":null}
+{"key":"vivo_x200_pro_mini","manufacturer":"vivo","brand":"vivo","model":"V2419A","device":"PD2419","product":"PD2419","marketname":"vivo X200 Pro mini","characteristics":null}
+{"key":"vivo_x200_ultra","manufacturer":"vivo","brand":"vivo","model":"V2454DA","device":"PD2454","product":"PD2454","marketname":"vivo X200 Ultra","characteristics":null}
+{"key":"vivo_x200s","manufacturer":"vivo","brand":"vivo","model":"V2458A","device":"PD2458","product":"PD2458","marketname":"vivo X200s","characteristics":null}
+{"key":"vivo_x21s","manufacturer":"vivo","brand":"vivo","model":"V1814A","device":"PD1814","product":"PD1814","marketname":"vivo X21s","characteristics":null}
+{"key":"vivo_x23","manufacturer":"vivo","brand":"vivo","model":"V1809A","device":"PD1809","product":"PD1809","marketname":"vivo X23","characteristics":null}
+{"key":"vivo_x23_幻彩版","manufacturer":"vivo","brand":"vivo","model":"V1816A","device":"PD1816","product":"PD1816","marketname":"vivo X23 幻彩版","characteristics":null}
+{"key":"vivo_x27","manufacturer":"vivo","brand":"vivo","model":"V1829A","device":"PD1829","product":"PD1829","marketname":"vivo X27","characteristics":null}
+{"key":"vivo_x27_pro","manufacturer":"vivo","brand":"vivo","model":"V1836A","device":"PD1836","product":"PD1836","marketname":"vivo X27 Pro","characteristics":null}
+{"key":"vivo_x30","manufacturer":"vivo","brand":"vivo","model":"V1938CA","device":"PD1938C","product":"PD1938C","marketname":"vivo X30","characteristics":null}
+{"key":"vivo_x300","manufacturer":"vivo","brand":"vivo","model":"V2509A","device":"PD2509","product":"PD2509","marketname":"vivo X300","characteristics":null}
+{"key":"vivo_x300_pro","manufacturer":"vivo","brand":"vivo","model":"V2502DA","device":"PD2502","product":"PD2502","marketname":"vivo X300 Pro","characteristics":null}
+{"key":"vivo_x300_ultra","manufacturer":"vivo","brand":"vivo","model":"V2547DA","device":"PD2547","product":"PD2547","marketname":"vivo X300 Ultra","characteristics":null}
+{"key":"vivo_x300e","manufacturer":"vivo","brand":"vivo","model":"V2612A","device":"PD2612","product":"PD2612","marketname":"vivo X300E","characteristics":null}
+{"key":"vivo_x300s","manufacturer":"vivo","brand":"vivo","model":"V2548A","device":"PD2548","product":"PD2548","marketname":"vivo X300s","characteristics":null}
+{"key":"vivo_x30_pro","manufacturer":"vivo","brand":"vivo","model":"V1938A","device":"PD1938","product":"PD1938","marketname":"vivo X30 Pro","characteristics":null}
+{"key":"vivo_x50","manufacturer":"vivo","brand":"vivo","model":"V2001A","device":"PD2001","product":"PD2001","marketname":"vivo X50","characteristics":null}
+{"key":"vivo_x500","manufacturer":"vivo","brand":"vivo","model":"V2609A","device":"PD2609","product":"PD2609","marketname":"vivo X500","characteristics":null}
+{"key":"vivo_x500_pro","manufacturer":"vivo","brand":"vivo","model":"V2608DA","device":"PD2608","product":"PD2608","marketname":"vivo X500 Pro","characteristics":null}
+{"key":"vivo_x500_pro_max","manufacturer":"vivo","brand":"vivo","model":"V2602DA","device":"PD2602","product":"PD2602","marketname":"vivo X500 Pro Max","characteristics":null}
+{"key":"vivo_x50_pro","manufacturer":"vivo","brand":"vivo","model":"V2005A","device":"PD2005","product":"PD2005","marketname":"vivo X50 Pro","characteristics":null}
+{"key":"vivo_x50_pro+","manufacturer":"vivo","brand":"vivo","model":"V2011A","device":"PD2011","product":"PD2011","marketname":"vivo X50 Pro+","characteristics":null}
+{"key":"vivo_x60","manufacturer":"vivo","brand":"vivo","model":"V2046A","device":"PD2046","product":"PD2046","marketname":"vivo X60","characteristics":null}
+{"key":"vivo_x60_pro","manufacturer":"vivo","brand":"vivo","model":"V2047A","device":"PD2047","product":"PD2047","marketname":"vivo X60 Pro","characteristics":null}
+{"key":"vivo_x60_pro+","manufacturer":"vivo","brand":"vivo","model":"V2056A","device":"PD2056","product":"PD2056","marketname":"vivo X60 Pro+","characteristics":null}
+{"key":"vivo_x60_曲屏版","manufacturer":"vivo","brand":"vivo","model":"V2059A","device":"PD2059","product":"PD2059","marketname":"vivo X60 曲屏版","characteristics":null}
+{"key":"vivo_x60t","manufacturer":"vivo","brand":"vivo","model":"V2085A","device":"PD2085","product":"PD2085","marketname":"vivo X60t","characteristics":null}
+{"key":"vivo_x60t_pro","manufacturer":"vivo","brand":"vivo","model":"V2120A","device":"PD2120","product":"PD2120","marketname":"vivo X60t Pro","characteristics":null}
+{"key":"vivo_x60t_pro+","manufacturer":"vivo","brand":"vivo","model":"V2056A","device":"PD2056","product":"PD2056","marketname":"vivo X60t Pro+","characteristics":null}
+{"key":"vivo_x70","manufacturer":"vivo","brand":"vivo","model":"V2133A","device":"PD2133","product":"PD2133","marketname":"vivo X70","characteristics":null}
+{"key":"vivo_x70_pro","manufacturer":"vivo","brand":"vivo","model":"V2134A","device":"PD2134","product":"PD2134","marketname":"vivo X70 Pro","characteristics":null}
+{"key":"vivo_x70_pro+","manufacturer":"vivo","brand":"vivo","model":"V2145A","device":"PD2145","product":"PD2145","marketname":"vivo X70 Pro+","characteristics":null}
+{"key":"vivo_x70t","manufacturer":"vivo","brand":"vivo","model":"V2132A","device":"PD2132","product":"PD2132","marketname":"vivo X70t","characteristics":null}
+{"key":"vivo_x80","manufacturer":"vivo","brand":"vivo","model":"V2183A","device":"PD2183","product":"PD2183","marketname":"vivo X80","characteristics":null}
+{"key":"vivo_x80_pro","manufacturer":"vivo","brand":"vivo","model":"V2185A","device":"PD2185","product":"PD2185","marketname":"vivo X80 Pro","characteristics":null}
+{"key":"vivo_x80_pro_天玑9000版","manufacturer":"vivo","brand":"vivo","model":"V2186A","device":"PD2186","product":"PD2186","marketname":"vivo X80 Pro 天玑9000版","characteristics":null}
+{"key":"vivo_x90","manufacturer":"vivo","brand":"vivo","model":"V2241A","device":"PD2241","product":"PD2241","marketname":"vivo X90","characteristics":null}
+{"key":"vivo_x90_pro","manufacturer":"vivo","brand":"vivo","model":"V2242A","device":"PD2242","product":"PD2242","marketname":"vivo X90 Pro","characteristics":null}
+{"key":"vivo_x90_pro+","manufacturer":"vivo","brand":"vivo","model":"V2227A","device":"PD2227","product":"PD2227","marketname":"vivo X90 Pro+","characteristics":null}
+{"key":"vivo_x90s","manufacturer":"vivo","brand":"vivo","model":"V2241HA","device":"PD2241","product":"PD2241","marketname":"vivo X90s","characteristics":null}
+{"key":"vivo_x_flip","manufacturer":"vivo","brand":"vivo","model":"V2256A","device":"PD2256","product":"PD2256","marketname":"vivo X Flip","characteristics":null}
+{"key":"vivo_x_fold","manufacturer":"vivo","brand":"vivo","model":"V2178A","device":"PD2178","product":"PD2178","marketname":"vivo X Fold","characteristics":null}
+{"key":"vivo_x_fold+","manufacturer":"vivo","brand":"vivo","model":"V2229A","device":"PD2229","product":"PD2229","marketname":"vivo X Fold+","characteristics":null}
+{"key":"vivo_x_fold_2","manufacturer":"vivo","brand":"vivo","model":"V2266A","device":"PD2266","product":"PD2266","marketname":"vivo X Fold 2","characteristics":null}
+{"key":"vivo_x_fold_3","manufacturer":"vivo","brand":"vivo","model":"V2303A","device":"PD2303","product":"PD2303","marketname":"vivo X Fold 3","characteristics":null}
+{"key":"vivo_x_fold_3_pro","manufacturer":"vivo","brand":"vivo","model":"V2337A","device":"PD2337","product":"PD2337","marketname":"vivo X Fold 3 Pro","characteristics":null}
+{"key":"vivo_x_fold_5","manufacturer":"vivo","brand":"vivo","model":"V2436A","device":"PD2436","product":"PD2436","marketname":"vivo X Fold 5","characteristics":null}
+{"key":"vivo_x_fold_6","manufacturer":"vivo","brand":"vivo","model":"V2545A","device":"PD2545","product":"PD2545","marketname":"vivo X Fold 6","characteristics":null}
+{"key":"vivo_x_note","manufacturer":"vivo","brand":"vivo","model":"V2170A","device":"PD2170","product":"PD2170","marketname":"vivo X Note","characteristics":null}
+{"key":"xiaomi_1","manufacturer":"Xiaomi","brand":"Xiaomi","model":"MI-ONE PLUS","device":"mione_plus","product":"mione_plus","marketname":"Xiaomi 1","characteristics":null}
+{"key":"xiaomi_10","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M2001J2E","device":"umi","product":"umi","marketname":"Xiaomi 10","characteristics":null}
+{"key":"xiaomi_10_lite","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M2002J9E","device":"vangogh","product":"vangogh","marketname":"Xiaomi 10 Lite","characteristics":null}
+{"key":"xiaomi_10_pro","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M2001J1E","device":"cmi","product":"cmi","marketname":"Xiaomi 10 Pro","characteristics":null}
+{"key":"xiaomi_10_ultra","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M2007J1SC","device":"cas","product":"cas","marketname":"Xiaomi 10 Ultra","characteristics":null}
+{"key":"xiaomi_10s","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M2102J2SC","device":"thyme","product":"thyme","marketname":"Xiaomi 10S","characteristics":null}
+{"key":"xiaomi_11","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M2011K2C","device":"venus","product":"venus","marketname":"Xiaomi 11","characteristics":null}
+{"key":"xiaomi_11_lite","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M2101K9C","device":"renoir","product":"renoir","marketname":"Xiaomi 11 Lite","characteristics":null}
+{"key":"xiaomi_11_pro","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M2102K1AC","device":"mars","product":"mars","marketname":"Xiaomi 11 Pro","characteristics":null}
+{"key":"xiaomi_11_ultra","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M2102K1C","device":"star","product":"star","marketname":"Xiaomi 11 Ultra","characteristics":null}
+{"key":"xiaomi_12","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2201123C","device":"cupid","product":"cupid","marketname":"Xiaomi 12","characteristics":null}
+{"key":"xiaomi_12_pro","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2201122C","device":"zeus","product":"zeus","marketname":"Xiaomi 12 Pro","characteristics":null}
+{"key":"xiaomi_12_pro_mtk","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2207122MC","device":"daumier","product":"daumier","marketname":"Xiaomi 12 Pro 天玑版","characteristics":null}
+{"key":"xiaomi_12s","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2206123SC","device":"mayfly","product":"mayfly","marketname":"Xiaomi 12S","characteristics":null}
+{"key":"xiaomi_12s_pro","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2206122SC","device":"unicorn","product":"unicorn","marketname":"Xiaomi 12S Pro","characteristics":null}
+{"key":"xiaomi_12s_ultra","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2203121C","device":"thor","product":"thor","marketname":"Xiaomi 12S Ultra","characteristics":null}
+{"key":"xiaomi_13","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2211133C","device":"fuxi","product":"fuxi","marketname":"Xiaomi 13","characteristics":null}
+{"key":"xiaomi_13_pro","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2210132C","device":"nuwa","product":"nuwa","marketname":"Xiaomi 13 Pro","characteristics":null}
+{"key":"xiaomi_13_ultra","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2304FPN6DC","device":"ishtar","product":"ishtar","marketname":"Xiaomi 13 Ultra","characteristics":null}
+{"key":"xiaomi_14","manufacturer":"Xiaomi","brand":"Xiaomi","model":"23127PN0CC","device":"houji","product":"houji","marketname":"Xiaomi 14","characteristics":null}
+{"key":"xiaomi_14_pro","manufacturer":"Xiaomi","brand":"Xiaomi","model":"23116PN5BC","device":"shennong","product":"shennong","marketname":"Xiaomi 14 Pro","characteristics":null}
+{"key":"xiaomi_14_ultra","manufacturer":"Xiaomi","brand":"Xiaomi","model":"24031PN0DC","device":"aurora","product":"aurora","marketname":"Xiaomi 14 Ultra","characteristics":null}
+{"key":"xiaomi_15","manufacturer":"Xiaomi","brand":"Xiaomi","model":"24129PN74C","device":"dada","product":"dada","marketname":"Xiaomi 15","characteristics":null}
+{"key":"xiaomi_15_pro","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2410DPN6CC","device":"haotian","product":"haotian","marketname":"Xiaomi 15 Pro","characteristics":null}
+{"key":"xiaomi_15_ultra","manufacturer":"Xiaomi","brand":"Xiaomi","model":"25019PNF3C","device":"xuanyuan","product":"xuanyuan","marketname":"Xiaomi 15 Ultra","characteristics":null}
+{"key":"xiaomi_15s_pro","manufacturer":"Xiaomi","brand":"Xiaomi","model":"25042PN24C","device":"dijun","product":"dijun","marketname":"Xiaomi 15S Pro","characteristics":null}
+{"key":"xiaomi_17","manufacturer":"Xiaomi","brand":"Xiaomi","model":"25113PN0EC","device":"pudding","product":"pudding","marketname":"Xiaomi 17","characteristics":null}
+{"key":"xiaomi_17_max","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2605EPN8EC","device":"byron","product":"byron","marketname":"Xiaomi 17 Max","characteristics":null}
+{"key":"xiaomi_17_pro","manufacturer":"Xiaomi","brand":"Xiaomi","model":"25098PN5AC","device":"pandora","product":"pandora","marketname":"Xiaomi 17 Pro","characteristics":null}
+{"key":"xiaomi_17_pro_max","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2509FPN0BC","device":"popsicle","product":"popsicle","marketname":"Xiaomi 17 Pro Max","characteristics":null}
+{"key":"xiaomi_17_ultra","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2512BPNDAC","device":"nezha","product":"nezha","marketname":"Xiaomi 17 Ultra","characteristics":null}
+{"key":"xiaomi_17_ultra_by_leica","manufacturer":"Xiaomi","brand":"Xiaomi","model":"25128PNA1C","device":"nezha","product":"nezha","marketname":"Xiaomi 17 Ultra by Leica","characteristics":null}
+{"key":"xiaomi_17t","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M531DA","device":"chagall","product":"chagall","marketname":"Xiaomi 17T","characteristics":null}
+{"key":"xiaomi_17t_pro","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M025EC","device":"warhol","product":"warhol","marketname":"Xiaomi 17T Pro","characteristics":null}
+{"key":"xiaomi_18_fold","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2608BPX34C","device":"lhasa","product":"lhasa","marketname":"Xiaomi 18 Fold","characteristics":null}
+{"key":"xiaomi_18_pro","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M610BB","device":"hongkong","product":"hongkong","marketname":"Xiaomi 18 Pro","characteristics":null}
+{"key":"xiaomi_18_pro_max","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M154FF","device":"madrid","product":"madrid","marketname":"Xiaomi 18 Pro Max","characteristics":null}
+{"key":"xiaomi_1s","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2012053","device":"mione_plus","product":"mione_plus","marketname":"Xiaomi 1S","characteristics":null}
+{"key":"xiaomi_2","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2012062","device":"aries","product":"aries","marketname":"Xiaomi 2","characteristics":null}
+{"key":"xiaomi_2a","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2012121","device":"taurus","product":"taurus","marketname":"Xiaomi 2A","characteristics":null}
+{"key":"xiaomi_2s","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2013021","device":"aries","product":"aries","marketname":"Xiaomi 2S","characteristics":null}
+{"key":"xiaomi_3","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2013063","device":"cancro","product":"cancro","marketname":"Xiaomi 3","characteristics":null}
+{"key":"xiaomi_4","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2014719","device":"cancro","product":"cancro","marketname":"Xiaomi 4","characteristics":null}
+{"key":"xiaomi_4c","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2015561","device":"libra","product":"libra","marketname":"Xiaomi 4c","characteristics":null}
+{"key":"xiaomi_4i","manufacturer":"Xiaomi","brand":"Xiaomi","model":"Mi 4i","device":"ferrari","product":"ferrari","marketname":"Xiaomi 4i","characteristics":null}
+{"key":"xiaomi_4s","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2015911","device":"aqua","product":"aqua","marketname":"Xiaomi 4S","characteristics":null}
+{"key":"xiaomi_5","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2015628","device":"gemini","product":"gemini","marketname":"Xiaomi 5","characteristics":null}
+{"key":"xiaomi_5c","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2016089","device":"meri","product":"meri","marketname":"Xiaomi 5c","characteristics":null}
+{"key":"xiaomi_5s","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2015711","device":"capricorn","product":"capricorn","marketname":"Xiaomi 5s","characteristics":null}
+{"key":"xiaomi_5s_plus","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2016070","device":"natrium","product":"natrium","marketname":"Xiaomi 5s Plus","characteristics":null}
+{"key":"xiaomi_5x","manufacturer":"Xiaomi","brand":"Xiaomi","model":"MDE2","device":"tiffany","product":"tiffany","marketname":"Xiaomi 5X","characteristics":null}
+{"key":"xiaomi_6","manufacturer":"Xiaomi","brand":"Xiaomi","model":"MCE16","device":"sagit","product":"sagit","marketname":"Xiaomi 6","characteristics":null}
+{"key":"xiaomi_6x","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M1804D2SE","device":"wayne","product":"wayne","marketname":"Xiaomi 6X","characteristics":null}
+{"key":"xiaomi_8","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M1803E1A","device":"dipper","product":"dipper","marketname":"Xiaomi 8","characteristics":null}
+{"key":"xiaomi_8_se","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M1805E2A","device":"sirius","product":"sirius","marketname":"Xiaomi 8 SE","characteristics":null}
+{"key":"xiaomi_8_屏幕指纹版","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M1807E8A","device":"equuleus","product":"equuleus","marketname":"Xiaomi 8 屏幕指纹版","characteristics":null}
+{"key":"xiaomi_8_透明探索版","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M1807E8S","device":"ursa","product":"ursa","marketname":"Xiaomi 8 透明探索版","characteristics":null}
+{"key":"xiaomi_8_青春版","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M1808D2TE","device":"platina","product":"platina","marketname":"Xiaomi 8 青春版","characteristics":null}
+{"key":"xiaomi_9","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M1902F1G","device":"cepheus","product":"cepheus","marketname":"Xiaomi 9","characteristics":null}
+{"key":"xiaomi_9_pro","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M1908F1XE","device":"crux","product":"crux","marketname":"Xiaomi 9 Pro","characteristics":null}
+{"key":"xiaomi_9_se","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M1903F2A","device":"grus","product":"grus","marketname":"Xiaomi 9 SE","characteristics":null}
+{"key":"xiaomi_civi","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2109119BC","device":"mona","product":"mona","marketname":"Xiaomi Civi","characteristics":null}
+{"key":"xiaomi_civi_1s","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2109119BC","device":"zijin","product":"zijin","marketname":"Xiaomi Civi 1S","characteristics":null}
+{"key":"xiaomi_civi_2","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2209129SC","device":"ziyi","product":"ziyi","marketname":"Xiaomi Civi 2","characteristics":null}
+{"key":"xiaomi_civi_3","manufacturer":"Xiaomi","brand":"Xiaomi","model":"23046PNC9C","device":"yuechu","product":"yuechu","marketname":"Xiaomi Civi 3","characteristics":null}
+{"key":"xiaomi_civi_4_pro","manufacturer":"Xiaomi","brand":"Xiaomi","model":"24053PY09C","device":"chenfeng","product":"chenfeng","marketname":"Xiaomi Civi 4 Pro","characteristics":null}
+{"key":"xiaomi_civi_5_pro","manufacturer":"Xiaomi","brand":"Xiaomi","model":"25067PYE3C","device":"luming","product":"luming","marketname":"Xiaomi Civi 5 Pro","characteristics":null}
+{"key":"xiaomi_mix_4","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2106118C","device":"odin","product":"odin","marketname":"Xiaomi MIX 4","characteristics":null}
+{"key":"xiaomi_mix_filp_2","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2505APX7BC","device":"bixi","product":"bixi","marketname":"Xiaomi MIX Flip 2","characteristics":null}
+{"key":"xiaomi_mix_flip","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2405CPX3DC","device":"ruyi","product":"ruyi","marketname":"Xiaomi MIX Flip","characteristics":null}
+{"key":"xiaomi_mix_fold","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M2011J18C","device":"cetus","product":"cetus","marketname":" Xiaomi MIX FOLD","characteristics":null}
+{"key":"xiaomi_mix_fold_2","manufacturer":"Xiaomi","brand":"Xiaomi","model":"22061218C","device":"zizhan","product":"zizhan","marketname":"Xiaomi MIX Fold 2","characteristics":null}
+{"key":"xiaomi_mix_fold_3","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2308CPXD0C","device":"babylon","product":"babylon","marketname":"Xiaomi MIX Fold 3","characteristics":null}
+{"key":"xiaomi_mix_fold_4","manufacturer":"Xiaomi","brand":"Xiaomi","model":"24072PX77C","device":"goku","product":"goku","marketname":"Xiaomi MIX Fold 4","characteristics":null}
+{"key":"xiaomi_pad_5","manufacturer":"Xiaomi","brand":"Xiaomi","model":"21051182C","device":"nabu","product":"nabu","marketname":"Xiaomi Pad 5","characteristics":"tablet"}
+{"key":"xiaomi_pad_5_pro","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M2105K81AC","device":"elish","product":"elish","marketname":"Xiaomi Pad 5 Pro","characteristics":"tablet"}
+{"key":"xiaomi_pad_5_pro_12.4","manufacturer":"Xiaomi","brand":"Xiaomi","model":"22081281AC","device":"dagu","product":"dagu","marketname":"Xiaomi Pad 5 Pro 12.4","characteristics":"tablet"}
+{"key":"xiaomi_pad_5_pro_5g","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M2105K81C","device":"enuma","product":"enuma","marketname":"Xiaomi Pad 5 Pro 5G","characteristics":"tablet"}
+{"key":"xiaomi_pad_6","manufacturer":"Xiaomi","brand":"Xiaomi","model":"23046RP50C","device":null,"product":null,"marketname":null,"characteristics":"tablet"}
+{"key":"xiaomi_pad_6_max","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2307BRPDCC","device":"yudi","product":"yudi","marketname":"Xiaomi Pad 6 Max","characteristics":"tablet"}
+{"key":"xiaomi_pad_6_pro","manufacturer":"Xiaomi","brand":"Xiaomi","model":"23046RP50C","device":"liuqin","product":"liuqin","marketname":"Xiaomi Pad 6 Pro","characteristics":"tablet"}
+{"key":"xiaomi_pad_6s_pro","manufacturer":"Xiaomi","brand":"Xiaomi","model":"24018RPACC","device":"sheng","product":"sheng","marketname":"Xiaomi Pad 6S Pro","characteristics":"tablet"}
+{"key":"xiaomi_pad_7","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2410CRP4CC","device":"uke","product":"uke","marketname":"Xiaomi Pad 7","characteristics":"tablet"}
+{"key":"xiaomi_pad_7_pro","manufacturer":"Xiaomi","brand":"Xiaomi","model":"24091RPADC","device":"muyu","product":"muyu","marketname":"Xiaomi Pad 7 Pro","characteristics":"tablet"}
+{"key":"xiaomi_pad_7_ultra","manufacturer":"Xiaomi","brand":"Xiaomi","model":"25032RP42C","device":"jinghu","product":"jinghu","marketname":"Xiaomi Pad 7 Ultra","characteristics":"tablet"}
+{"key":"xiaomi_pad_7s_pro_12.5","manufacturer":"Xiaomi","brand":"Xiaomi","model":"25053RP5CC","device":"violin","product":"violin","marketname":"Xiaomi Pad 7S Pro 12.5","characteristics":"tablet"}
+{"key":"xiaomi_pad_8","manufacturer":"Xiaomi","brand":"Xiaomi","model":"25097RP43C","device":"yupei","product":"yupei","marketname":"Xiaomi Pad 8","characteristics":"tablet"}
+{"key":"xiaomi_pad_8_pro","manufacturer":"Xiaomi","brand":"Xiaomi","model":"25091RP04C","device":"piano","product":"piano","marketname":"Xiaomi Pad 8 Pro","characteristics":"tablet"}
+{"key":"xiaomi_pad_9","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M656BA","device":"yupei","product":"yupei","marketname":"Xiaomi Pad 9","characteristics":"tablet"}
+{"key":"xiaomi_pad_9_pro","manufacturer":"Xiaomi","brand":"Xiaomi","model":"2612CRPFFC","device":"shuntian","product":"shuntian","marketname":"Xiaomi Pad 9 Pro","characteristics":"tablet"}
+{"key":"xiaomi_pad_9_pro_max","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M367FC","device":"yingtian","product":"yingtian","marketname":"Xiaomi Pad 9 Pro Max","characteristics":"tablet"}
+{"key":"xiaomi_watch","manufacturer":"Xiaomi","brand":"Xiaomi","model":"XMWT01","device":"baiji","product":"baiji","marketname":"Xiaomi Watch","characteristics":null}
+{"key":"xiaomi_watch_2","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M2320W1","device":"axolotlaxie","product":"axolotlaxie","marketname":"Xiaomi Watch 2","characteristics":null}
+{"key":"xiaomi_watch_2_pro","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M2233W1","device":"axolotlte","product":"axolotlte","marketname":"Xiaomi Watch 2 Pro","characteristics":null}
+{"key":"xiaomi_watch_5","manufacturer":"Xiaomi","brand":"Xiaomi","model":"M2505W1","device":"grasslte","product":"grasslte","marketname":"Xiaomi Watch 5","characteristics":null}

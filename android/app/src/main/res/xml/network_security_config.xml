@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  明文 http 策略（t19 集成决策，见 docs/android/known-limits.md L15）：
+  - 扫码目标常见 http://，targetSdk 35 默认禁明文，WebView 会报 ERR_CLEARTEXT_NOT_PERMITTED；
+  - base-config 显式允许明文，同时保留系统 trust anchors，https 证书校验不回退；
+  - 只影响「用户主动扫码后打开的内置 WebView」，规格更新链路仍由 SpecUrlPolicy 限制为 https
+    （仅 loopback 允许 http，见 android/.../spec/SpecUrlPolicy.kt）。
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

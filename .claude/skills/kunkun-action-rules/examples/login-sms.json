@@ -1,0 +1,121 @@
+{
+  "schema_version": 2,
+  "rules": [
+    {
+      "name": "example_login_with_sms",
+      "enabled": false,
+      "priority": 60,
+      "match": {
+        "domain_patterns": [
+          "(^|[.])example[.]com$"
+        ],
+        "url_patterns": [
+          "/login"
+        ],
+        "dom_signatures": [
+          "input[name='phone']",
+          "input[name='code']"
+        ],
+        "min_score": 70
+      },
+      "variables": {
+        "phone": "${env.KUNKUN_RULE_PHONE}"
+      },
+      "actions": [
+        {
+          "id": "close_popup",
+          "action": "if",
+          "condition": {
+            "target": {
+              "locator": "text=知道了",
+              "fallbacks": [
+                "text=关闭"
+              ],
+              "timeout_ms": 800
+            }
+          },
+          "then": [
+            {
+              "action": "click",
+              "target": {
+                "locator": "text=知道了",
+                "fallbacks": [
+                  "text=关闭"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "phone",
+          "action": "fill",
+          "target": {
+            "locator": "css=input[name='phone']",
+            "fallbacks": [
+              "css=#phone"
+            ]
+          },
+          "value": "${phone}"
+        },
+        {
+          "id": "send",
+          "action": "click",
+          "target": {
+            "locator": "role=button[name='获取验证码']",
+            "fallbacks": [
+              "text*=验证码"
+            ]
+          }
+        },
+        {
+          "id": "code",
+          "action": "sms",
+          "purpose": "login",
+          "timeout_s": 120,
+          "save_as": "sms_code"
+        },
+        {
+          "id": "fill_code",
+          "action": "fill",
+          "target": {
+            "locator": "css=input[name='code']",
+            "fallbacks": [
+              "css=#code"
+            ]
+          },
+          "value": "${sms_code}"
+        },
+        {
+          "id": "submit",
+          "action": "click",
+          "target": {
+            "locator": "role=button[name='登录']",
+            "fallbacks": [
+              "text=登录"
+            ]
+          }
+        },
+        {
+          "id": "done",
+          "action": "assert",
+          "url_contains": "/home",
+          "timeout_ms": 10000
+        }
+      ],
+      "limits": {
+        "max_steps": 20,
+        "max_duration_ms": 180000,
+        "max_clicks": 10
+      },
+      "on_error": "fallback",
+      "metadata": {
+        "author": "ai:lead",
+        "status": "draft",
+        "source": "manual",
+        "version": 1,
+        "allow_dangerous": false
+      },
+      "schema_version": 2
+    }
+  ]
+}

@@ -116,6 +116,10 @@ jobs:
   build:
     name: 打包 ${{ matrix.os }}
     needs: plan
+    strategy:
+      # 一个平台失败不取消其余平台：发行要的是「能出几个出几个」的证据
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     permissions:

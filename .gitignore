@@ -9,6 +9,8 @@ __pycache__/
 # --- Python 构建 / 打包产物 ---
 build/
 dist/
+# 桌面端发行归档（scripts/package_desktop_release.py 的输出目录，CI 里才生成）
+release-assets/
 wheels/
 *.egg-info/
 .eggs/

@@ -1,0 +1,276 @@
+name: desktop-release
+
+# SCOPE 桌面端（PySide6 + FastAPI + MCP + nodriver/Playwright）PyInstaller 发行流水线。
+#
+#   触发
+#     push tag v*       → 三平台各打一份 zip + sha256，全部挂到该 tag 的 GitHub Release
+#     workflow_dispatch → 只构建 + 上传 artifact，不写 Release（预检用；可只跑部分平台）
+#
+#   与 android.yml 共用同一个 Release（同一个 tag）：两边都是
+#   「release view 已存在就跳过 create → upload --clobber」，谁先跑完都不覆盖对方。
+#
+#   打包口径 = 仓库现有脚本，不另起一套：
+#     Linux / macOS : uv sync --locked + `pyinstaller kunkun.spec`（同 build.sh / kunkun.spec）
+#     Windows       : `pwsh ./build.ps1`（PowerShell Core 7 + 显式 pyinstaller 参数；
+#                     该文件是 Windows 打包的唯一事实来源，tests/test_packaging_datas.py 有断言）
+#
+#   产物命名：scope-<version>-<os>-<arch>.zip（os ∈ linux/macos/windows，arch = runner.arch 小写）
+#   version：tag vX.Y.Z → X.Y.Z；否则读 pyproject.toml 的 [tool.kunkun.release].app_version
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      platforms:
+        description: "只构建指定平台（逗号分隔：linux,macos,windows；留空 = 全部）"
+        required: false
+        type: string
+        default: ""
+
+# 最小权限：默认只读；只有 publish job 在 tag 时拿到 contents: write。
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-release-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'workflow_dispatch' }}
+
+env:
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  plan:
+    name: 规划矩阵与版本号
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: 检出
+        uses: actions/checkout@v4
+
+      - name: 解析版本号（tag vX.Y.Z 优先，否则 pyproject 的 app_version）
+        id: version
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            ver="${GITHUB_REF_NAME#v}"
+            src="tag $GITHUB_REF_NAME"
+          else
+            ver="$(python3 -c 'import pathlib, tomllib; print(tomllib.loads(pathlib.Path("pyproject.toml").read_text(encoding="utf-8"))["tool"]["kunkun"]["release"]["app_version"])')"
+            src="pyproject.toml 的 [tool.kunkun.release].app_version"
+          fi
+          if [[ ! "$ver" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::版本号必须是 major.minor.patch，实际 ${ver}（来源：${src}）"
+            exit 1
+          fi
+          echo "version=$ver" >> "$GITHUB_OUTPUT"
+          echo "版本号 ${ver}（来源：${src}）"
+
+      - name: 生成构建矩阵（默认三平台）
+        id: matrix
+        env:
+          PLATFORMS: ${{ inputs.platforms }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${PLATFORMS:-}" ]]; then
+            want=(linux macos windows)
+          else
+            want=()
+            IFS=',' read -r -a items <<< "$PLATFORMS"
+            for raw in "${items[@]}"; do
+              item="$(printf '%s' "$raw" | tr -d '[:space:]')"
+              [[ -z "$item" ]] && continue
+              case "$item" in
+                linux|ubuntu|ubuntu-latest) want+=(linux) ;;
+                macos|macos-latest) want+=(macos) ;;
+                windows|windows-latest) want+=(windows) ;;
+                *) echo "::error::未知平台 '$item'（可选 linux / macos / windows）"; exit 1 ;;
+              esac
+            done
+          fi
+          if [[ ${#want[@]} -eq 0 ]]; then
+            echo "::error::平台列表为空"
+            exit 1
+          fi
+          entries=""
+          seen=" "
+          for os_name in "${want[@]}"; do
+            case "$seen" in *" $os_name "*) continue ;; esac
+            seen="$seen$os_name "
+            case "$os_name" in
+              linux) runner="ubuntu-latest" ;;
+              macos) runner="macos-latest" ;;
+              windows) runner="windows-latest" ;;
+            esac
+            printf -v part '{"os":"%s","runner":"%s"}' "$os_name" "$runner"
+            entries="${entries:+${entries},}${part}"
+          done
+          echo "matrix={\"include\":[${entries}]}" >> "$GITHUB_OUTPUT"
+          echo "构建矩阵：{\"include\":[${entries}]}"
+
+  build:
+    name: 打包 ${{ matrix.os }}
+    needs: plan
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - name: 检出
+        uses: actions/checkout@v4
+
+      - name: 安装 uv + Python ${{ env.PYTHON_VERSION }}
+        uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      # PySide6 的 Qt 模块在 PyInstaller analysis 阶段会被真实 import（PySide6 hook），
+      # Linux runner 缺 libEGL / libGL / xkbcommon 会在 analysis 直接失败。
+      # 与 xvfb 无关：这里只打包，不跑 GUI。
+      - name: 安装 Linux Qt 运行时库（打包期需要）
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libegl1 libgl1 libxkbcommon0 libdbus-1-3 libfontconfig1 libfreetype6
+
+      - name: 同步依赖（uv sync --locked）
+        run: uv sync --locked
+
+      - name: 打包（Linux / macOS：kunkun.spec，同 build.sh）
+        if: runner.os != 'Windows'
+        run: uv run pyinstaller --noconfirm --clean kunkun.spec
+
+      # Windows 沿用 build.ps1：ditto kunkun.spec 的差异（--collect-all chardet /
+      # --collect-submodules nodriver.* / 显式 --add-data）都在那个文件里，
+      # 另写一套必然会漂移。
+      - name: 打包（Windows：build.ps1，PowerShell Core 7）
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./build.ps1
+
+      - name: 归档 zip + sha256
+        shell: bash
+        env:
+          VERSION: ${{ needs.plan.outputs.version }}
+          PLATFORM_OS: ${{ matrix.os }}
+        run: |
+          set -euo pipefail
+          arch="$(printf '%s' "${RUNNER_ARCH:-X64}" | tr '[:upper:]' '[:lower:]')"
+          uv run python scripts/package_desktop_release.py \
+            --version "$VERSION" --os "$PLATFORM_OS" --arch "$arch" \
+            --dist dist --out release-assets
+          ls -l release-assets
+
+      # 冒烟：把打包产物真的跑一次 --help。只作证据、不设门禁 —— Linux runner 没有
+      # DISPLAY，Qt 相关告警属于「CI 无桌面」而不是打包坏，让它红掉会把发版卡在环境上。
+      - name: 冒烟（非门禁）产物 --help
+        shell: bash
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          exe=dist/scope
+          if [[ -f dist/scope.exe ]]; then exe=dist/scope.exe; fi
+          uv run python - "$exe" <<'PY'
+          import pathlib
+          import subprocess
+          import sys
+
+          exe = pathlib.Path(sys.argv[1])
+          print("exe:", exe, exe.stat().st_size, "字节")
+          try:
+              proc = subprocess.run([str(exe), "--help"], capture_output=True, timeout=300)
+          except Exception as exc:
+              print("冒烟未完成:", type(exc).__name__, exc)
+          else:
+              print("returncode:", proc.returncode)
+              print(proc.stdout.decode("utf-8", "replace")[:1500])
+              print(proc.stderr.decode("utf-8", "replace")[:1500])
+          PY
+
+      - name: 上传 artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: desktop-${{ matrix.os }}
+          path: release-assets/
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: 写入 Job Summary
+        if: always()
+        run: |
+          set -euo pipefail
+          {
+            echo "## SCOPE 桌面端 ${{ matrix.os }}"
+            echo
+            echo "| 项 | 值 |"
+            echo "|---|---|"
+            echo "| version | ${{ needs.plan.outputs.version }} |"
+            echo "| arch | ${{ runner.arch }} |"
+            for f in release-assets/*; do
+              [[ -f "$f" ]] || continue
+              echo "| $(basename "$f") | $(wc -c < "$f" | tr -d ' ') 字节 |"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    name: 挂 Release 附件（仅 tag）
+    needs: [plan, build]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # 只有本 job 需要写 Release；构建 job 全程只读。
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: 下载三平台产物
+        uses: actions/download-artifact@v8
+        with:
+          pattern: desktop-*
+          path: release-assets
+          merge-multiple: true
+
+      - name: 创建/更新 GitHub Release（与 android.yml 共用同一个 tag，幂等）
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          set -euo pipefail
+          ls -l release-assets
+          title="SCOPE Scanner v${VERSION}"
+
+          # 幂等创建：android.yml 可能先建好（或并发中），此时跳过 create 直接追加附件。
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "Release $TAG 已存在（可能由 android.yml 创建），本次只追加/覆盖自己的附件"
+          else
+            gh release create "$TAG" --title "$title" --generate-notes --verify-tag \
+              || gh release view "$TAG" > /dev/null
+          fi
+
+          # 只上传本 workflow 的文件：APK / .sha256 / mapping 归 android.yml，这里一个都不碰。
+          mapfile -t files < <(find release-assets -maxdepth 1 -type f | sort)
+          if [[ ${#files[@]} -eq 0 ]]; then
+            echo "::error::release-assets 里没有任何文件"
+            exit 1
+          fi
+          gh release upload "$TAG" "${files[@]}" --clobber
+          gh release view "$TAG" --json url -q .url
+
+          {
+            echo "## SCOPE 桌面端 release"
+            echo
+            echo "| 附件 | 字节 |"
+            echo "|---|---|"
+            for f in "${files[@]}"; do
+              echo "| $(basename "$f") | $(wc -c < "$f" | tr -d ' ') |"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"

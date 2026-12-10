@@ -112,6 +112,10 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    # 最小权限：全 workflow 只给 contents: read，唯独本 job 在 tag 推送时要创建/更新
+    # GitHub Release（写 Release 需要 contents: write）。test job 保持只读。
+    permissions:
+      contents: write
     steps:
       - name: 检出
         uses: actions/checkout@v4
@@ -253,3 +257,49 @@ jobs:
               echo "| sha256 | $(sha256sum "$apk" | cut -d' ' -f1) |"
             fi
           } >> "$GITHUB_STEP_SUMMARY"
+
+      # 仅 tag 推送才发版：创建/更新该 tag 的 GitHub Release 并挂上附件。
+      # 与 desktop-release.yml 共用同一个 Release（同一个 tag），两边都用
+      # 「create：已存在就跳过 → upload --clobber」的幂等写法，谁先跑完都不会覆盖对方。
+      # 注意：非 tag（PR / 分支 / workflow_dispatch 预检）一律跳过，也不写 Release。
+      - name: 创建/更新 GitHub Release（仅 tag 推送）
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          VERSION_NAME: ${{ steps.ver.outputs.name }}
+        run: |
+          set -euo pipefail
+          apk="dist/SCOPE-Scanner-${VERSION_NAME}-arm64-v8a.apk"
+          sha="${apk}.sha256"
+          mapping="android/app/build/outputs/mapping/release/mapping.txt"
+          title="SCOPE Scanner v${VERSION_NAME}"
+
+          # 幂等创建：并发时对方先建好 → view 成功即继续（不重复 --generate-notes）。
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "Release $TAG 已存在，追加/覆盖本次附件"
+          else
+            gh release create "$TAG" --title "$title" --generate-notes --verify-tag \
+              || gh release view "$TAG" > /dev/null
+          fi
+
+          files=("$apk" "$sha")
+          if [[ -f "$mapping" ]]; then
+            # R8 mapping 是已有 artifact：同样挂进 Release，线上崩溃栈可直接还原。
+            cp "$mapping" "dist/SCOPE-Scanner-${VERSION_NAME}-mapping.txt"
+            files+=("dist/SCOPE-Scanner-${VERSION_NAME}-mapping.txt")
+          else
+            echo "::warning::未找到 android/app/build/outputs/mapping/release/mapping.txt，Release 附件只含 APK 与 sha256"
+          fi
+
+          gh release upload "$TAG" "${files[@]}" --clobber
+          gh release view "$TAG" --json url -q .url
+
+          attached="$(basename "$apk") + .sha256"
+          if [[ -f "$mapping" ]]; then attached="${attached} + mapping.txt"; fi
+          {
+            echo
+            echo "| Release | ${title} |"
+            echo "| 附件 | ${attached} |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
